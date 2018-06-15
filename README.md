@@ -264,7 +264,9 @@ circles = [];
 #### TODO 3: Create a for loop
 Excellent!  Now witness the power of computation:
 
-We know we want to draw 100 circles, and that the `for` loop is the way go, so let's go ahead and put the for loop in place. We've provided an outline of the for loop for you; What should the start and end value be to make this loop run 100 times?
+We know we want to draw 100 circles, and that the `for` loop is the way go, so let's go ahead and put the for loop in place. We've provided an outline of the for loop for you; 
+
+**What should the `start` and `end` value be to make this loop run 100 times?**
 
 ````javascript
 // other code...
