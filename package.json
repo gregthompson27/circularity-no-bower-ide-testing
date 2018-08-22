@@ -15,20 +15,21 @@
   },
   "scripts": {
     "pretest": "npm install",
-    "test": "mocha ./test/index.spec.js || :"
+    "test": "mocha ./test/index.spec.js || :",
+    "posttest": "rm -rf ./test ./node_modules"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/benspector3/circularity.git"
+    "url": "git+https://github.com/OperationSpark/circularity.git"
   },
   "keywords": [
-    "runtime",
+    "circularity",
     "phaser.js"
   ],
   "author": "jfraboni",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/benspector3/circularity/issues"
+    "url": "https://github.com/OperationSpark/circularity/issues"
   },
-  "homepage": "https://github.com/benspector3/circularity#readme"
+  "homepage": "https://github.com/OperationSpark/circularity#readme"
 }
