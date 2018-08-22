@@ -60,19 +60,15 @@ Create a new Cloud9 workspace and clone the project from github.com:
     
     Then, in the environment selection box, select "HTML5" (see B).  Finally, click the green button "Create" (see C).
     
-    <img src="https://raw.githubusercontent.com/OperationSpark/circularity/master/img/clone-workspace.png">
-
-3. Wait for the workspace to finish spooling (while spooling up, you'll see a spinning gear on the newly created workspace in the sidebar), and once the workspace is completed, click the green button, "START EDITING".
-
-    <img src="https://raw.githubusercontent.com/OperationSpark/circularity/master/img/start-editing.png">
+    <img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/c9-clone-from-github.png">
 
 4. Now, when the workspace is loaded, select the command-line in the bottom window pane, and enter the command `bower install`, then press `Enter`, like this:
 
-    <img src="https://raw.githubusercontent.com/OperationSpark/circularity/master/img/bower-install.png">
+    <img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/c9-bower-install-circularity.png">
 
     You'll see some test flying by on the command-line as some required files are installed... and when complete, you'll see something like this:
     
-    <img src="https://raw.githubusercontent.com/OperationSpark/circularity/master/img/bower-installed.png">
+    <img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/c9-bower-installed-circularity.png">
 
 Nice, you're in business...
 
