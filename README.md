@@ -52,7 +52,7 @@ Create a new Cloud9 workspace and clone the project from github.com:
 
 1. From your Cloud9 Dashboard, find in the upper left corner and click the green button, "Create New Workspace" > "Clone From URL":
 
-    <img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/clone-new-workspace.png">
+    <img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/c9-create-new-workspace-2018.png">
 
 2. In the "Source URL" form input, copy and paste in the following URL (see A):
     
