@@ -2,7 +2,7 @@
   "name": "circularity",
   "version": "1.0.0",
   "private": true,
-  "description": "poetry in motion",
+  "description": "Poetry in Motion",
   "main": "index.js",
   "directories": {
     "lib": "lib",
@@ -10,8 +10,6 @@
   },
   "dependencies": {
     "chai": "^4.1.2",
-    "cheerio": "^1.0.0-rc.2",
-    "fs": "0.0.1-security",
     "mocha": "^4.0.0",
     "sinon": "^3.3.0"
   },
