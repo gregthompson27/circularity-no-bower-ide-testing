@@ -41,6 +41,32 @@ NOTE: If you receive an error that says, `os install command not found` the opsp
 * Use your arrow keys to highlight `circularity` and hit enter. hit enter again to confirm.
 * open up the index.html file and press Run at the top of your workspace. You will be editing this file.
 
+## (SKIP IF ALREADY INSTALLED) Installation without 'os install'
+
+Create a new Cloud9 workspace and clone the project from github.com:
+
+1. From your Cloud9 Dashboard, find in the upper left corner and click the green button, "Create New Workspace" > "Clone From URL":
+
+    <img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/c9-create-new-workspace-2018.png" width=600>
+
+2. In the "Source URL" form input, copy and paste in the following URL (see A):
+    
+        https://github.com/OperationSpark/circularity.git
+    
+    Then, in the environment selection box, select "HTML5" (see B).  Finally, click the green button "Create" (see C).
+    
+    <img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/c9-clone-from-github.png" width=600>
+
+4. Now, when the workspace is loaded, select the command-line in the bottom window pane, and enter the command `bower install`, then press `Enter`, like this:
+
+    <img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/c9-bower-install-circularity.png" width=600>
+
+    You'll see some test flying by on the command-line as some required files are installed... and when complete, you'll see something like this:
+    
+    <img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/c9-bower-installed-circularity.png" width=600>
+
+Nice, you're in business...
+
 ***
 
 ## Overview
@@ -276,7 +302,7 @@ So, above, we used _Bracket Notation_ to access the second element of the `frien
 Now, within in the `update` function, use Bracket Notation to pull out the five circles from the `circles` array and pass them to the `physikz.updatePosition()` function. Below is an example of passing the first circle in the array to the function:
 
 ````javascript
-function update() {
+var update = function() {
     // TODO 4 : Update the circle's position //
     physikz.updatePosition(circles[0]);
     // code to call the function on the other 4 circles...
