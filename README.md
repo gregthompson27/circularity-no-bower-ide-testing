@@ -378,7 +378,7 @@ Now that we have 100 circles, we need a way to move all 100 circles and keep all
 
 Iteration is the process of accessing every element in an array and performing some action with that element. In our case, we want to access every `circle` from our `circles` array and apply the `physikz.updatePosition(circle)` function on each circle. Since this is a repetitive action, a loop is involved!
 
-Imagine we had an array called `friends` and we wanted to print out each name listed in the Array. We might do something like this:
+Imagine we had an array called `friends` and we wanted to **print out each name listed in the Array**. We might do something like this:
 
 ```javascript
 var friends = ['John', 'Max', 'George', 'Ben', 'Steve', 'Brian'];
