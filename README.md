@@ -23,7 +23,7 @@ Also at: http://bit.ly/op-spark-circularity
       - [TODO 3 : Draw 3 circles!](#todo-3--draw-3-circles!)
       - [TODO 4 : Move your Circles!](#todo-4--move-your-Circles!)
     - [Animate Our Circles](#animate-our-circles)
-      - [TODO 5 : Part 1) Make a function to keep your circles in the screen](#todo-5--keep-your-circles-in-the-screen)
+      - [TODO 5 : Keep your circles in the screen](#todo-5--keep-your-circles-in-the-screen)
       - [TODO 6 : Take a break!](#todo-6--take-a-break!)
       - [TODO 7 : Draw 100 circles](#todo-7--draw-100-circles)
       - [TODO 8 : Iterate over the array](#todo-8--Iterate-over-the-array)
@@ -309,7 +309,9 @@ var update = function() {
 }
 ````
 
-#### Cartesian Coordinates
+#### TODO 5 : Keep your circles in the screen 
+
+##### Cartesian Coordinates
 
 Our next challenge is to keep the circles in our screen. To do so we must understand the Cartesian Coordinates of a computer screen. 
 
@@ -328,7 +330,8 @@ Good! Now that we understand how the coordinates of the screen work we have to u
 
 The `canvas` is a data type known as an Object (we'll learn more about this later) which represents the blank screen and allows us to add drawings to it. The canvas has 2 very important *properties* `.width` and `.height` that provide us with size of the window. Using this data, along with the knowing where our origin is, we can easily tell whether or not an image is in view by checking the image's x/y position to see if it contained within the box (0, 0) -> (canvas.width, canvas.height). 
 
-#### TODO 5 : Part 1) Make a function to keep your circles in the screen
+
+##### Part 1) Make a function to keep your circles in the screen
 
 We have created a function for you called `runner.checkCircleBounds`. The function accepts a circle as an argument and uses a series of conditional statements to determine if the circle is within the bounds of the `canvas`. If a circle leaves the bounds of the screen it will appear on the opposite side of where it exited. So, if a circle leaves the `canvas` along the _bottom_ border, we need to place the circle fully off the `canvas` at the top border.
 
