@@ -311,7 +311,7 @@ var update = function() {
 
 #### TODO 5 : Keep your circles in the screen 
 
-##### Cartesian Coordinates
+##### Lesson Time! Cartesian Coordinates
 
 Our next challenge is to keep the circles in our screen. To do so we must understand the Cartesian Coordinates of a computer screen. 
 
@@ -331,7 +331,7 @@ Good! Now that we understand how the coordinates of the screen work we have to u
 The `canvas` is a data type known as an Object (we'll learn more about this later) which represents the blank screen and allows us to add drawings to it. The canvas has 2 very important *properties* `.width` and `.height` that provide us with size of the window. Using this data, along with the knowing where our origin is, we can easily tell whether or not an image is in view by checking the image's x/y position to see if it contained within the box (0, 0) -> (canvas.width, canvas.height). 
 
 
-##### Part 1) Make a function to keep your circles in the screen
+##### TODO Part 1) Make a function to keep your circles in the screen
 
 We have created a function for you called `runner.checkCircleBounds`. The function accepts a circle as an argument and uses a series of conditional statements to determine if the circle is within the bounds of the `canvas`. If a circle leaves the bounds of the screen it will appear on the opposite side of where it exited. So, if a circle leaves the `canvas` along the _bottom_ border, we need to place the circle fully off the `canvas` at the top border.
 
@@ -347,7 +347,7 @@ To do this, you'll have to lean on what you know:
     circle.y        // The circle's position along the y-axis, good for testing the top and bottom borders.
     circle.radius   // Each circle is of a different size, so the radius will provide this information to you. ALSO, the circle is centered around its own x and y position, so we can find where its outer edges are located within the canvas by adding or subtracting its radius from its own x or y value.  But you'll see this as you hack away to acheive the expected results.
 
-##### Part 2) Call runner.checkCircleBounds on each of your circles
+##### TODO Part 2) Call runner.checkCircleBounds on each of your circles
 
 Great! Now that we have a function which will keep a circle within the screen, let's use it to continuously check our 5 circles. Within the `update` function call the `runner.checkCircleBounds` function, passing in each of the 5 circles to the function.
 
