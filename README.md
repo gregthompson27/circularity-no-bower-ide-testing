@@ -23,8 +23,8 @@ Also at: http://bit.ly/op-spark-circularity
       - [TODO 3 : Draw 3 circles!](#todo-3--draw-3-circles!)
       - [TODO 4 : Move your Circles!](#todo-4--move-your-Circles!)
     - [Animate Our Circles](#animate-our-circles)
-      - [TODO 5 : Keep your circles in the screen](#todo-5--keep-your-circles-in-the-screen)
-      - [TODO 6 : Call runner.checkCircleBounds on each of your circles](#todo-6--call-runner.checkCircleBounds-on-each-of-your-circles)
+      - [TODO 5 : Part 1) Make a function to keep your circles in the screen](#todo-5--keep-your-circles-in-the-screen)
+      - [TODO 6 : Take a break!](#todo-6--take-a-break!)
       - [TODO 7 : Draw 100 circles](#todo-7--draw-100-circles)
       - [TODO 8 : Iterate over the array](#todo-8--Iterate-over-the-array)
       - [TODO 9 : Move all our circles and keep them all in bounds](#todo-9--move-all-our-circles-and-keep-them-all-in-bounds)
@@ -328,7 +328,7 @@ Good! Now that we understand how the coordinates of the screen work we have to u
 
 The `canvas` is a data type known as an Object (we'll learn more about this later) which represents the blank screen and allows us to add drawings to it. The canvas has 2 very important *properties* `.width` and `.height` that provide us with size of the window. Using this data, along with the knowing where our origin is, we can easily tell whether or not an image is in view by checking the image's x/y position to see if it contained within the box (0, 0) -> (canvas.width, canvas.height). 
 
-#### TODO 5 : Keep your circles in the screen
+#### TODO 5 : Part 1) Make a function to keep your circles in the screen
 
 We have created a function for you called `runner.checkCircleBounds`. The function accepts a circle as an argument and uses a series of conditional statements to determine if the circle is within the bounds of the `canvas`. If a circle leaves the bounds of the screen it will appear on the opposite side of where it exited. So, if a circle leaves the `canvas` along the _bottom_ border, we need to place the circle fully off the `canvas` at the top border.
 
@@ -344,11 +344,11 @@ To do this, you'll have to lean on what you know:
     circle.y        // The circle's position along the y-axis, good for testing the top and bottom borders.
     circle.radius   // Each circle is of a different size, so the radius will provide this information to you. ALSO, the circle is centered around its own x and y position, so we can find where its outer edges are located within the canvas by adding or subtracting its radius from its own x or y value.  But you'll see this as you hack away to acheive the expected results.
 
-#### TODO 6 : Call runner.checkCircleBounds on each of your circles
+##### Part 2) Call runner.checkCircleBounds on each of your circles
 
 Great! Now that we have a function which will keep a circle within the screen, let's use it to continuously check our 5 circles. Within the `update` function call the `runner.checkCircleBounds` function, passing in each of the 5 circles to the function.
 
-#### Take a Break!
+#### TODO 6 : Take a Break!
 
 Congrats! You have made a beautiful program that creates 5 circles, animates them, and keeps them within the screen. Take a 10 minute break from coding and reflect on the code that you have just written. Do you understand what each component does? 
 
