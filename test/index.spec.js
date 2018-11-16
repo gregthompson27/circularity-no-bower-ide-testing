@@ -14,17 +14,17 @@ const chai = require('chai'),
     init = require('../js/init.js');
 
 describe('Circularity', function() {
-    let runner, circle, circles, update, drawCircle, checkCircleBounds;
+    let game, circle, circles, update, drawCircle, checkCirclePosition;
 
     before(function(done) {
         init(window);
-        opspark.makeRunner();
-        runner = window.opspark.runner;
-        circle = runner.circle;
-        circles = runner.circles;
-        update = runner.update;
-        drawCircle = runner.drawCircle;
-        checkCircleBounds = runner.checkCircleBounds;
+        opspark.makeGame();
+        game = window.opspark.game;
+        circle = game.circle;
+        circles = game.circles;
+        update = game.update;
+        drawCircle = game.drawCircle;
+        checkCirclePosition = game.checkCirclePosition;
         done();
 
     });
@@ -146,48 +146,48 @@ describe('Circularity', function() {
         // check right boundary
         it('should move a circle to offscreen-left after moving offscreen-right', function() {
             let circle = { x: canvas.width + 5, y: 1, radius: 1 };
-            checkCircleBounds(circle);
+            checkCirclePosition(circle);
             expect(circle.x === -circle.radius).to.be.true;
         });
 
         it('should move a circle to offscreen-right after moving offscreen-left', function() {
             circle = { x: -5, y: 1, radius: 1 };
-            checkCircleBounds(circle);
+            checkCirclePosition(circle);
             expect(circle.x === canvas.width + circle.radius).to.be.true;
         });
 
         it('should move a circle to offscreen-top after moving offscreen-bottom', function() {
             circle = { x: 1, y: canvas.height + 5, radius: 1 };
-            checkCircleBounds(circle);
+            checkCirclePosition(circle);
             expect(circle.y === -circle.radius).to.be.true;
         });
 
         it('should move a circle to offscreen-bottom after moving offscreen-top', function() {
             circle = { x: 1, y: -5, radius: 1 };
-            checkCircleBounds(circle);
+            checkCirclePosition(circle);
             expect(circle.y === canvas.height + circle.radius).to.be.true;
         });
     });
 
-    describe('TODO 6: Call checkCircleBounds on each of your circles', function() {
+    describe('TODO 6: Call checkCirclePosition on each of your circles', function() {
         before(function() {
-            sinon.spy(runner, 'checkCircleBounds');
+            sinon.spy(game, 'checkCirclePosition');
         });
 
         after(function(done) {
-            runner.checkCircleBounds.restore();
+            game.checkCirclePosition.restore();
             done();
         });
 
-        it('should call checkCircleBounds 5 times', function() {
+        it('should call checkCirclePosition 5 times', function() {
             update();
-            expect(runner.checkCircleBounds.callCount).to.be.at.least(5);
+            expect(game.checkCirclePosition.callCount).to.be.at.least(5);
         });
 
-        it('should call checkCircleBounds on 5 different circles', function() {
+        it('should call checkCirclePosition on 5 different circles', function() {
             // every circle has an id number starting at 0
             for (var i = 0; i < 5; i++) {
-                expect(runner.checkCircleBounds.getCall(i).args[0].id === i).to.be.true;
+                expect(game.checkCirclePosition.getCall(i).args[0].id === i).to.be.true;
             }
         });
     });
@@ -195,8 +195,8 @@ describe('Circularity', function() {
     describe('TODO 7: Create a loop to draw 100 circles', function() {
         var isRepetitive;
         before(function() {
-            var makeRunnerString = opspark.makeRunner.toString().replace(/\s+/g, '');
-            var drawCircleCount = (makeRunnerString.match(/drawCircle\(\)/g) || []).length;
+            var makeGameString = opspark.makeGame.toString().replace(/\s+/g, '');
+            var drawCircleCount = (makeGameString.match(/drawCircle\(\)/g) || []).length;
 
             // I use 6 here because the student may have commented out their previous 5 drawCircle() calls rather than deleting them. Thus there should be at most 6 occurances of "drawCircle()"
             isRepetitive = drawCircleCount > 6;
@@ -214,7 +214,7 @@ describe('Circularity', function() {
     describe('TODO 8: Iterate over the Array', function() {
         var iterates;
         before(function() {
-            var updateString = runner.update.toString().replace(/\s+/g, '');
+            var updateString = game.update.toString().replace(/\s+/g, '');
             iterates = updateString.includes('varcircle=circles[i]');
         });
 
@@ -230,7 +230,7 @@ describe('Circularity', function() {
         
         before(function() {
             sinon.spy(physikz, "updatePosition");
-            sinon.spy(runner, 'checkCircleBounds');
+            sinon.spy(game, 'checkCirclePosition');
 
             // loop through circles and store the starting x/y positions
             for (var i = 0; i < circles.length; i++) {
@@ -240,7 +240,7 @@ describe('Circularity', function() {
         });
         
         after(function(done) {
-            runner.checkCircleBounds.restore();
+            game.checkCirclePosition.restore();
             physikz.updatePosition.restore();
             done();
         });
@@ -257,8 +257,8 @@ describe('Circularity', function() {
             expect(circlesMoved === circles.length);
         });
 
-        it('should call runner.checkCircleBounds on every circle in the circles Array', function() {
-            expect(runner.checkCircleBounds.callCount).to.equal(circles.length);
+        it('should call game.checkCirclePosition on every circle in the circles Array', function() {
+            expect(game.checkCirclePosition.callCount).to.equal(circles.length);
         });
     });
 });

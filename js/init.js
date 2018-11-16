@@ -10,10 +10,10 @@ var init = function (window) {
         fps = draw.fps('#000');
         
     
-    window.opspark.makeRunner = function() {
+    window.opspark.makeGame = function() {
         
-        window.opspark.runner = {};
-        var runner = window.opspark.runner;
+        window.opspark.game = {};
+        var game = window.opspark.game;
         
         ////////////////////////////////////////////////////////////////
         // ALL CODE GOES BELOW HERE                                   //
@@ -35,7 +35,7 @@ var init = function (window) {
         view.addChild(fps);
         app.addUpdateable(fps);
     
-        runner.checkCircleBounds = function(circle) {
+        game.checkCirclePosition = function(circle) {
             // TODO 5 : YOUR CODE STARTS HERE //////////////////////
             
             // if the circle has gone past the RIGHT side of the screen then place it on the LEFT
@@ -62,7 +62,7 @@ var init = function (window) {
             // TODO 4 : Update the circle's position //
 
             
-            // TODO 5 Part 2 : Call checkCircleBounds on your circles.
+            // TODO 5 Part 2 : Call game.checkCirclePosition on your circles.
            
 
             // TODO 8 : Iterate over the array
@@ -74,12 +74,12 @@ var init = function (window) {
         // NO CODE BELOW HERE                                             //
         ////////////////////////////////////////////////////////////////////
         
-        runner.circle = circle;
-        runner.circles = circles;
-        runner.drawCircle = drawCircle;
-        runner.update = update;
+        game.circle = circle;
+        game.circles = circles;
+        game.drawCircle = drawCircle;
+        game.update = update;
         
-        app.addUpdateable(window.opspark.runner);
+        app.addUpdateable(window.opspark.game);
     }
 };
 

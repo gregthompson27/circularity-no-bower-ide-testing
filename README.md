@@ -323,7 +323,7 @@ The *origin*, where the x-axis and y-axis intersect at 0, is always located in t
 
 ##### TODO Part 1) Complete the function to keep your circles in the screen
 
-We have created a function for you called `runner.checkCircleBounds`. The function accepts a `circle` as an argument and uses a series of conditional statements to determine if the circle is within the bounds of the `canvas`. If a circle leaves the bounds of the screen it will appear on the opposite side of where it exited. 
+We have created a function for you called `game.checkCirclePosition`. The function accepts a `circle` as an argument and uses a series of conditional statements to determine if the circle is within the bounds of the `canvas`. If a circle leaves the bounds of the screen it will appear on the opposite side of where it exited. 
 
 For example, if a circle leaves the `canvas` along the _right_ border, we need to place the circle at the _left_ border. We have provided code to check this for you:
 
@@ -349,9 +349,9 @@ The best way to start this is to hack away, testing one border at a time!
 
 CHALLENGE: The circle is centered around its own x and y position so we can find where its outer edges are located within the canvas by adding or subtracting its radius from its own x or y value. Use this information to make the circle's smoothly exit and enter the screen.
 
-##### TODO Part 2) Call runner.checkCircleBounds on each of your circles
+##### TODO Part 2) Call game.checkCirclePosition on each of your circles
 
-Great! Now that we have a function which will keep a circle within the screen, let's use it to continuously check our 5 circles. Within the `update` function call the `runner.checkCircleBounds` function, passing in each of the 5 circles to the function.
+Great! Now that we have a function which will keep a circle within the screen, let's use it to continuously check our 5 circles. Within the `update` function call the `game.checkCirclePosition` function, passing in each of the 5 circles to the function.
 
 #### TODO 6 : Take a Break!
 
@@ -411,7 +411,7 @@ Within the `update` function, below **TODO 8**, follow the pattern above and cre
 Awesome job! Now that we have our loop in place and we are iterating over our `circles` Array, let's use the `circle` that we pull out on each loop to do some cool stuff!
 
 1. Within the loop that you just created, call the `physikz.updatePosition(circle)` function.
-2. Then, call the `runner.checkCircleBounds(circle)` function.
+2. Then, call the `game.checkCirclePosition(circle)` function.
 3. Delete your calls to those functions from **TODO 4** and **TODO 6**
 4. Sit back and relax
 
