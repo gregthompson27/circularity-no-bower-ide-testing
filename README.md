@@ -320,7 +320,7 @@ A computer screen is nothing more than a graph with an *x-axis* and a *y-axis* m
 The *origin*, where the x-axis and y-axis intersect at 0, is always located in the top left corner of the browser window. As you move accross the screen from left to right, x values of pixels increase. As you move down the screen from top to bottom, the y values of pixels increases. 
 
 
-##### TODO Part 1) Make a function to keep your circles in the screen
+##### TODO Part 1) Complete the function to keep your circles in the screen
 
 We have created a function for you called `runner.checkCircleBounds`. The function accepts a `circle` as an argument and uses a series of conditional statements to determine if the circle is within the bounds of the `canvas`. If a circle leaves the bounds of the screen it will appear on the opposite side of where it exited. So, if a circle leaves the `canvas` along the _bottom_ border, we need to place the circle fully off the `canvas` at the _top_ border.
 
