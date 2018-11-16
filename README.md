@@ -244,14 +244,15 @@ We will want to draw many circles in this project so putting the code to draw on
 Modify the code under **TODO: 2** and assign `drawCircle` to a function with the following code block:
 
 ````javascript
+// TODO 2: Draw a circle //
 var drawCircle = function() {
-    // TODO 2: Draw a circle //
     circle = draw.randomCircleInArea(canvas, true, true, '#999', 2);
     physikz.addRandomVelocity(circle, canvas);
     view.addChild(circle);
     circles.push(circle);
-    // other code...
 }
+// other code...
+
 ````
 
 ##### What does this function actually do?
