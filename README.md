@@ -326,9 +326,9 @@ We have created a function for you called `runner.checkCircleBounds`. The functi
 
 For example, if a circle leaves the `canvas` along the _right_ border, we need to place the circle at the _left_ border. We have provided code to check this for you:
 
-	if(circle.x > canvas.width) {
+	if (circle.x > canvas.width) {
 		circle.x = 0;
-	}
+	}	
 
 To do this for each border, you'll have to make use of the following pieces of data:
 
