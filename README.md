@@ -322,9 +322,15 @@ The *origin*, where the x-axis and y-axis intersect at 0, is always located in t
 
 ##### TODO Part 1) Complete the function to keep your circles in the screen
 
-We have created a function for you called `runner.checkCircleBounds`. The function accepts a `circle` as an argument and uses a series of conditional statements to determine if the circle is within the bounds of the `canvas`. If a circle leaves the bounds of the screen it will appear on the opposite side of where it exited. So, if a circle leaves the `canvas` along the _bottom_ border, we need to place the circle fully off the `canvas` at the _top_ border.
+We have created a function for you called `runner.checkCircleBounds`. The function accepts a `circle` as an argument and uses a series of conditional statements to determine if the circle is within the bounds of the `canvas`. If a circle leaves the bounds of the screen it will appear on the opposite side of where it exited. 
 
-To do this, you'll have to lean on what you know:
+For example, if a circle leaves the `canvas` along the _right_ border, we need to place the circle at the _left_ border. We have provided code to check this for you:
+
+	if(circle.x > canvas.width) {
+		circle.x = 0;
+	}
+
+To do this for each border, you'll have to make use of the following pieces of data:
 
     canvas.width    // The the width of our canvas.
     canvas.height   // The height of our canvas.
@@ -334,12 +340,7 @@ To do this, you'll have to lean on what you know:
     
 <img src="img/screenBounds.png" height="300px">
 
-Since the size of a browser window can be changed and depends on screen resolution, the width and height values will never be the same. Therefore, we must use a *variable*! In our program we have done this for you by providing the values: 
- 
-    canvas.width    // The the width of our canvas.
-    canvas.height   // The height of our canvas.
-
-The `canvas` is a data type known as an Object (we'll learn more about this later) which represents the blank screen and allows us to add drawings to it. The canvas has 2 very important *properties* `.width` and `.height` that provide us with size of the window. Using this data, along with the knowing where our origin is, we can easily tell whether or not an image is in view by checking the image's x/y position to see if it contained within the box (0, 0) -> (canvas.width, canvas.height). 
+The `canvas` represents the blank screen and allows us to add drawings to it. The canvas has 2 very important *properties* `.width` and `.height` that calculate the size of the window which may change depending on screen resolution or screen size.
 
 Write a test for each border of the canvas that checks if the circle has fully exited the canvas by _that_ border. Using a chain of `if`, `else-if` statements, you'll need one test for each border, right-side, left-side, top, and bottom. If a circle leaves the canvas by one of its borders, you need to place the circle fully off the canvas at the opposite border.  Dig?
 
