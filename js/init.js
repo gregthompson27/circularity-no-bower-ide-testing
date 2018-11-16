@@ -38,20 +38,20 @@ var init = function (window) {
         runner.checkCircleBounds = function(circle) {
             // TODO 5 : YOUR CODE STARTS HERE //////////////////////
             
-            // if the circle has gone out the right side of the screen then place it off-screen left
-            if ( circle.x > canvas.width + circle.radius ) {
-                circle.x = 0 - circle.radius;
+            // if the circle has gone past the RIGHT side of the screen then place it on the LEFT
+            if ( circle.x > canvas.width ) {
+                circle.x = 0;
             } 
-            // TODO 5a) if the circle has gone out of the left side of the screen then place it off-screen right
+            // TODO 5a) if the circle has gone past of the LEFT side of the screen then place it on the RIGHT
             else if ( / * Fill me in! * / ) {
                 
             } 
 
-            // TODO 5b) if the circle has gone out of the top side of the screen then place it off-screen bottom
+            // TODO 5b) if the circle has gone past of the TOP side of the screen then place it on the BOTTOM
             if ( / * Fill me in! * / ) {
                 
             }
-            // TODO 5c) if the circle has gone out of the bottom side of the screen then place it off-screen top 
+            // TODO 5c) if the circle has gone past of the BOTTOM side of the screen then place it OFF-SCREEN TOP
             else if ( / * Fill me in! * / ) {
             
             }
