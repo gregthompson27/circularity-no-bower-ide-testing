@@ -279,28 +279,15 @@ Pretty, right? But we want to draw 100 circles! If we were to call this function
 
 #### TODO 4 : Move your Circles!
 
-Awesome, let's do some fun stuff with our circles now.  Remember that our `update()` method is called 60 times per second, so it gives us the perfect place to update properties of our display objects in order to create the illusion of motion, otherwise known as, _animation_! To get our circles to move we will use the `physikz.updatePosition()` method which accepts a circle as an argument. 
+Awesome, let's do some fun stuff with our circles now.  Find the `function update()` where we will write code to animate our circles. 
 
-Our circles are all stored in the `circles` **Array**. Arrays are _zero-indexed_ lists of objects.  Basically, an Array acts as a container, into which we can throw objects, like strings, numbers, or circles. We call the things we throw into Arrays, _items_ or _elements_, as in, the _elements_ of our Array.
+Remember that our `update()` method is called 60 times per second (also referred to as 60 ticks per second). To get our circles to move we will use the `physikz.updatePosition( <objectToMove> )` method which accepts a circle as an argument. 
 
-To retrieve an individual _element_ from an Array, we can use _Array syntax_, which uses the name of the Array, followed by square brackets that enclose a number representing the position of the element.
+However, our circles are all stored in the `circles` **Array**. So, to retrieve an individual circle from our `circles` Array, we must use _Bracket Notation_:
 
-So, if we had an Array like this:
+	circles[ <index> ]
 
-````javascript
-var friends = ['John', 'Max', 'George', 'Ben', 'Steve', 'Brian'];
-````
-
-Then we can access the elements of the `friends` Array like so:
-
-````javascript
-var name = friends[1];
-console.log(name); // prints Max
-````
-
-So, above, we used _Bracket Notation_ to access the second element of the `friends` Array, `friends[1]`, which equates to `Max`.  Because Arrays are _zero-indexed_, the first element is at index 0, the second element is at index 1, and so on.
-
-Now, within in the `update` function, use Bracket Notation to pull out the five circles from the `circles` array and pass them to the `physikz.updatePosition()` function. Below is an example of passing the first circle in the array to the function:
+Below is an example of passing the first circle in the array to the function - how can you call this function on the 5 circles in our `circles` array?
 
 ````javascript
 var update = function() {
