@@ -21,7 +21,7 @@ Also at: http://bit.ly/op-spark-circularity
       - [TODO 1 : Declare Our Variables](#todo-1--declare-our-variables)
       - [TODO 2 : Create a function to draw a circle](#todo-2--create-a-function-to-draw-a-circle)
       - [TODO 3 : Draw 3 circles!](#todo-3--draw-3-circles!)
-      - [TODO 4 : Move your Circles!](#todo-4--move-your-circles!)
+      - [TODO 4 : Move your circles](#todo-4--move-your-circles)
     - [Animate Our Circles](#animate-our-circles)
       - [TODO 5 : Keep your circles in the screen](#todo-5--keep-your-circles-in-the-screen)
       - [TODO 6 : Take a break!](#todo-6--take-a-break!)
@@ -277,7 +277,7 @@ functionName(argument1, argument2, ...);
 
 Pretty, right? But we want to draw 100 circles! If we were to call this function 100 times in our code, it would violate the **DRY Rule: D**ont **R**epeat **Y**ourself. Keep this in mind as we move on. We'll find a better way to do this!
 
-#### TODO 4 : Move your Circles!
+#### TODO 4 : Move your circles
 
 Awesome, let's do some fun stuff with our circles now.  Find the `function update()` where we will write code to animate our circles. 
 
