@@ -340,7 +340,7 @@ CHALLENGE: The circle is centered around its own x and y position so we can find
 
 Great! Now that we have a function which will keep a circle within the screen, let's use it to continuously check our 5 circles. Within the `update` function call the `game.checkCirclePosition` function, passing in each of the 5 circles to the function.
 
-#### TODO 6 : Take a Break!
+#### TODO 6 : Take a break!
 
 Congrats! You have made a beautiful program that creates 5 circles, animates them, and keeps them within the screen. Take a 10 minute break from coding and reflect on the code that you have just written. Do you understand what each component does? 
 
