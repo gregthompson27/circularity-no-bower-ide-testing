@@ -307,8 +307,7 @@ A computer screen is nothing more than a graph with an *x-axis* and a *y-axis* m
 
 The *origin*, where the x-axis and y-axis intersect at 0, is always located in the top left corner of the browser window. As you move accross the screen from left to right, x values of pixels increase. As you move down the screen from top to bottom, the y values of pixels increases. 
 
-
-##### TODO Part 1) Complete the function to keep your circles in the screen
+##### TODO Part 1) Call game.checkCirclePosition on each of your circles
 
 We have created a function for you called `game.checkCirclePosition`. The function accepts a `circle` as an argument and uses a series of conditional statements to determine if the circle is within the bounds of the `canvas`. If a circle leaves the bounds of the screen it will appear on the opposite side of where it exited. 
 
@@ -318,7 +317,11 @@ For example, if a circle leaves the `canvas` along the _right_ border, we need t
 		circle.x = 0;
 	}	
 
-To do this for each border, you'll have to make use of the following pieces of data:
+Within the `update` function call the `game.checkCirclePosition()` function, passing in each of the 5 circles to the function using bracket notation.
+
+##### TODO Part 2) Complete the function to keep your circles in the screen
+
+You'll notice that the function is incomplete. It only checks the right border! To do this for each border, you'll have to make use of the following pieces of data:
 
     canvas.width    // The the width of our canvas.
     canvas.height   // The height of our canvas.
@@ -330,15 +333,11 @@ To do this for each border, you'll have to make use of the following pieces of d
 
 The `canvas` represents the blank screen and allows us to add drawings to it. The canvas has 2 very important *properties* `.width` and `.height` that calculate the size of the window which may change depending on screen resolution or screen size.
 
-Write a test for each border of the canvas that checks if the circle has fully exited the canvas by _that_ border. Using a chain of `if`, `else-if` statements, you'll need one test for each border, right-side, left-side, top, and bottom. If a circle leaves the canvas by one of its borders, you need to place the circle fully off the canvas at the opposite border.  Dig?
+Back in the `game.checkCirclePosition` function write a test for each border of the canvas that checks if the circle has fully exited the canvas by _that_ border. Using a chain of `if`, `else-if` statements, you'll need one test for each border, right-side, left-side, top, and bottom. If a circle leaves the canvas by one of its borders, you need to place the circle fully off the canvas at the opposite border.  Dig?
 
 The best way to start this is to hack away, testing one border at a time!
 
 CHALLENGE: The circle is centered around its own x and y position so we can find where its outer edges are located within the canvas by adding or subtracting its radius from its own x or y value. Use this information to make the circle's smoothly exit and enter the screen.
-
-##### TODO Part 2) Call game.checkCirclePosition on each of your circles
-
-Great! Now that we have a function which will keep a circle within the screen, let's use it to continuously check our 5 circles. Within the `update` function call the `game.checkCirclePosition` function, passing in each of the 5 circles to the function.
 
 #### TODO 6 : Take a break!
 
