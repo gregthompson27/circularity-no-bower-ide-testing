@@ -62,7 +62,7 @@ var init = function (window) {
             // TODO 4 : Update the circle's position //
 
             
-            // TODO 5 Part 2 : Call game.checkCirclePosition on your circles.
+            // TODO 5 : Call game.checkCirclePosition on your circles.
            
 
             // TODO 8 : Iterate over the array
