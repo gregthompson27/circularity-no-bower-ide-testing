@@ -309,7 +309,7 @@ The *origin*, where the x-axis and y-axis intersect at 0, is always located in t
 
 ##### TODO Part 1) Call game.checkCirclePosition on each of your circles
 
-We have created a function for you called `game.checkCirclePosition`. The function accepts a `circle` as an argument and uses a series of conditional statements to determine if the circle is within the bounds of the `canvas`. If a circle leaves the bounds of the screen it will appear on the opposite side of where it exited. 
+We have created a function for you called `game.checkCirclePosition`. The function accepts a `circle` as an argument and uses a series of `if` statements to determine if the circle is within the bounds of the `canvas`. If a circle leaves the bounds of the screen it will appear on the opposite side of where it exited. 
 
 For example, if a circle leaves the `canvas` along the _right_ border, we need to place the circle at the _left_ border. We have provided code to check this for you:
 
