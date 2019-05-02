@@ -23,7 +23,6 @@ var init = function (window) {
 
 
         // TODO 2 : Create a function that draws a circle  //
-        var drawCircle;
         
 
         // TODO 3 : Call the drawCircle function 5 times //
@@ -58,7 +57,7 @@ var init = function (window) {
             // YOUR TODO 5 CODE ENDS HERE //////////////////////////
         }
     
-        var update = function() {
+        function update() {
             // TODO 4 : Update the circle's position //
 
             
