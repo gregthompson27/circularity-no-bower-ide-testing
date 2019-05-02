@@ -245,7 +245,7 @@ Modify the code under **TODO: 2** and assign `drawCircle` to a function with the
 
 ````javascript
 // TODO 2: Draw a circle //
-var drawCircle = function() {
+function drawCircle() {
     circle = draw.randomCircleInArea(canvas, true, true, '#999', 2);
     physikz.addRandomVelocity(circle, canvas);
     view.addChild(circle);
@@ -290,7 +290,7 @@ However, our circles are all stored in the `circles` **Array**. So, to retrieve 
 Below is an example of passing the first circle in the array to the function - how can you call this function on the 5 circles in our `circles` array?
 
 ````javascript
-var update = function() {
+function update() {
     // TODO 4 : Update the circle's position //
     physikz.updatePosition(circles[0]);
     // code to call the function on the other 4 circles...
