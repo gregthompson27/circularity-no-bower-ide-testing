@@ -231,8 +231,8 @@ Find **TODO 1** and declare our variables like so:
 // other code...
 
 // TODO 1: Declare our variables //
-var circle;
-var circles = [];
+var circle;		// variable to hold a single circle when creating circles / iterating
+var circles = [];	// variable to store all circles in one Array
 
 // other code...
 ````
@@ -269,13 +269,17 @@ Lastly we save each new circle in an array using the `.push()` method. Doing so 
 
 #### TODO 3 : Draw 5 circles!
 
-Now, Call this function 5 times to see 5 circles appear on the screen. You can call the function using the following syntax:
+Now, Call this function: You can call the function using the following syntax:
 
 ```javascript
-functionName(argument1, argument2, ...);
+functionName(<arguments go here if the function has parameters>);
 ```
 
-Pretty, right? But we want to draw 100 circles! If we were to call this function 100 times in our code, it would violate the **DRY Rule: D**ont **R**epeat **Y**ourself. Keep this in mind as we move on. We'll find a better way to do this!
+##### Save your code, Refresh your game
+
+You should now see 1 circle appear. Call the function 4 more times so that you have a total of 5 circles.
+
+For now, by copying and pasting these function calls we are violating the **DRY Rule: D**ont **R**epeat **Y**ourself. Keep this in mind as we move on. We'll find a better way to do this!
 
 #### TODO 4 : Move your circles
 
