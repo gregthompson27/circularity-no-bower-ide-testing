@@ -389,14 +389,14 @@ for (var i = 0; i < myArray.length; i++) {
 ```
 How can we apply this pattern to our `circles` array? What code do we want to execute for each value?
 
-Within the `update` function, below **TODO 8**, follow the pattern above and create a loop that will iterate over the `circles` array and assign `circle` to the element at the current index `i`. 
+Within the `update` function, below **TODO 8**, follow the pattern above and create a loop that will iterate over the `circles` array and create a variable `var eachCircle` for each circle in the Array. 
 
 #### TODO 9 : Move all our circles and keep them all in bounds
 
 Awesome job! Now that we have our loop in place and we are iterating over our `circles` Array, let's use the `circle` that we pull out on each loop to do some cool stuff!
 
-1. Within the loop that you just created, call the `physikz.updatePosition(circle)` function.
-2. Then, call the `game.checkCirclePosition(circle)` function.
+1. Within the loop that you just created, call the `physikz.updatePosition(eachCircle)` function.
+2. Then, call the `game.checkCirclePosition(eachCircle)` function.
 3. Delete your calls to those functions from **TODO 4** and **TODO 5**
 4. Sit back and relax
 
