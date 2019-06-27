@@ -379,7 +379,6 @@ Iteration is the process of accessing every element in an array and performing s
 To iterate we can follow this pattern
 
 ```javascript
-var myArray = [<values of the array go here>];
 
 for (var i = 0; i < myArray.length; i++) {
     var eachValue = myArray[i];
