@@ -397,7 +397,7 @@ Awesome job! Now that we have our loop in place and we are iterating over our `c
 
 1. Within the loop that you just created, call the `physikz.updatePosition(circle)` function.
 2. Then, call the `game.checkCirclePosition(circle)` function.
-3. Delete your calls to those functions from **TODO 4** and **TODO 6**
+3. Delete your calls to those functions from **TODO 4** and **TODO 5**
 4. Sit back and relax
 
 Congrats!
