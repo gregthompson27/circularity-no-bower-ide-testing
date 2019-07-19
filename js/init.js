@@ -19,16 +19,14 @@ var init = function (window) {
         // ALL CODE GOES BELOW HERE                                   //
         ////////////////////////////////////////////////////////////////
         
-        // TODO 1 : Declare and initialize our variables //
+        // TODO 1 : Declare and initialize our variables
 
 
-        // TODO 2 : Create a function that draws a circle  //
+        // TODO 2 : Create a function that draws a circle 
         
 
-        // TODO 3 : Call the drawCircle function 5 times //
+        // TODO 3 / 7 : Call the drawCircle function 
 
-
-        // TODO 7 : Create a Loop to call drawCircle 100 times
 
     
         view.addChild(fps);
