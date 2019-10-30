@@ -8,120 +8,53 @@ Also at: http://bit.ly/op-spark-circularity
 **Table of Contents**
 
 - [Circularity](#circularity)
+  - [Prerequisites](#prerequisistes)
   - [Installation](#installation)
   - [Overview](#overview)
-    - [Specs](#specs)
-    - [Take Away](#take-away)
-    - [Entering Code](#entering-code)
-    - [Type of App : Web](#type-of-app--web)
-  - [Lesson Steps](#lesson-steps)
-    - [Initializing Our App](#initializing-our-app)
-      - [Loops To The Rescue](#loops-to-the-rescue)
-    - [TODOs](#todos)
-      - [TODO 1 : Declare Our Variables](#todo-1--declare-our-variables)
-      - [TODO 2 : Create a function to draw a circle](#todo-2--create-a-function-to-draw-a-circle)
-      - [TODO 3 : Draw 3 circles!](#todo-3--draw-3-circles!)
-      - [TODO 4 : Move your circles](#todo-4--move-your-circles)
-      - [TODO 5 : Keep your circles in the screen](#todo-5--keep-your-circles-in-the-screen)
-      - [TODO 6 : Take a break!](#todo-6--take-a-break)
-      - [TODO 7 : Draw 100 circles](#todo-7--draw-100-circles)
-      - [TODO 8 : Iterate over the array](#todo-8--Iterate-over-the-array)
-      - [TODO 9 : Move all our circles and keep them all in bounds](#todo-9--move-all-our-circles-and-keep-them-all-in-bounds)
+  - [Loops To The Rescue](#loops-to-the-rescue)
+    - [While Loops](#while-loops)
+    - [For Loops](#for-loops)
+    - [Arrays and Iterating over Arrays](#arrays-and-iterating-over-arrays)
+  - [TODOs](#todos)
+	- [TODO 1 : Declare Our Variables](#todo-1--declare-our-variables)
+    - [TODO 2 : Create a function to draw a circle](#todo-2--create-a-function-to-draw-a-circle)
+    - [TODO 3 : Draw 3 circles!](#todo-3--draw-3-circles!)
+    - [TODO 4 : Move your circles](#todo-4--move-your-circles)
+    - [TODO 5 : Keep your circles in the screen](#todo-5--keep-your-circles-in-the-screen)
+    - [TODO 6 : Take a break!](#todo-6--take-a-break)
+    - [TODO 7 : Draw 100 circles](#todo-7--draw-100-circles)
+    - [TODO 8 : Iterate over the array](#todo-8--Iterate-over-the-array)
+    - [TODO 9 : Move all our circles and keep them all in bounds](#todo-9--move-all-our-circles-and-keep-them-all-in-bounds)
+
+## Prerequisites
+* Make sure your github account is linked to Greenlight
+* You have a coding workspace. You can follow instructions found [here](https://github.com/OperationSpark/github-ide-setup/blob/master/README.md) to create an online coding workspace in Codenvy or offline using VS Code.
+* You have the `os` tool installed. To verify if you have the `os` tool installed, go to the bash terminal in your coding workspace and type in the command: `os --version`. If you receive an error that says, `os install command not found` the opspark CLI is not installed. To install it, enter the command `npm intall -g opspark` in your bash terminal. When the installation is complete try `os --version` again.
 
 ## Installation
-* Make sure your github and cloud9 accounts are linked to Greenlight
-* Open your first website workspace
-* go to your bash terminal (located at the bottom of the cloud9 workspace) and type in the command `os install`. Hit enter.
-
-NOTE: If you receive an error that says, `os install command not found` the opspark CLI is not installed. To install it, enter the command `npm intall -g opspark` in your bash terminal. When the installation is complete try `os install` again.
-
+* go to your bash terminal and type in the command `os install`. Hit enter.
 * If prompted, login with your github credentials
 * Use your arrow keys to highlight your course and hit enter. hit enter again to confirm.
 * Use your arrow keys to highlight `circularity` and hit enter. hit enter again to confirm.
 * open up the index.html file and press Run at the top of your workspace. You will be editing this file.
 
-## (SKIP IF ALREADY INSTALLED) Installation without 'os install'
-
-Create a new Cloud9 workspace and clone the project from github.com:
-
-1. From your Cloud9 Dashboard, find in the upper left corner and click the green button, "Create New Workspace" > "Clone From URL":
-
-    <img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/c9-create-new-workspace-2018.png" width=600>
-
-2. In the "Source URL" form input, copy and paste in the following URL (see A):
-    
-        https://github.com/OperationSpark/circularity.git
-    
-    Then, in the environment selection box, select "HTML5" (see B).  Finally, click the green button "Create" (see C).
-    
-    <img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/c9-clone-from-github.png" width=600>
-
-4. Now, when the workspace is loaded, select the command-line in the bottom window pane, and enter the command `bower install`, then press `Enter`, like this:
-
-    <img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/c9-bower-install-circularity.png" width=600>
-
-    You'll see some test flying by on the command-line as some required files are installed... and when complete, you'll see something like this:
-    
-    <img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/c9-bower-installed-circularity.png" width=600>
-
-Nice, you're in business...
-
-***
-
 ## Overview
 
-### Specs
+The portrait of the programmer as a young artist continues, using random number generation, color, and velocity applied to circles in this little motion poem. Using the draw line API, you'll create a cool randomized piece of art. 
 
-The portrait of the programmer as a young artist continues, using random number generation, color, and velocity applied to circles in this little motion poem.  As usual, we're going to be drawing to an HTML5 Canvas element using the drawing API of the CreateJS module, EaselJS, and our helper library, draw, that simplifies the drawing process somewhat.
-
-### Take Away
-
-Using the draw line API to create a cool randomized piece of art.
-
-Some concepts you'll learn are:
-
-
+Some concepts you'll practice and learn:
 * Drawing with CreateJS and our draw utility.
 * Leveraging the power of built-in and 3rd party API (DRY), like Math and opspark-draw.
 * Variable declaration and initialization.
 * Function invocation and passing arguments to functions.
-* The for loop.
+* Looping.
 * Conditional statements - making decisions in code.
 * Recognizing code blocks.
 * Calculating coordinates in a cartesian system.
 * Calculating boundaries.
 * Animating.
-* Pair programming.
-
-### Entering Code
-
-As we work through the app, you'll find `// TODO //` notes in our `app.js` file, and _under_ these `TODO` lines is where you'll enter the code we need to type.  It's important you enter the code you need to type for the step under these `TODO` place markers, because code is executed in a particular order.
-
-So, to complete a lesson step, _find_ the `TODO` place marker in the appropriate JavaScript file:
-
-**EXAMPLE**
-
-<img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/find-todo.png">
-
-...then put your cursor on the line below the `TODO`, and enter the code from the current lesson step:
-
-**EXAMPLE**
-
-<img src="https://raw.githubusercontent.com/OperationSpark/using-c9/master/img/todo-done.png">
-
-Sweet!
-
-### Type of App : Web
 
 Note that **this app will run _in a web browser_**, preferably Chrome.
-
-***
-
-## Lesson Steps
-
-To run the program open the file `index.html` and press "Run". All of our coding will happen in the `js/init.js` file.
-
-***
 
 ### Initializing Our App
 
@@ -137,7 +70,7 @@ Our motion poem will contain 100 randomly drawn circles, arranged randomly withi
 
 We want to draw 100 circles, but we don't want to write the code to do so 100 times.  That would be a silly waste of time and effort, making the code very difficult to maintain.
 
-#### Loops To The Rescue
+## Loops To The Rescue
 
 Every programming language comes with features built-in to help you implement repetative processes, like looping over a list of data, or drawing a circle 100 times.  If we want to do anything more than once, we can use a _loop_, and is most often best practice to do so. 
 
@@ -187,7 +120,7 @@ while(pushupsDone <= 10) {
 How would you modify this loop so that it does `100` pushups instead of just `10`?
 
 ### For Loops
-Another kind of loop we will use is the `for` loop. The for loops takes the components of a while loop pattern used in the previous example and condenses it into one line. To create a for loop that runs 100 times we may write something like this:
+Another kind of loop we will use is the `for` loop. The for loops takes the components of a while loop pattern used in the previous example and condenses it into one line. To produce the same result as above using a `for` loop we could write:
 
 ````javascript
 for(var pushupsDone = 1; pushupsDone <= 10; pushupsDone++) {
@@ -195,19 +128,17 @@ for(var pushupsDone = 1; pushupsDone <= 10; pushupsDone++) {
 }
 ````
 
-After the keyword `for` are parentheses where you setup your for loop. Here is where you define how the loops starts, when it ends, and how you want to move on from one loop to the next. There are three parts to it:
+After the keyword `for` are parentheses and curly braces which form a `{ code block }`. Like the `while` loop above, the `{ code block }` contains the code that we wish to repeat. The parentheses then takes the other three lines of code and lists them in the following order: 
 
-* **initialization** : `var pushupsDone = 1;`
-	* a variable `pushupsDone` is initialized to act as a counter to keep track of how many times we have run our loop. We start at 0.
-* **stop condition** : `pushupsDone <= 10`
-	* This statement is the condition against which we check on each loop. If `pushupsDone` is less than or equal to `10`, the code block for the loop will execute.
-* **post condition** : `i++;`
-	* This statement _increments_ (adds 1 to) the `pushupsDone` variable and is executed after each run of the loop.
-	* NOTE: `pushupsDone++;` is shorthand for `pushupsDone = pushupsDone + 1;`, and you'll see the `++` or `--` operators used often in code to accomplish this type of pattern.
+* **Start** : `var pushupsDone = 1;`
+	* Use the Variable `pushupsDone` to keep track of how many loops we've done.
+* **Stop** : `pushupsDone <= 10`
+	* Keep repeating while (as long as) `pushupsDone` is less than or equal to `10`
+* **Update* : `pushupsDone++;`
+	* increase `pushupsDone` *after* each repetition.
+	* `pushupsDone++;` is shorthand for `pushupsDone = pushupsDone + 1;`, and you'll see the `++` or `--` operators used often in code to accomplish this type of pattern.
 
-Finally, we have our code block within the braces `{ }` which contains the code that we want to repeat, along with the variable that will change from loop to loop.
-
-### Iterating over an Array
+### Arrays and Iterating over Arrays
 
 For-loops also provide a convenient way to access elements of an Array one at a time. Arrays are *zero-indexed* lists of data. Basically, an Array acts as a container, into which we can throw objects, like strings, numbers, or circles. We call the things we throw into Arrays, _items_ or _elements_, as in, the _elements_ of our Array. Arrays are contained within square brackets `[ ]` and are stored in variables.
 
@@ -240,6 +171,8 @@ As the value of `i` changes within the loop, so too will the value of `name` as 
 ***
 
 ### TODOs
+
+To run the program **right-click** on the file `index.html` and select "Preview". All of our coding will happen in the `js/init.js` file.
 
 #### TODO 1 : Declare Our Variables
 
