@@ -96,11 +96,14 @@ console.log("pushups done: 10");
 
 To do this using a loop we need answers to the 3 questions:
 
-**Question 1. What do we want to repeat?** `console.log()` a message about how many pushups we've done.
+**What do we want to repeat?** 
+- `console.log()` a message about how many pushups we've done.
 
-**Question 2. What changes from loop to loop?** The number of pushups that we've done
+**What changes from loop to loop?** 
+- The number of pushups that we've done
 
-**Question 3. How long will the loop run?** Until we've done 10 pushups
+**How long will the loop run?** 
+- Until we've done 10 pushups
 
 Using a `while` loop, we can accomplish this in only 4 lines of code, rather than 10
 
@@ -136,7 +139,7 @@ After the keyword `for` are parentheses and curly braces which form a `{ code bl
 	* Use the Variable `pushupsDone` to keep track of how many loops we've done.
 * **Stop** : `pushupsDone <= 10`
 	* Keep repeating while (as long as) `pushupsDone` is less than or equal to `10`
-* **Update* : `pushupsDone++;`
+* **Update** : `pushupsDone++;`
 	* increase `pushupsDone` *after* each repetition.
 	* `pushupsDone++;` is shorthand for `pushupsDone = pushupsDone + 1;`, and you'll see the `++` or `--` operators used often in code to accomplish this type of pattern.
 
