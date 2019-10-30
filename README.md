@@ -14,9 +14,10 @@ Also at: http://bit.ly/op-spark-circularity
   - [Loops To The Rescue](#loops-to-the-rescue)
     - [While Loops](#while-loops)
     - [For Loops](#for-loops)
-    - [Arrays and Iterating over Arrays](#arrays-and-iterating-over-arrays)
+    - [Arrays](#arrays)
+    - [Iterating over Arrays](#Iterating-over-arrays)
   - [TODOs](#todos)
-	- [TODO 1 : Declare Our Variables](#todo-1--declare-our-variables)
+    - [TODO 1 : Declare Our Variables](#todo-1--declare-our-variables)
     - [TODO 2 : Create a function to draw a circle](#todo-2--create-a-function-to-draw-a-circle)
     - [TODO 3 : Draw 3 circles!](#todo-3--draw-3-circles!)
     - [TODO 4 : Move your circles](#todo-4--move-your-circles)
@@ -140,7 +141,7 @@ After the keyword `for` are parentheses and curly braces which form a `{ code bl
 	* increase `pushupsDone` *after* each repetition.
 	* `pushupsDone++;` is shorthand for `pushupsDone = pushupsDone + 1;`, and you'll see the `++` or `--` operators used often in code to accomplish this type of pattern.
 
-### Arrays and Iterating over Arrays
+### Arrays
 
 For-loops also provide a convenient way to access elements of an Array one at a time. Arrays are *zero-indexed* lists of data. Basically, an Array acts as a container, into which we can throw objects, like strings, numbers, or circles. We call the things we throw into Arrays, _items_ or _elements_, as in, the _elements_ of our Array. Arrays are contained within square brackets `[ ]` and are stored in variables.
 
@@ -163,7 +164,11 @@ friends[1];			// returns "Max"
 friends[friends.length-1];	// returns "Brian". 
 ````
 
-The `index` for the final line of code is calculated using the `friends.length` property which always returns the number of elements in the Array, in this case `6`. Therefore, this calculated index is `6 - 1 === 5`. Starting at `0`, count the indexes for the value of the `friends` Array and confirm that the last index is in fact `5`. 
+The `index` for the final line of code is calculated using the `friends.length` property which always returns the number of elements in the Array, in this case `6`. Therefore, this calculated index is `6 - 1 === 5`. 
+
+**Starting at `0`, count the indexes for the value of the `friends` Array and confirm that the last index is in fact `5`.**
+
+### Iterating over Arrays
 
 Suppose I wanted to print out a message saying `"Hello John"`, `"Hello Max"` and so on with _every_ value in the array. I could hard code this by writing:
 
