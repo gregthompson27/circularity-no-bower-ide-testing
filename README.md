@@ -79,7 +79,9 @@ Loops are a great tool to repeat a `{ code block }` a specific number of times a
 To repeatedly execute some code using a loop, we answer 3 questions:
 
 **1. What do we want to repeat?**
+
 **2. What changes from loop to loop?**
+
 **3. How long will the loop run?**
 
 ### While Loops
