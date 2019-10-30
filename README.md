@@ -96,14 +96,11 @@ console.log("pushups done: 10");
 
 To do this using a loop we need answers to the 3 questions:
 
-**What do we want to repeat?** 
-- `console.log()` a message about how many pushups we've done.
+**What do we want to repeat?** `console.log()` a message about how many pushups we've done.
 
-**What changes from loop to loop?** 
-- The number of pushups that we've done
+**What changes from loop to loop?** The number of pushups that we've done
 
-**How long will the loop run?** 
-- Until we've done 10 pushups
+**How long will the loop run?** Until we've done 10 pushups
 
 Using a `while` loop, we can accomplish this in only 4 lines of code, rather than 10
 
@@ -151,27 +148,64 @@ For-loops also provide a convenient way to access elements of an Array one at a 
 var friends = ['John', 'Max', 'George', 'Ben', 'Steve', 'Brian'];
 ````
 
-To retrieve an individual _element_ from an Array, we can use *Bracket Notation*, which uses the name of the Array, followed by square brackets that enclose a number representing the position of the element.
+To retrieve an individual _element_ from an Array, we can use *Bracket Notation* which looks like this:
 
-So, we can access the elements of the `friends` Array like so:
+```javascript
+arrayName[index] 	// Bracket Notation
+```
+
+The `index` is a value's position in the Array. The first value's position is `0`, not `1`. So, we can access the elements of the `friends` Array like so:
 
 ````javascript
-var name = friends[1];
-console.log(name); // prints Max
+friends[0];			// returns "John"
+friends[1];			// returns "Max"
+// so on...
+friends[friends.length-1];	// returns "Brian". 
 ````
 
-So, above, we used *Bracket Notation* to access the second element of the `friends` Array, `friends[1]`, which equates to `Max` and then log that value to the console. Because Arrays are zero-indexed, the first element is at index 0, the second element is at index 1, and so on.
+The `index` for the final line of code is calculated using the `friends.length` property which always returns the number of elements in the Array, in this case `6`. Therefore, this calculated index is `6 - 1 === 5`. Starting at `0`, count the indexes for the value of the `friends` Array and confirm that the last index is in fact `5`. 
 
-When we want to access _every_ value within an array, this is called *iterating*. Iterating is the process of accessing each value of an Array using a for loop. This works by using the counter variable of a for loop (often named `i` - short for index) as a placeholder for the numbered index we want to access like so: 
+Suppose I wanted to print out a message saying `"Hello John"`, `"Hello Max"` and so on with _every_ value in the array. I could hard code this by writing:
+
+```javascript
+console.log("Hello " + friends[0]);	// "Hello John"
+console.log("Hello " + friends[1]);	// "Hello Max"
+// so on...
+console.log("Hello " + friends[friends.length-1]);	// "Hello Brian"
+```
+
+But this is very repetitive. Using loops we can accomplish the same result. First, we must answer the 3 questions:
+
+**What do we want to repeat?** `console.log()` a message saying `"Hello"` to each name in the `friends` Array
+
+**What changes from loop to loop?** The Numbered `index` used in Bracket Notation which changes the name we are accessing from the `friends` Array
+
+**How long will the loop run?** Until we've said `"Hello"` to every name in the `friends` Array.
+
+Using a `while` loop, the solution would then look like this:
 
 ````javascript
-for (var i = 0; i < friends.length; i++) {
-    var name = friends[i]. 
-    console.log(name); // prints a different friend's name on each loop
+// use a Variable to keep track of the friend index we are accessing. The first index is 0
+var friendIndex = 0;
+
+// Keep repeating while (as long as) index is less than or equal to the last index of the Array, calculated using the friends.length property
+while(friendIndex <= friends.length - 1) {
+
+	// use the Variable `friendIndex` instead of a hard coded Number
+	console.log("Hello " + friends[friendIndex]);
+
+	// increase `friendIndex` after each repetition
+	friendIndex++;						
 }
 ````
 
-As the value of `i` changes within the loop, so too will the value of `name` as it gets assigned to a new element within the Array `friends`. Notice that the stop condition of our loop has changed as well. We want to access every value of our array whose indexes range from `0` to `friends.length - 1`. Study the way that the for loop above has been set up to understand how we accomplish this.
+This is called *iterating*. Iterating is the process of accessing values of an Array using a loop. This works by using the counter variable of a for loop (often named `i` - short for index) as a placeholder for the numbered index we want to access. Achieving the same result using a `for` loop would look like this:
+
+````javascript
+for (var i = 0; i <= friends.length - 1; i++) {
+    console.log("Hello " + friends[i]);
+}
+````
 
 ***
 
