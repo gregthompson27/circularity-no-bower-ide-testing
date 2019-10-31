@@ -19,7 +19,7 @@ Also at: http://bit.ly/op-spark-circularity
   - [TODOs](#todos)
     - [TODO 1 : Declare Our Variables](#todo-1--declare-our-variables)
     - [TODO 2 : Create a function to draw a circle](#todo-2--create-a-function-to-draw-a-circle)
-    - [TODO 3 : Draw 3 circles!](#todo-3--draw-3-circles)
+    - [TODO 3 : Draw 5 circles!](#todo-3--draw-5-circles)
     - [TODO 4 : Move your circles](#todo-4--move-your-circles)
     - [TODO 5 : Keep your circles in the screen](#todo-5--keep-your-circles-in-the-screen)
     - [TODO 6 : Take a break!](#todo-6--take-a-break)
