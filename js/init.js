@@ -25,12 +25,8 @@ var init = function (window) {
         // TODO 2 : Create a function that draws a circle 
         
 
-        // TODO 3 / 7 : Call the drawCircle function 
+        // TODO 3 / 7 : Call the drawCircle() function 
 
-
-    
-        view.addChild(fps);
-        app.addUpdateable(fps);
     
         game.checkCirclePosition = function(circle) {
             // TODO 5 : YOUR CODE STARTS HERE //////////////////////
@@ -39,19 +35,7 @@ var init = function (window) {
             if ( circle.x > canvas.width ) {
                 circle.x = 0;
             } 
-            // TODO 5a) if the circle has gone past of the LEFT side of the screen then place it on the RIGHT
-            else if ( / * Fill me in! * / ) {
-                
-            } 
-
-            // TODO 5b) if the circle has gone past of the TOP side of the screen then place it on the BOTTOM
-            if ( / * Fill me in! * / ) {
-                
-            }
-            // TODO 5c) if the circle has gone past of the BOTTOM side of the screen then place it OFF-SCREEN TOP
-            else if ( / * Fill me in! * / ) {
             
-            }
             // YOUR TODO 5 CODE ENDS HERE //////////////////////////
         }
     
@@ -59,7 +43,7 @@ var init = function (window) {
             // TODO 4 : Update the circle's position //
 
             
-            // TODO 5 : Call game.checkCirclePosition on your circles.
+            // TODO 5 : Call game.checkCirclePosition() on your circles.
            
 
             // TODO 8 : Iterate over the array
@@ -70,6 +54,9 @@ var init = function (window) {
         ////////////////////////////////////////////////////////////////////
         // NO CODE BELOW HERE                                             //
         ////////////////////////////////////////////////////////////////////
+        
+        view.addChild(fps);
+        app.addUpdateable(fps);
         
         game.circle = circle;
         game.circles = circles;
