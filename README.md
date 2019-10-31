@@ -348,6 +348,7 @@ Each `circle` has 2 properties: `circle.x` and `circle.y`
 - `circle.y` is the current position of the circle along the y-axis. As the `circle` moves accross the screen from top to bottom, `circle.y` increases 
 
 **The Canvas**
+
 The `canvas` represents the blank screen and allows us to add drawings to it. The canvas has 2 very important *properties*:
 - `canvas.width` is the maximum x-coordinate on the screen.
 - `canvas.height` is the maximum y-coordinate on the screen.
@@ -356,7 +357,13 @@ The minimum x and y coordinates are `0` and `0`. This is called the origin, wher
 
 <img src="img/screenBounds.png" height="300px">
 
-CHALLENGE: The circle is centered around its own x and y position so we can find where its outer edges are located within the canvas by adding or subtracting its radius from its own x or y value. Use this information to make the circle's smoothly exit and enter the screen.
+CHALLENGE: The circle is centered around its own x and y position. To find the outer right edge of the circle, we can use the `circle.radius` property like so:
+
+```javascript
+var rightEdge = circle.x + circle.radius;
+```
+
+Use the `circle.radius` property to calculate the four edges of the circle to make the  circle more smoothly exit and enter the screen!
 
 <hr> 
 
