@@ -265,10 +265,10 @@ Lastly we save each new circle in an array using the `.push()` method. Doing so 
 
 #### TODO 3 : Draw 5 circles!
 
-Now, call your new Function: You can call the function using the following syntax:
+Now, call your new Function: Remember, you can make a **Function Call** using the following syntax:
 
 ```javascript
-functionCallName();
+nameOfFunction();
 ```
 
 ##### Save your code, Refresh your game
@@ -281,64 +281,70 @@ For now, by copying and pasting these function calls we are violating the **DRY 
 
 Awesome, let's do some fun stuff with our circles now.  Find the `function update()` where we will write code to animate our circles. 
 
-Remember that our `update()` method is called 60 times per second (also referred to as 60 ticks per second). To get our circles to move we will use the `physikz.updatePosition( <objectToMove> )` method which accepts a circle as an argument. 
-
-However, our circles are all stored in the `circles` **Array**. So, to retrieve an individual circle from our `circles` Array, we must use _Bracket Notation_:
-
-	circles[ <index> ]
-
-Below is an example of passing the first circle in the array to the function - how can you call this function on the 5 circles in our `circles` array?
+Below **TODO 4**, add the following code and then add more code to move all 5 of the circles in the `circles` Array:
 
 ````javascript
-function update() {
-    // TODO 4 : Update the circle's position //
-    physikz.updatePosition(circles[0]);
-    // code to call the function on the other 4 circles...
-}
+// update the position of the first circle
+physikz.updatePosition(circles[0]);
 ````
+
+Remember that the `update()` Function is called 60 times per second (also referred to as 60 ticks/frames per second), and on each new frame we want to move our circles slightly.
+
+The `physikz.updatePosition( circle )` Function which accepts a circle as an argument will redraw that circle in a new location!
+
+Since our circles are all stored in the `circles` **Array** we must use _Bracket Notation_ to pull out each individual circle to be moved. Bracket Notation includes the **Index** of the value that we want to pull out of the Array. The first value in the Array has an index of `0`, the next has an index of `1`, and so on.
+
+```javascript
+myArray[0] //--> returns the first value in myArray
+myArray[1] //--> returns the second value in myArray
+```
 
 #### TODO 5 : Keep your circles in the screen 
 
-##### Lesson Time! Cartesian Coordinates
-
-Our next challenge is to keep the circles in our screen. To do so we must understand the Cartesian Coordinates of a computer screen. 
-
-A computer screen is nothing more than a graph with an *x-axis* and a *y-axis* measured in units of *pixels*. A computer screen may be composed of millions of pixels so understanding this coordinate system is vital to accurately place animations on the screen. 
-
-The *origin*, where the x-axis and y-axis intersect at 0, is always located in the top left corner of the browser window. As you move accross the screen from left to right, x values of pixels increase. As you move down the screen from top to bottom, the y values of pixels increases. 
-
 ##### TODO 5 Part 1) Call game.checkCirclePosition on each of your circles
 
-We have created a function for you called `game.checkCirclePosition`. The function accepts a `circle` as an argument and uses a series of `if` statements to determine if the circle is within the bounds of the `canvas`. If a circle leaves the bounds of the screen it will appear on the opposite side of where it exited. 
+The incomplete Function `game.checkCirclePosition`, when called, is meant to keep circles that stray off the screen on the screen. 
 
-For example, if a circle leaves the `canvas` along the _right_ border, we need to place the circle at the _left_ border. We have provided code to check this for you:
+**Inside the `update` Function and below TODO 5** add the following Function Call and then add additional code to check all 5 of your circles in the `circles` Array:
+
+```javascript
+game.checkCirclePosition(circles[0]);
+```
+
+**Save your code and refresh your program.**
+
+At this point you'll notice that the circles only come back if they exit through the right side of the screen. In the next part, we'll fix this.
+
+##### TODO 5 Part 2) Complete the function to keep your circles in the screen
+
+**Find the `function game.checkCirclePosition()`**. Currently, it should contain this code:
 
 ````javascript
 if (circle.x > canvas.width) {
     circle.x = 0;
 }
-
 ````
 
-Within the `update` function call the `game.checkCirclePosition()` function, passing in each of the 5 circles to the function using bracket notation.
+The function is incomplete however. It only keeps circles that exit the right side on the screen! 
 
-##### TODO 5 Part 2) Complete the function to keep your circles in the screen
+**Add additional `if` statements to check the other three sides of the screen** Read on below for help:
 
-You'll notice that the function is incomplete. It only checks the right border! To do this for each border, you'll have to make use of the following pieces of data:
+A computer screen is nothing more than a grid with an *x-axis* and a *y-axis* measured in units of *pixels*. 
 
-    canvas.width    // The the width of our canvas.
-    canvas.height   // The height of our canvas.
-    circle.x        // The circle's position along the x-axis, good for testing the right and left side borders.
-    circle.y        // The circle's position along the y-axis, good for testing the top and bottom borders.
-    circle.radius   // Each circle is of a different size, so the radius will provide this information to you. 
-    
+**The Circle**
+
+Each `circle` has 2 properties: `circle.x` and `circle.y`
+- `circle.x` is the current position of the circle along the x-axis. As the `circle` moves accross the screen from left to right, `circle.x` increases
+- `circle.y` is the current position of the circle along the y-axis. As the `circle` moves accross the screen from top to bottom, `circle.y` increases 
+
+**The Canvas**
+The `canvas` represents the blank screen and allows us to add drawings to it. The canvas has 2 very important *properties*:
+- `canvas.width` is the maximum x-coordinate on the screen.
+- `canvas.height` is the maximum y-coordinate on the screen.
+
+The minimum x and y coordinates are `0` and `0`. This is called the origin, where the x-axis and y-axis intersect at 0, and is always located in the top left corner of the browser window. 
+
 <img src="img/screenBounds.png" height="300px">
-
-The `canvas` represents the blank screen and allows us to add drawings to it. The canvas has 2 very important *properties* `.width` and `.height` that calculate the size of the window which may change depending on screen resolution or screen size.
-
-Back in the `game.checkCirclePosition` function write a test for each border of the canvas that checks if the circle has fully exited the canvas by _that_ border. Using a chain of `if`, `else-if` statements, you'll need one test for each border, right-side, left-side, top, and bottom. If a circle leaves the canvas by one of its borders, you need to place the circle fully off the canvas at the opposite border.  Dig?
-
-The best way to start this is to hack away, testing one border at a time!
 
 CHALLENGE: The circle is centered around its own x and y position so we can find where its outer edges are located within the canvas by adding or subtracting its radius from its own x or y value. Use this information to make the circle's smoothly exit and enter the screen.
 
@@ -353,18 +359,18 @@ When writing large programs it is a good practice to start small and work your w
 A loop should do the job! Here is the basic outline of a while loop and a for loop that each run 10 times:
 
 ````javascript
-var counter = 0; 
-while (counter < 10) {
+var loopsCompleted = 0; 
+while (loopsCompleted < 10) {
     // do something
-    counter++
+    loopsCompleted++
 }
 
-for (var counter = 0; counter < 10; counter++) {
+for (var loopsCompleted = 0; loopsCompleted < 10; loopsCompleted++) {
     // do something
 }
 ````
 
-Below **TODO 3** delete your calls to the `drawCircle` function and replace them with a loop that will loop **100** times and call the `drawCircle` function each time. Feel free to choose whichever loop you want!
+Below **TODO 3 / 7** delete your calls to the `drawCircle` function and replace them with a loop that will loop **100** times and call the `drawCircle` function each time. Feel free to choose whichever loop you want!
 
 #### TODO 8 : Iterate over the array
 
