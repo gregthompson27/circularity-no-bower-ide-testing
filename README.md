@@ -219,6 +219,7 @@ for (var i = 0; i <= friends.length - 1; i++) {
 To run the program **right-click** on the file `index.html` and select "Preview". All of our coding will happen in the `js/init.js` file.
 
 <hr> 
+
 ## TODO 1 : Declare Our Variables
 
 Start by opening the `js/init.js` file. We will do all our coding in this file. Then, find TODO 1.
@@ -238,6 +239,7 @@ var circles = [];	// variable to store all circles in one Array
 ````
 
 <hr> 
+
 ## TODO 2 : Create a function to draw a circle
 
 We will want to draw many circles in this project so putting the code to draw one circle inside a **function** will make the code much more re-usable! We've created a variable for you called `drawCircle` to hold our function. 
@@ -253,7 +255,6 @@ circles.push(circle);
 
 ````
 
-<hr> 
 ### What does this code actually do?
 
 First we call a function from the `draw` library: a collection of functions that allow us to draw various shapes on our `canvas`. This method, `draw.randomCircleInArea` will draw a circle of random size, color, and location within the screen along with a few other settings. Check out the parameters of the function below:
@@ -267,6 +268,7 @@ To get the circle to appear on the screen we add the circle as a *child* of `vie
 Lastly we save each new circle in an array using the `.push()` method. Doing so keeps all circles that we make together in one location which will be very useful very soon!
 
 <hr> 
+
 ## TODO 3 : Draw 5 circles!
 
 Now, call your new Function: Remember, you can make a **Function Call** using the following syntax:
@@ -282,6 +284,7 @@ You should now see 1 circle appear. Call the function 4 more times so that you h
 For now, by copying and pasting these function calls we are violating the **DRY Rule: D**ont **R**epeat **Y**ourself. Keep this in mind as we move on. We'll find a better way to do this!
 
 <hr> 
+
 ## TODO 4 : Move your circles
 
 Awesome, let's do some fun stuff with our circles now.  Find the `function update()` where we will write code to animate our circles. 
@@ -305,6 +308,7 @@ myArray[1] //--> returns the second value in myArray
 ```
 
 <hr> 
+
 ## TODO 5 : Keep your circles in the screen 
 
 ### TODO 5 Part 1) Call game.checkCirclePosition on each of your circles
@@ -355,6 +359,7 @@ The minimum x and y coordinates are `0` and `0`. This is called the origin, wher
 CHALLENGE: The circle is centered around its own x and y position so we can find where its outer edges are located within the canvas by adding or subtracting its radius from its own x or y value. Use this information to make the circle's smoothly exit and enter the screen.
 
 <hr> 
+
 ## TODO 6 : Take a break!
 
 Congrats! You have made a beautiful program that creates 5 circles, animates them, and keeps them within the screen. Take a 10 minute break from coding and reflect on the code that you have just written. Do you understand what each component does? 
@@ -362,6 +367,7 @@ Congrats! You have made a beautiful program that creates 5 circles, animates the
 When writing large programs it is a good practice to start small and work your way up to the full program. So far we have been able to create 5 circles, move them, and keep them in our screen's view. But what if we wanted our program to run with 100 circles? 
 
 <hr> 
+
 ## TODO 7 : Draw 100 circles
 
 A loop should do the job! Here is the basic outline of a while loop and a for loop that each run 10 times:
@@ -381,6 +387,7 @@ for (var loopsCompleted = 0; loopsCompleted < 10; loopsCompleted++) {
 Below **TODO 3 / 7** delete your calls to the `drawCircle` function and replace them with a loop that will loop **100** times and call the `drawCircle` function each time. Feel free to choose whichever loop you want!
 
 <hr> 
+
 ## TODO 8 : Iterate over the array
 
 Now that we have 100 circles, we need a way to move all 100 circles and keep all 100 circles within the screen without calling on each circle individually. **Iterating** is the way to go!
@@ -402,6 +409,7 @@ How can we apply this pattern to our `circles` array? What code do we want to ex
 Within the `update` function, below **TODO 8**, follow the pattern above and create a loop that will iterate over the `circles` array and create a variable `var eachCircle` for each circle in the Array. 
 
 <hr> 
+
 ## TODO 9 : Move all our circles and keep them all in bounds
 
 Awesome job! Now that we have our loop in place and we are iterating over our `circles` Array, let's use the `circle` that we pull out on each loop to do some cool stuff!
