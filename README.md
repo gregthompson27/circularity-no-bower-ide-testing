@@ -16,7 +16,7 @@ Also at: http://bit.ly/op-spark-circularity
     - [For Loops](#for-loops)
     - [Arrays](#arrays)
     - [Iterating over Arrays](#Iterating-over-arrays)
-  - [TODOs](#todos)
+  - [Lesson Steps](#lesson-steps)
     - [TODO 1 : Declare Our Variables](#todo-1--declare-our-variables)
     - [TODO 2 : Create a function to draw a circle](#todo-2--create-a-function-to-draw-a-circle)
     - [TODO 3 : Draw 5 circles!](#todo-3--draw-5-circles)
@@ -214,9 +214,12 @@ for (var i = 0; i <= friends.length - 1; i++) {
 
 ***
 
-# TODOs
+# Lesson Steps
 
-To run the program **right-click** on the file `index.html` and select "Preview". All of our coding will happen in the `js/init.js` file.
+## Run the program
+Open the `index.html` file and follow the instructions below to run your program:
+- **Cloud9**: at the top of your window, click the **Preview** button. Then, in the top right corner of the preview window, click **Pop Out Into New Window**
+- **Codenvy**: right click on the `index.html` file in your file system and click **Preview**
 
 <hr> 
 
