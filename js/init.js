@@ -46,7 +46,7 @@ var init = function (window) {
 
             // TODO 8 : Iterate over the array
            
-
+            
         }
     
         /* 

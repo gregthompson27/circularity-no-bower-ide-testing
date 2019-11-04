@@ -221,33 +221,32 @@ Open the `index.html` file and follow the instructions below to run your program
 - **Cloud9**: at the top of your window, click the **Preview** button. Then, in the top right corner of the preview window, click **Pop Out Into New Window**
 - **Codenvy**: right click on the `index.html` file in your file system and click **Preview**
 
-<hr> 
 
-## TODO 1 : Declare Our Variables
 
-Start by opening the `js/init.js` file. We will do all our coding in this file. Then, find TODO 1.
+# TODO 1 : Declare Our Variables
+
+Start by opening the `js/init.js` file. We will do all our coding in this file. 
+
+**FND:** The `PROGRAM SETUP` section of the program. `TODO 1` will be below.
 
 The goal of this project is to create 100 animated circles. Before we get ahead of ourselves, let's create one circle. Declare a variable to hold that circle (we will deal with initializing it later). Also we want to create an empty array to hold our circles, more on that later:
 
-Find **TODO 1** and declare our variables like so:
+**CODE:** Under **TODO 1**, declare 2 variables: `circle` and `circles`
 
 ````javascript
-// other code...
-
 // TODO 1: Declare our variables //
-var circle;		// variable to hold a single circle when creating circles / iterating
+var circle;			// variable to hold a single circle when creating circles / iterating
 var circles = [];	// variable to store all circles in one Array
-
-// other code...
 ````
 
-<hr> 
 
-## TODO 2 : Create a function to draw a circle
+# TODO 2 : Create a function to draw a circle
 
 We will want to draw many circles in this project so putting the code to draw one circle inside a **function** will make the code much more re-usable! We've created a variable for you called `drawCircle` to hold our function. 
 
-Under **TODO: 2** declare a Function `drawCircle`. It should have no Parameters. When called, it should execute the sequence below for creating and drawing a randomly sized `circle` and giving it a random velocity.
+**FIND:** The `PROGRAM SETUP` Section and `// TODO: 2`
+
+**CODE:** Declare a Function `drawCircle`. It should have no Parameters. When called, it should execute the sequence below:
 
 ````javascript
 // Code to draw a circle
@@ -258,7 +257,7 @@ circles.push(circle);
 
 ````
 
-### What does this code actually do?
+## What does this code actually do?
 
 First we call a function from the `draw` library: a collection of functions that allow us to draw various shapes on our `canvas`. This method, `draw.randomCircleInArea` will draw a circle of random size, color, and location within the screen along with a few other settings. Check out the parameters of the function below:
 
@@ -270,34 +269,35 @@ To get the circle to appear on the screen we add the circle as a *child* of `vie
 
 Lastly we save each new circle in an array using the `.push()` method. Doing so keeps all circles that we make together in one location which will be very useful very soon!
 
-<hr> 
 
-## TODO 3 : Draw 5 circles!
+# TODO 3 : Draw 5 circles!
 
-Now, call your new Function: Remember, you can make a **Function Call** using the following syntax:
+**FIND:** The `PROGRAM SETUP` Section and `// TODO: 3 / 7`
+
+**CODE:** Call your new `drawCircle` Function 5 times:
+
+```js
+// TODO 3 / 7 : Call the drawCircle() function 
+
+/* Your Function Calls HERE */
+```
+
+**HINT:** You can make a **Function Call** using the following syntax:
 
 ```javascript
 nameOfFunction();
 ```
 
-##### Save your code, Refresh your game
-
-You should now see 1 circle appear. Call the function 4 more times so that you have a total of 5 circles.
+## Save your code, Refresh your game
 
 For now, by copying and pasting these function calls we are violating the **DRY Rule: D**ont **R**epeat **Y**ourself. Keep this in mind as we move on. We'll find a better way to do this!
 
-<hr> 
 
-## TODO 4 : Move your circles
+# TODO 4 : Move your circles
 
-Awesome, let's do some fun stuff with our circles now.  Find the `function update()` where we will write code to animate our circles. 
+Awesome, let's do some fun stuff with our circles now.  
 
-Below **TODO 4**, add the following code and then add more code to move all 5 of the circles in the `circles` Array:
-
-````javascript
-// update the position of the first circle
-physikz.updatePosition(circles[0]);
-````
+**FIND:** The `function update()` where we will write code to animate our circles. 
 
 Remember that the `update()` Function is called 60 times per second (also referred to as 60 ticks/frames per second), and on each new frame we want to move our circles slightly.
 
@@ -310,45 +310,51 @@ myArray[0] //--> returns the first value in myArray
 myArray[1] //--> returns the second value in myArray
 ```
 
-<hr> 
-
-## TODO 5 : Keep your circles in the screen 
-
-### TODO 5 Part 1) Call game.checkCirclePosition on each of your circles
-
-The incomplete Function `game.checkCirclePosition`, when called, is meant to keep circles that stray off the screen on the screen. 
-
-**Inside the `update` Function and below TODO 5** add the following Function Call and then add additional code to check all 5 of your circles in the `circles` Array:
+**CODE:** Call the `physikz.updatePosition()` Function and pass in the **first circle** in the `circles` Array. Then, do the same with the other 4 circles. Your code should look like this
 
 ```javascript
-game.checkCirclePosition(circles[0]);
+function update() {
+	// TODO 4 : Update the circle's position //
+
+	physikz.updatePosition( /* Your Bracket Notation HERE */ );
+	physikz.updatePosition( /* Your Bracket Notation HERE */ );
+	physikz.updatePosition( /* Your Bracket Notation HERE */ );
+	physikz.updatePosition( /* Your Bracket Notation HERE */ );
+	physikz.updatePosition( /* Your Bracket Notation HERE */ );
+}
+```
+
+# TODO 5 : Keep your circles in the screen 
+
+This TODO has 2 steps. Make sure to complete them all before moving on.
+
+## Step 1) Call `game.checkCirclePosition` on each of your circles
+
+The incomplete Function `game.checkCirclePosition()`, when called, is meant to keep circles that stray off the screen on the screen. 
+
+**FIND:** The `update` Function and `// TODO 5`
+
+**CODE:** Call the `game.checkCirclePosition()` Function and pass in the **first circle** in the `circles` Array. Then, do the same with the other 4 circles. Your code should look like this
+
+```javascript
+// TODO 5 : Call game.checkCirclePosition() on your circles.
+
+game.checkCirclePosition( /* Your Bracket Notation HERE */ );
+game.checkCirclePosition( /* Your Bracket Notation HERE */ );
+game.checkCirclePosition( /* Your Bracket Notation HERE */ );
+game.checkCirclePosition( /* Your Bracket Notation HERE */ );
+game.checkCirclePosition( /* Your Bracket Notation HERE */ );
 ```
 
 **Save your code and refresh your program.**
 
 At this point you'll notice that the circles only come back if they exit through the right side of the screen. In the next part, we'll fix this.
 
-### TODO 5 Part 2) Complete the function to keep your circles in the screen
+## Step 2: Complete the `game.checkCirclePosition()` Function
 
-**Find the `function game.checkCirclePosition()`**. Currently, it should contain this code:
+A computer screen is nothing more than a grid with an *x-axis* and a *y-axis* measured in units of *pixels*.
 
-````javascript
-if (circle.x > canvas.width) {
-    circle.x = 0;
-}
-````
-
-The function is incomplete however. It only keeps circles that exit the right side on the screen! 
-
-**Add additional `if` statements to check the other three sides of the screen** Read on below for help:
-
-A computer screen is nothing more than a grid with an *x-axis* and a *y-axis* measured in units of *pixels*. 
-
-**The Circle**
-
-Each `circle` has 2 properties: `circle.x` and `circle.y`
-- `circle.x` is the current position of the circle along the x-axis. As the `circle` moves accross the screen from left to right, `circle.x` increases
-- `circle.y` is the current position of the circle along the y-axis. As the `circle` moves accross the screen from top to bottom, `circle.y` increases 
+<img src="img/screenBounds.png" height="300px">
 
 **The Canvas**
 
@@ -358,9 +364,48 @@ The `canvas` represents the blank screen and allows us to add drawings to it. Th
 
 The minimum x and y coordinates are `0` and `0`. This is called the origin, where the x-axis and y-axis intersect at 0, and is always located in the top left corner of the browser window. 
 
-<img src="img/screenBounds.png" height="300px">
 
-CHALLENGE: The circle is centered around its own x and y position. To find the outer right edge of the circle, we can use the `circle.radius` property like so:
+**The Circle**
+
+Each `circle` has 2 properties: `circle.x` and `circle.y`
+- `circle.x` is the current position of the circle along the x-axis. As the `circle` moves accross the screen from left to right, `circle.x` increases
+- `circle.y` is the current position of the circle along the y-axis. As the `circle` moves accross the screen from top to bottom, `circle.y` increases 
+
+**FIND:** The Function `game.checkCirclePosition()`. Currently, it should contain this code:
+
+````javascript
+if (circle.x > canvas.width) {
+    circle.x = 0;
+}
+````
+
+Since `canvas.width` is the **Maximum** x-coordinate on the screen, if `circle.x` is greater than that value, then we know the box has drifted past the right side of the screen.
+
+`circle.x = 0` re-assigns the x-coordinate of the circle to `0`, placing it on the left side - opposite of where the box left the screen!
+
+The Function is incomplete however. It only keeps circles that exit the right side on the screen! 
+
+**CODE:** Add additional `if` statements to check the other three sides of the screen. Your Function should look like this:
+
+```js
+game.checkCirclePosition = function(circle) {
+
+	// if the circle has gone past the RIGHT side of the screen then place it on the LEFT
+	if ( circle.x > canvas.width ) {
+		circle.x = 0;
+	}
+	
+	// TODO 5 : YOUR CODE STARTS HERE //////////////////////
+	
+	/* Your conditional statements HERE */
+
+	// YOUR TODO 5 CODE ENDS HERE //////////////////////////
+}
+```
+
+
+
+**CHALLENGE:** The circle is centered around its own `x` and `y` position. To find the outer right edge of the circle, we can use the `circle.radius` property like so:
 
 ```javascript
 var rightEdge = circle.x + circle.radius;
@@ -368,17 +413,13 @@ var rightEdge = circle.x + circle.radius;
 
 Use the `circle.radius` property to calculate the four edges of the circle to make the  circle more smoothly exit and enter the screen!
 
-<hr> 
-
-## TODO 6 : Take a break!
+# TODO 6 : Take a break!
 
 Congrats! You have made a beautiful program that creates 5 circles, animates them, and keeps them within the screen. Take a 10 minute break from coding and reflect on the code that you have just written. Do you understand what each component does? 
 
 When writing large programs it is a good practice to start small and work your way up to the full program. So far we have been able to create 5 circles, move them, and keep them in our screen's view. But what if we wanted our program to run with 100 circles? 
 
-<hr> 
-
-## TODO 7 : Draw 100 circles
+# TODO 7 : Draw 100 circles
 
 A loop should do the job! Here is the basic outline of a while loop and a for loop that each run 10 times:
 
@@ -394,20 +435,27 @@ for (var loopsCompleted = 0; loopsCompleted < 10; loopsCompleted++) {
 }
 ````
 
-Below **TODO 3 / 7** delete your calls to the `drawCircle` function and replace them with a loop that will loop **100** times and call the `drawCircle` function each time. Feel free to choose whichever loop you want!
+**FIND:** `// TODO 3 / 7`
 
-<hr> 
+**CODE:** Replace your repetitive code with a loop that will loop **100** times and call the `drawCircle` function each time. Feel free to choose whichever loop you want!
 
-## TODO 8 : Iterate over the array
+# TODO 8 : Iterate over the array
 
 Now that we have 100 circles, we need a way to move all 100 circles and keep all 100 circles within the screen without calling on each circle individually. **Iterating** is the way to go!
 
-Iteration is the process of accessing every element in an array and performing some action with that element. In our case, we want to access every `circle` from our `circles` array and apply the `physikz.updatePosition(circle)` function on each circle. Since this is a repetitive action, a loop is involved!
+Iteration is the process of accessing every element in an array and performing some action with that element. 
+
+To help iterate, we want to answer the following questions:
+1. What are you trying to repeat?
+2. What needs to change from loop to loop?
+3. How long will the loop run?
+
+
+In our case, we want to access every `circle` from our `circles` array and apply the `physikz.updatePosition(circle)` function on each circle. The circle is that we call the Function with changes from loop to loop. We will loop until every circle has been called on!
 
 To iterate we can follow this pattern
 
 ```javascript
-
 for (var i = 0; i < myArray.length; i++) {
     var eachValue = myArray[i];
     
@@ -416,11 +464,11 @@ for (var i = 0; i < myArray.length; i++) {
 ```
 How can we apply this pattern to our `circles` array? What code do we want to execute for each value?
 
-Within the `update` function, below **TODO 8**, follow the pattern above and create a loop that will iterate over the `circles` array and create a variable `var eachCircle` for each circle in the Array. 
+**FIND:** The `update` Function, below **TODO 8**
 
-<hr> 
+**CODE:** Follow the pattern above and create a loop that will iterate over the `circles` array and create a variable `var eachCircle` for each circle in the Array. 
 
-## TODO 9 : Move all our circles and keep them all in bounds
+# TODO 9 : Move all our circles and keep them all in bounds
 
 Awesome job! Now that we have our loop in place and we are iterating over our `circles` Array, let's use the `circle` that we pull out on each loop to do some cool stuff!
 
