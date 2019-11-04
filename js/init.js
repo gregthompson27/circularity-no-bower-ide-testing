@@ -15,9 +15,9 @@ var init = function (window) {
         window.opspark.game = {};
         var game = window.opspark.game;
         
-        ////////////////////////////////////////////////////////////////
-        // ALL CODE GOES BELOW HERE                                   //
-        ////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////
+        ///////////////// PROGRAM SETUP ////////////////////////////
+        ////////////////////////////////////////////////////////////
         
         // TODO 1 : Declare and initialize our variables
 
@@ -27,18 +27,16 @@ var init = function (window) {
 
         // TODO 3 / 7 : Call the drawCircle() function 
 
-    
-        game.checkCirclePosition = function(circle) {
-            // TODO 5 : YOUR CODE STARTS HERE //////////////////////
-            
-            // if the circle has gone past the RIGHT side of the screen then place it on the LEFT
-            if ( circle.x > canvas.width ) {
-                circle.x = 0;
-            } 
-            
-            // YOUR TODO 5 CODE ENDS HERE //////////////////////////
-        }
-    
+
+        ////////////////////////////////////////////////////////////
+        ///////////////// PROGRAM LOGIC ////////////////////////////
+        ////////////////////////////////////////////////////////////
+        
+        /* 
+        This Function is called 60 times/second producing 60 frames/second.
+        In each frame, for every circle, it should redraw that circle
+        and check to see if it has drifted off the screen.         
+        */
         function update() {
             // TODO 4 : Update the circle's position //
 
@@ -50,10 +48,29 @@ var init = function (window) {
            
 
         }
+    
+        /* 
+        This Function should check the position of a circle that is passed to the 
+        Function. If that circle drifts off the screen, this Function should move
+        it to the opposite side of the screen.
+        */
+        game.checkCirclePosition = function(circle) {
+
+            // if the circle has gone past the RIGHT side of the screen then place it on the LEFT
+            if ( circle.x > canvas.width ) {
+                circle.x = 0;
+            }
+            
+            // TODO 5 : YOUR CODE STARTS HERE //////////////////////
+            
+
+
+            // YOUR TODO 5 CODE ENDS HERE //////////////////////////
+        }
         
-        ////////////////////////////////////////////////////////////////////
-        // NO CODE BELOW HERE                                             //
-        ////////////////////////////////////////////////////////////////////
+        /////////////////////////////////////////////////////////////
+        // --- NO CODE BELOW HERE  --- DO NOT REMOVE THIS CODE --- //
+        /////////////////////////////////////////////////////////////
         
         view.addChild(fps);
         app.addUpdateable(fps);
