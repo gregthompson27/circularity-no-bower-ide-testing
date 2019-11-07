@@ -421,23 +421,29 @@ When writing large programs it is a good practice to start small and work your w
 
 # TODO 7 : Draw 100 circles
 
-A loop should do the job! Here is the basic outline of a while loop and a for loop that each run 10 times:
+A loop should do the job! 
 
-````javascript
+**FIND:** `// TODO 3 / 7` and your repetitive calls to `drawCircle()`.
+
+**CODE:** Replace your repetitive code with a loop (either a `while` or a `for` loop) that will call the `drawCircle()` Function 100 times.
+
+**HINT:** Here is the basic outline of a while loop that runs 10 times...
+
+```javascript
 var loopsCompleted = 0; 
 while (loopsCompleted < 10) {
     // do something
     loopsCompleted++
 }
+```
 
+...and a for loop that runs 10 times:
+
+```js
 for (var loopsCompleted = 0; loopsCompleted < 10; loopsCompleted++) {
     // do something
 }
-````
-
-**FIND:** `// TODO 3 / 7`
-
-**CODE:** Replace your repetitive code with a loop that will loop **100** times and call the `drawCircle` function each time. Feel free to choose whichever loop you want!
+```
 
 # TODO 8 : Iterate over the array
 
@@ -449,7 +455,6 @@ To help iterate, we want to answer the following questions:
 1. What are you trying to repeat?
 2. What needs to change from loop to loop?
 3. How long will the loop run?
-
 
 In our case, we want to access every `circle` from our `circles` array and apply the `physikz.updatePosition(circle)` function on each circle. The circle is that we call the Function with changes from loop to loop. We will loop until every circle has been called on!
 
