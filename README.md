@@ -352,9 +352,19 @@ At this point you'll notice that the circles only come back if they exit through
 
 ## Step 2: Complete the `game.checkCirclePosition()` Function
 
-A computer screen is nothing more than a grid with an *x-axis* and a *y-axis* measured in units of *pixels*.
+**FIND:** The Function Declaration for `game.checkCirclePosition()`. Currently, it should contain this code:
 
-<img src="img/screenBounds.png" height="300px">
+````javascript
+if (circle.x > canvas.width) {
+	circle.x = 0;
+}
+````
+
+**The Circle**
+
+Each `circle` has 2 properties: `circle.x` and `circle.y`
+- `circle.x` is the current position of the circle along the x-axis.
+- `circle.y` is the current position of the circle along the y-axis. 
 
 **The Canvas**
 
@@ -364,20 +374,7 @@ The `canvas` represents the blank screen and allows us to add drawings to it. Th
 
 The minimum x and y coordinates are `0` and `0`. This is called the origin, where the x-axis and y-axis intersect at 0, and is always located in the top left corner of the browser window. 
 
-
-**The Circle**
-
-Each `circle` has 2 properties: `circle.x` and `circle.y`
-- `circle.x` is the current position of the circle along the x-axis. As the `circle` moves accross the screen from left to right, `circle.x` increases
-- `circle.y` is the current position of the circle along the y-axis. As the `circle` moves accross the screen from top to bottom, `circle.y` increases 
-
-**FIND:** The Function `game.checkCirclePosition()`. Currently, it should contain this code:
-
-````javascript
-if (circle.x > canvas.width) {
-    circle.x = 0;
-}
-````
+<img src="img/screenBounds.png" height="300px">
 
 Since `canvas.width` is the **Maximum** x-coordinate on the screen, if `circle.x` is greater than that value, then we know the box has drifted past the right side of the screen.
 
