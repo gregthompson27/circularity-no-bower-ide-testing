@@ -223,6 +223,7 @@ for (var count = 1; count <= 100; count++) {
 
 </p>
 </details>
+
 ### Step 5.2) Iterate with loops to reduce repetition
 
 As I mentioned above, your circles won't be able to move now. That's because we have removed the variables `circle1`, `circle2`, etc... and replaced them with the Array `circles`.
