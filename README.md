@@ -27,15 +27,15 @@ Note that **this app will run _in a web browser_**, preferably Chrome.
 * Use your arrow keys to highlight `circularity` and hit enter. hit enter again to confirm.
 * open up the index.html file and press Run at the top of your workspace. You will be editing the `js/init.js` file.
 
-# Lesson Steps
-
 ## Run the program
 Open the `index.html` file and follow the instructions below to run your program:
 - **Cloud9**: at the top of your window, click the **Preview** button. Then, in the top right corner of the preview window, click **Pop Out Into New Window**
 
 All coding will be done in the `js/init.js` file.
 
-# Circularity
+<hr>
+
+# TODOs
 
 ## TODO 1: Draw a circle
 
@@ -51,6 +51,8 @@ For this project, you have been provided with the 2 functions above to will help
 
 **CODE**: Open the `js/init.js` file if you haven't already done so. Below the `PROGRAM SETUP` area add the two lines of code above. Save your `js/init.js` file and refresh the preview and you will see a circle on your screen.
 
+<hr>
+
 ## TODO 2: Reposition the circle
 
 Now lets get the ball moving! We can use the same math from bouncing box to recalculate the new position of the circle. In bouncing box we did the following:
@@ -64,6 +66,8 @@ In this project, the data is stored in a single object in the `circle` variable 
 - Instead of `speed` we have `circle.velocityX` (and `circle.velocityY`)
 
 **CODE**: Inside the `update` function's `{code block}`, adapt the variable math above to use the data stored in the `circle` variable to move the circle on each frame.
+
+<hr>
 
 ## TODO 3: 5 circles
 
@@ -109,6 +113,7 @@ circle2.y = circle2.y + circle2.velocityY;
 </p>
 </details>
 
+<hr>
 
 ## TODO 4: Arrays
 
@@ -156,6 +161,8 @@ circles.push(circle1);
 
 </p>
 </details>
+
+<hr>
 
 ## TODO 5: Loops
 
@@ -250,6 +257,8 @@ A few things to note about this solution:
 - `circles[i]` accesses a different value from the `circles` array depending on the value of `i`
 </p>
 </details>
+
+<hr>
 
 ## TODO 6: Bonus Challenge
 
