@@ -75,7 +75,7 @@ In this step, we will expand the project and create multiple circles! This TODO 
 
 ### Step 3.1) Draw 5 circles
 
-**CODE** First, duplicate the code from TODO 1 so that you have a total of 5 circles drawn on your screen. Each circle should be stored in its own variable.
+**CODE** First, duplicate the code from TODO 1 so that you have a total of 5 circles drawn on your screen. For each circle, you should modify the name of the variable so that each circle has it's own variable name.
 
 <details><summary>Hint</summary>
 <p>
@@ -95,7 +95,7 @@ view.addChild(circle);
 
 ### Step 3.2) Move 5 circles
 
-**CODE** Now, duplicate your code from TODO 2 to move all 5 of your circles.
+**CODE** Now, duplicate your code from TODO 2 to move all 5 of your circles. You will need to modify the code each time so that each `circle` variable is used.
 
 <details><summary>Hint</summary>
 <p>
