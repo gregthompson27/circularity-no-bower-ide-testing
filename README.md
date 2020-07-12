@@ -54,6 +54,8 @@ Note that **this app will run _in a web browser_**, preferably Chrome.
 Open the `index.html` file and follow the instructions below to run your program:
 - **Cloud9**: at the top of your window, click the **Preview** button. Then, in the top right corner of the preview window, click **Pop Out Into New Window**
 
+All coding will be done in the `js/init.js` file.
+
 # Circularity
 
 ## TODO 1: Draw a circle
@@ -68,11 +70,11 @@ For this project, you have been provided with the 2 functions above to will help
 - `circle` stores the returned object with `circle.x`, `circle.y`, `circle.velocityX`, `circle.velocityY`, `circle.radius` properties.
 - `view.addChild` takes the `circle` object we just created and makes it visible. Without this step, we would have the data for the circle, but it would not be rendered. 
 
-**CODE**: Add the two lines of code above to your program below the `PROGRAM SETUP` area and you will see a circle on your screen.
+**CODE**: Open the `js/init.js` file if you haven't already done so. Below the `PROGRAM SETUP` area add the two lines of code above. Save your `js/init.js` file and refresh the preview and you will see a circle on your screen.
 
 ## TODO 2: Reposition the circle
 
-We can use the same math from bouncing box to recalculate the new position of the circle. In bouncing box we did the following:
+Now lets get the ball moving! We can use the same math from bouncing box to recalculate the new position of the circle. In bouncing box we did the following:
 
 ```js
 positionX = positionX + speed;
