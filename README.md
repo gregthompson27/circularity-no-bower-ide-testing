@@ -184,7 +184,10 @@ circles.push(circle1);
 
 Ok so big whoop, our data is now in Array. But wasn't the purpose to _reduce_ the number of variables, not make more? 
 
-When we introduce a loop, all of those extra variables will go away. Remember, to create a loop you can follow the example below. This loop will start counting at 1, count up by 1s and stop counting *after* 10 (at 11 it won't run) for a total of 10 loops.
+When we introduce a loop, all of those extra variables will go away. Remember, to create a loop you can follow the example below. This example will run 10 times by doing the following:
+- `var count = 1`: start counting at 1
+- `count++`: count up by 1s
+- `count <= 10`: keep counting *while* `count <= 10` (at 11 it won't run)
 
 ```js
 for (var count = 1; count <= 10; count++) { 
