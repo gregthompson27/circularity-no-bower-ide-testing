@@ -139,23 +139,27 @@ This TODO will introduce Arrays and TODO 5 will introduce Loops. This TODO will 
 
 ### Step 4.1) Introduce Arrays to manage data
 
-The first step is to create an Array that will hold all of the circle objects.
-
-**CODE**: First, in the `PROGRAM SETUP` area and above your code for drawing your circles, declare a new array called `circles`. Remember, the syntax for creating an array is:
+The first step is to create an Array that will hold all of the circle objects. Remember, the syntax for creating an array is:
 
 ```js
 var myArray = [];
 ```
 
+Let me briefly explain this example:
+- `var myArray`: we begin by declaring a new variable to hold this Array of data. We give it the name `myArray` (but we want our Array to be called `circles`)
+- `[]`: the `[` and `]` mark the beginning and end of the Array. Values that are added to the Array will go between those brackets.
+
+**CODE**: First, in the `PROGRAM SETUP` area and above your code for drawing your circles, declare a new array called `circles`. 
+
 ### Step 4.2) Push every circle into the Array
 
-Now we need to add each circle object into the `circles` Array. The syntax for pushing a variable into an Array is this:
+Now we need to add each circle object into the `circles` Array. The syntax for pushing a variable into an Array is:
 
 ```js
 myArray.push(value);
 ```
 
-**CODE:** Then, for each circle that you draw and add to the `view`, push that `circle` variable into the `circles` array. 
+**CODE:** For each circle that you draw and add to the `view`, push that `circle` variable into the `circles` array. 
 
 <details><summary>Hint</summary>
 <p>
@@ -178,9 +182,9 @@ circles.push(circle1);
 
 ## TODO 5: Loops
 
-Ok so big whoop, our data is now in Array. But haven't we just created an additional variable instead of getting rid of variables? Well... yes, but when we introduce a loop, all of those extra variables will go away.
+Ok so big whoop, our data is now in Array. But wasn't the purpose to _reduce_ the number of variables, not make more? 
 
-Remember, to create a loop you can follow the example below. This loop will start counting at 1, count up by 1s and stop counting *after* 10 (at 11 it won't run) for a total of 10 loops.
+When we introduce a loop, all of those extra variables will go away. Remember, to create a loop you can follow the example below. This loop will start counting at 1, count up by 1s and stop counting *after* 10 (at 11 it won't run) for a total of 10 loops.
 
 ```js
 for (var count = 1; count <= 10; count++) { 
@@ -190,7 +194,7 @@ for (var count = 1; count <= 10; count++) {
 
 ### Step 5.1) Use loops to draw 100 circles
 
-**CODE**: *Replace* your repetitive code that draws and adds circles to the `view` with a `for` loop that runs 100 times. You can use the `{code block}` below for your loop:
+**CODE**: *Replace* your repetitive code that draws and adds circles to the `view` with a `for` loop. The loop should run 100 times and you can use the `{code block}` below for your loop:
 
 (Note: completing this step will cause your circles to stop moving. We'll get to that in the next step)
 
