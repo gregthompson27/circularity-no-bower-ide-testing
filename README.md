@@ -244,9 +244,9 @@ Let me briefly explain the code above:
 
 Obviously, doing this 100 times would be incredibly time consuming and inefficient. We want to work smarter, not harder by using loops!
 
-**CODE**: In the `update` function's `{code block}`, *replace* your repetitive code that moves your circles with a `for` loop that runs once for each value in the `circles` array. 
+**CODE**: In the `update` function's `{code block}`, *replace* your repetitive code that moves your circles with a `for` loop. The loop should run once for each index/value in the `circles` array. 
 
-You can use the code block below, however, you will need to replace the `"?"` so that the computer changes which circle is being moved.
+You can use the code block below, however, you will need to replace the `"?"` so that the computer changes which circle is being moved on each loop.
 ```js
 {
 	// code block for the for loop
