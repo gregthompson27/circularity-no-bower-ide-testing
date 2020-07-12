@@ -1,36 +1,8 @@
 Circularity
 ===
 
-A motion poem using random number generation and velocity applied to circles...
 
-
-**Table of Contents**
-
-
-- [Prerequisites](#prerequisistes)
-- [Installation](#installation)
-- [Overview](#overview)
-- [Lesson Steps](#lesson-steps)
-	- [TODO 1: Draw a circle](#todo-1--draw-a-circle)
-	- [TODO 2: Reposition the circle](#todo-2--reposition-the-circle)
-	- [TODO 3: 5 circles](#todo-3--5-circles)
-	- [TODO 4: Arrays](#todo-4--arrays)
-	- [TODO 5: Loops](#todo-5--loops)
-	- [TODO 6: Bonus Challenge](#todo-6--bonus-challenge)
-
-## Prerequisites
-* Make sure your github account is linked to Greenlight
-* You have a coding workspace. You can follow instructions found [here](https://github.com/OperationSpark/github-ide-setup/blob/master/README.md) to create an online coding workspace in Codenvy or offline using VS Code.
-* You have the `os` tool installed. To verify if you have the `os` tool installed, go to the bash terminal in your coding workspace and type in the command: `os --version`. If you receive an error that says, `os install command not found` the opspark CLI is not installed. To install it, enter the command `npm intall -g opspark` in your bash terminal. When the installation is complete try `os --version` again.
-
-## Installation
-* go to your bash terminal and type in the command `os install`. Hit enter.
-* If prompted, login with your github credentials
-* Use your arrow keys to highlight your course and hit enter. hit enter again to confirm.
-* Use your arrow keys to highlight `circularity` and hit enter. hit enter again to confirm.
-* open up the index.html file and press Run at the top of your workspace. You will be editing this file.
-
-## Overview
+# Overview
 
 The portrait of the programmer as a young artist continues, using random number generation, color, and velocity applied to circles in this little motion poem. Using the draw line API, you'll create a cool randomized piece of art. 
 
@@ -47,6 +19,13 @@ Some concepts you'll practice and learn:
 * Animating.
 
 Note that **this app will run _in a web browser_**, preferably Chrome.
+
+## Installation
+* go to your bash terminal and type in the command `os install`. Hit enter.
+* If prompted, login with your github credentials
+* Use your arrow keys to highlight your course and hit enter. hit enter again to confirm.
+* Use your arrow keys to highlight `circularity` and hit enter. hit enter again to confirm.
+* open up the index.html file and press Run at the top of your workspace. You will be editing the `js/init.js` file.
 
 # Lesson Steps
 
