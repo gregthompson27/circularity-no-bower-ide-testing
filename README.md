@@ -65,7 +65,19 @@ In this project, the data is stored in a single object in the `circle` variable 
 - Instead of `positionX` we have `circle.x` (and `circle.y`)
 - Instead of `speed` we have `circle.velocityX` (and `circle.velocityY`)
 
-**CODE**: Inside the `update` function's `{code block}`, adapt the variable math above to use the data stored in the `circle` variable to move the circle on each frame.
+**CODE**: Inside the `update` function's `{code block}`, reposition the circle using the `circle.x`, `circle.velocityX`, `circle.y` and `circle.velocityY` properties. If done correctly, the circle should move!
+
+<details><summary>Hint</summary>
+<p>
+
+```js
+// inside the update function's {code block}...
+circle.x = circle.x + circle.velocityX;
+circle.y = circle.y + circle.velocityY;
+```
+
+</p>
+</details>
 
 <hr>
 
