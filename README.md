@@ -1,6 +1,3 @@
-# circularity-summer-2020
-Updated instructions for summer 2020 teacher training 
-
 Circularity
 ===
 
@@ -21,13 +18,6 @@ Some concepts you'll practice and learn:
 * Animating math
 
 Note that **this app will run _in a web browser_**, preferably Chrome.
-
-## Installation
-* go to your bash terminal and type in the command `os install`. Hit enter.
-* If prompted, login with your github credentials
-* Use your arrow keys to highlight your course and hit enter. hit enter again to confirm.
-* Use your arrow keys to highlight `circularity` and hit enter. hit enter again to confirm.
-* open up the index.html file and press Run at the top of your workspace. You will be editing the `js/init.js` file.
 
 ## Run the program
 Open the `index.html` file and follow the instructions below to run your program:
