@@ -4,7 +4,6 @@ Updated instructions for summer 2020 teacher training
 Circularity
 ===
 
-
 # Overview
 
 The portrait of the programmer as a young artist continues, using random number generation, color, and velocity applied to circles in this little motion poem. Using the draw line API, you'll create a cool randomized piece of art. 
@@ -32,36 +31,13 @@ Note that **this app will run _in a web browser_**, preferably Chrome.
 
 ## Run the program
 Open the `index.html` file and follow the instructions below to run your program:
-- **Cloud9**: at the top of your window, click the **Preview** button. Then, in the top right corner of the preview window, click **Pop Out Into New Window**
-
-All coding will be done in the `js/init.js` file.
+- **Gitpod**: Make sure to install the **Live Server** extension. Then, right click on the `index.html` file and select **Preview with Live Server**
 
 <hr>
 
-# Important Changes to Note
-
-These instructions are designed to work with the stencil code provided by the project at github.com/OperationSpark/circularity. To avoid confusion, please do the following:
-1. At the bottom of the file, delete the lines of code below:
-
-```js
-game.circles = circles;
-```
-
-and 
-
-```js
-game.update = update;
-```
-
-2. On line 17, add the following:
-
-```js
-var circles;
-```
-
-3. Delete all comments that begin with: `// TODO X: ...`
-
 # TODOs
+
+All coding will be done in the `js/init.js` file. Complete each TODO in order and make sure to read each step's instructions entirely before coding. Often, questions you have will be answered by the next step or TODO.
 
 ## TODO 1: Draw a circle
 
