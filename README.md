@@ -156,9 +156,11 @@ In this project, the data is stored in a single object in the `circle` variable 
 <p>
 
 ```js
-// inside the update function's {code block}...
-circle.x = circle.x + circle.velocityX;
-circle.y = circle.y + circle.velocityY;
+function update() {
+    // move the circle on each update
+    circle.x = circle.x + circle.velocityX;
+    circle.y = circle.y + circle.velocityY;
+}
 ```
 
 </p>
