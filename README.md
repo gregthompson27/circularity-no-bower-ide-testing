@@ -36,15 +36,16 @@ var circle = draw.randomCircleInArea(canvas, true, true, '#999', 2);
 view.addChild(circle);
 ```
 
-For this project, you have been provided with the 2 functions above to will help you create a beautiful animation:
+For this project, you have been provided with the 2 functions above to help you create a beautiful animation:
 
 * `draw.randomCircleInArea` creates a new circle drawing and creates all of the data associated with that new circle. The data we care about are the circle’s `x`, `y`, `velocityX`, `velocityY`, and `radius`. All of these values are stored together in an *object* which is returned by the function.
 
-* `circle` stores the returned object with `circle.x`, `circle.y`, `circle.velocityX`, `circle.velocityY`, `circle.radius` properties.
-
 * `view.addChild` takes the `circle` object we just created and makes it visible. Without this step, we would have the data for the circle, but it would not be rendered. 
 
-**CODE**: Open the `js/init.js` file if you haven't already done so. Below the `PROGRAM SETUP` area add the two lines of code above. Save your `js/init.js` file and refresh the preview and you will see a circle on your screen.
+
+Furthermore, `circle` stores the returned object with `circle.x`, `circle.y`, `circle.velocityX`, `circle.velocityY`, `circle.radius` properties.
+
+**CODE**: Open the `js/init.js` file if you haven't already done so. Below the `PROGRAM SETUP` area add the two lines of code at the top of this TODO. Save your `js/init.js` file and refresh the preview and you will see a circle on your screen.
 
 <hr>
 
@@ -56,7 +57,7 @@ Now lets get the circle moving! This TODO has 2 steps.
 
 In order to move the circle, we first need to change it's `.velocityX` and `.velocityY` properties which are, by default, set to `0`.
 
-Instead, we want these values to be randomly chosen numbers between `-1` and `1`. Given any two values, the function below will return a random decimal value between those two numbers.
+Instead, we want these values to be randomly chosen numbers between `-2` and `2`. Given any two values, the function below will return a random decimal value between those two numbers.
 
 ```js
 function randomNumberBetween(min, max) {
@@ -74,7 +75,7 @@ This function uses some slightly confusing math to get the job done so let me br
 * `Math.random() * difference`: a random number between `0` and `difference`, in this case between `0` and `3`. For the sake of example, let's say this random value is `1.234`.
 * `min + randomValue`: Add this random value to the minimum value. In this example, `2 + 1.234 === 3.234`. The smallest value returned will be `min` while the largest value will be `min + difference === max`.
 
-**CODE**: Still in the `PROGRAM SETUP` section but above your code from TODO 1, declare the `randomNumberBetween()` function. Then, add to your code from TODO 1 such that you assign random values between `-1` and `1` to `circle.velocityX` and `circle.velocityY`.
+**CODE**: Still in the `PROGRAM SETUP` section but above your code from TODO 1, declare the `randomNumberBetween()` function. Then, add to your code from TODO 1 such that you assign random values between `-2` and `2` to `circle.velocityX` and `circle.velocityY`.
 
 <details> <summary> Hint </summary>
 
@@ -96,8 +97,8 @@ function randomNumberBetween(min, max) {
 
 var circle = draw.randomCircleInArea(canvas, true, true, '#999', 2);
 view.addChild(circle);
-circle.velocityX = randomNumberBetween(-1, 1);
-circle.velocityY = randomNumberBetween(-1, 1);
+circle.velocityX = randomNumberBetween(-2, 2);
+circle.velocityY = randomNumberBetween(-2, 2);
 ```
 
 </p>
@@ -144,8 +145,6 @@ In this step, we will expand the project and create multiple circles! This TODO 
 
 <details><summary>Hint</summary>
 
-<p>
-
 ```js
 var circle1 = draw.randomCircleInArea(canvas, true, true, '#999', 2);
 view.addChild(circle1);
@@ -160,7 +159,6 @@ circle2.velocityY = randomNumberBetween(-1, 1);
 //... the same thing above to create circle3, circle4, and circle5
 ```
 
-</p>
 </details>
 
 ### Step 3.2) Move 5 circles
@@ -225,6 +223,7 @@ Let me briefly explain the code above:
 * Upon receiving a `circle`, the function checks to see if that `circle` has drifted beyond the right edge of the screen (`circle.x > canvas.width`).
 * If it has, move the received `circle` to the left edge of the screen (`circle.x = 0`).
 
+## (Important Part)
 The `canvas` represents the blank screen and allows us to add drawings to it. The canvas has 2 very important *properties*:
 
 * `canvas.width` is the maximum x-coordinate on the screen.
@@ -322,6 +321,7 @@ if (circle.y + circle.radius < 0) {
 Well done so far! Check in with your instructor to make sure your code is complete for the first 4 TODOs before continuing on.
 
 ## TODO 5: Arrays
+## (You can skim this part; the work starts at TODO 5.1)
 
 Expanding this project to 5 circles is quite easy and fairly quick by copying and pasting code. Expanding the project to 100 circles, however, would take a while.
 
@@ -342,10 +342,10 @@ var myArray = [];
 
 Let me briefly explain this example:
 
-* `var myArray`: we begin by declaring a new variable to hold this Array of data. We give it the name `myArray` (but we want our Array to be called `circles`)
+* `var myArray`: we begin by declaring a new variable to hold this Array of data. In this example we give it the name `myArray`
 * `[]`: the `[` and `]` mark the beginning and end of the Array. Values that are added to the Array will go between those brackets.
 
-**CODE**: First, in the `PROGRAM SETUP` area and above your code for drawing your circles, declare a new array called `circles`.
+**CODE**: In the `PROGRAM SETUP` area and above your code for drawing your circles, declare a new array called `circles`.
 
 ### Step 5.2) Push every circle into the Array
 
@@ -400,23 +400,21 @@ for (var count = 1; count <= 10; count++) {
 
 (Note: completing this step will cause your circles to disappear. We'll get to that in the next step)
 
-
-
 <details><summary>Hint</summary>
 <p>
 
 ```js
 for (var count = 1; count <= 100; count++) {
     // code block for the for loop
-    var circleX = draw.randomCircleInArea(canvas, true, true, '#999', 2);
-    view.addChild(circleX);
-    circleX.velocityX = randomNumberBetween(-1, 1);
-    circleX.velocityY = randomNumberBetween(-1, 1);
-    circles.push(circleX);
+    var circleN = draw.randomCircleInArea(canvas, true, true, '#999', 2);
+    view.addChild(circleN);
+    circleN.velocityX = randomNumberBetween(-1, 1);
+    circleN.velocityY = randomNumberBetween(-1, 1);
+    circles.push(circleN);
 }
 ```
 
-We can keep using the same variable `circleX` over and over because we only really need to put our new circle object in that variable for a few lines of code. After the new circle object is pushed into the `circles` Array, we can safely overwrite the `circleX` variable with the next circle object on the next loop.
+We can keep using the same variable `circleN` over and over because we only really need to put our new circle object in that variable for a few lines of code. After the new circle object is pushed into the `circles` Array, we can safely overwrite the `circleN` variable with the next circle object on the next loop.
 
 </p>
 </details>
@@ -438,6 +436,7 @@ circles[1].y = circles[1].y + circles[1].velocityY;
 ```
 
 Let me briefly explain the code above:
+### (You can just skim down to the CODE section if you understand how arrays work)
 
 * We use **Bracket Notation** to access the one circle at a time from the `circles` Array. For example, `circles[0]` will give us the first circle object in the Array.
 * Each value in the Array is an object so we then use **Dot Notation** to access/modify the `.x` , `.y`, `.velocityX`, and `.velocityY` properties.
