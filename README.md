@@ -22,22 +22,26 @@ Also at: http://bit.ly/op-spark-circularity
 	- [TODO 3 : Draw 5 circles!](#todo-3--draw-5-circles)
 	- [TODO 4 : Move your circles](#todo-4--move-your-circles)
 	- [TODO 5 : Keep your circles in the screen](#todo-5--keep-your-circles-in-the-screen)
-	- [TODO 6 : Take a break!](#todo-6--take-a-break)
+	- [TODO 6 : Loop from all sides](#todo-6--loop-from-all-sides)
 	- [TODO 7 : Draw 100 circles](#todo-7--draw-100-circles)
 	- [TODO 8 : Iterate over the array](#todo-8--Iterate-over-the-array)
 	- [TODO 9 : Move all our circles and keep them all in bounds](#todo-9--move-all-our-circles-and-keep-them-all-in-bounds)
+	- [TODO 10 : Go Live](#todo-10--go-live)
 
 ## Prerequisites
 * Make sure your github account is linked to Greenlight
 * You have a coding workspace. You can follow instructions found [here](https://github.com/OperationSpark/github-ide-setup/blob/master/README.md) to create an online coding workspace in Codenvy or offline using VS Code.
 * You have the `os` tool installed. To verify if you have the `os` tool installed, go to the bash terminal in your coding workspace and type in the command: `os --version`. If you receive an error that says, `os install command not found` the opspark CLI is not installed. To install it, enter the command `npm intall -g opspark` in your bash terminal. When the installation is complete try `os --version` again.
 
-## Installation
-* go to your bash terminal and type in the command `os install`. Hit enter.
-* If prompted, login with your github credentials
-* Use your arrow keys to highlight your course and hit enter. hit enter again to confirm.
-* Use your arrow keys to highlight `circularity` and hit enter. hit enter again to confirm.
-* open up the index.html file and press Run at the top of your workspace. You will be editing this file.
+# Very Important
+## Installation 
+### Copy and paste the following commands into the bash terminal, then hit ENTER
+
+* git clone https://github.com/operationspark/circularity
+* mkdir projects/circularity
+* rm -rf circularity/.git*
+* cp -r circularity/* projects/circularity/.
+* rm -rf circularity
 
 ## Overview
 
@@ -54,165 +58,6 @@ Some concepts you'll practice and learn:
 * Calculating coordinates in a cartesian system.
 * Calculating boundaries.
 * Animating.
-
-Note that **this app will run _in a web browser_**, preferably Chrome.
-
-### Initializing Our App
-
-Starting up an application often takes a few steps of:
-
-* Importing some libraries of code.
-* Loading some external data.
-* Declaring and initializing some variables for use in our app.
-
-We've setup the app a little bit already, importing some libraries and initializing the basic plumbing in the background, and we won't be loading any external data in our app, so let's move on to declaring, initializing and using our variables.
-
-Our motion poem will contain 100 randomly drawn circles, arranged randomly within the area of our canvas.  The big takeaway in this project is **DRY**: Don't repeat yourself!
-
-We want to draw 100 circles, but we don't want to write the code to do so 100 times.  That would be a silly waste of time and effort, making the code very difficult to maintain.
-
-## Loops To The Rescue
-
-Every programming language comes with features built-in to help you implement repetative processes, like looping over a list of data, or drawing a circle 100 times.  If we want to do anything more than once, we can use a _loop_, and is most often best practice to do so. 
-
-Loops are a great tool to repeat a `{ code block }` a specific number of times and JavaScript comes with a number of built in loops, like `for`, `for-in`, and `while`. Additionally, many 3rd party libraries, like <a href="https://lodash.com/">_lodash_</a>, have implementations of other types of loops. We're going to use the `while` and `for` loops to accomplish our tasks for this project. 
-
-To repeatedly execute some code using a loop, we answer 3 questions:
-
-**1. What do we want to repeat?**
-
-**2. What changes from loop to loop?**
-
-**3. How long will the loop run?**
-
-### While Loops
-Let's start with a `while` loop. Suppose I wanted to print the messages `"pushups done: 1"`, `"pushups done: 2"`, and so on until a final message of `"pushups done: 10"`. To *hard-code* this, we could write:
-
-```javascript
-console.log("pushups done: 1");
-console.log("pushups done: 2");
-//... so on
-console.log("pushups done: 10");
-```
-
-To do this using a loop we need answers to the 3 questions:
-
-**What do we want to repeat?** `console.log()` a message about how many pushups we've done.
-
-**What changes from loop to loop?** The number of pushups that we've done
-
-**How long will the loop run?** Until we've done 10 pushups
-
-Using a `while` loop, we can accomplish this in only 4 lines of code, rather than 10
-
-````javascript
-// use a Variable to keep track of how many pushups have been done
-var pushupsDone = 1;
-
-// Keep repeating while (as long as) pushupsDone is less than or equal to 10
-while(pushupsDone <= 10) {
-
-	// use the Variable `pushupsDone` instead of a hard coded Number
-	console.log("pushups done: " + pushupsDone);	
-
-	// increase `pushupsDone` after each repetition
-	pushupsDone = pushupsDone + 1;						
-}
-````
-
-How would you modify this loop so that it does `100` pushups instead of just `10`?
-
-### For Loops
-Another kind of loop we will use is the `for` loop. The for loops takes the components of a while loop pattern used in the previous example and condenses it into one line. To produce the same result as above using a `for` loop we could write:
-
-````javascript
-for(var pushupsDone = 1; pushupsDone <= 10; pushupsDone++) {
-	console.log("pushups done: " + pushupsDone);	
-}
-````
-
-After the keyword `for` are parentheses and curly braces which form a `{ code block }`. Like the `while` loop above, the `{ code block }` contains the code that we wish to repeat. The parentheses then takes the other three lines of code and lists them in the following order: 
-
-* **Start** : `var pushupsDone = 1;`
-	* Use the Variable `pushupsDone` to keep track of how many loops we've done.
-* **Stop** : `pushupsDone <= 10`
-	* Keep repeating while (as long as) `pushupsDone` is less than or equal to `10`
-* **Update** : `pushupsDone++;`
-	* increase `pushupsDone` *after* each repetition.
-	* `pushupsDone++;` is shorthand for `pushupsDone = pushupsDone + 1;`, and you'll see the `++` or `--` operators used often in code to accomplish this type of pattern.
-
-### Arrays
-
-For-loops also provide a convenient way to access elements of an Array one at a time. Arrays are *zero-indexed* lists of data. Basically, an Array acts as a container, into which we can throw objects, like strings, numbers, or circles. We call the things we throw into Arrays, _items_ or _elements_, as in, the _elements_ of our Array. Arrays are contained within square brackets `[ ]` and are stored in variables.
-
-````javascript
-var friends = ['John', 'Max', 'George', 'Ben', 'Steve', 'Brian'];
-````
-
-To retrieve an individual _element_ from an Array, we can use *Bracket Notation* which looks like this:
-
-```javascript
-arrayName[index] 	// Bracket Notation
-```
-
-The `index` is a value's position in the Array. The first value's position is `0`, not `1`. So, we can access the elements of the `friends` Array like so:
-
-````javascript
-friends[0];			// returns "John"
-friends[1];			// returns "Max"
-// so on...
-friends[friends.length-1];	// returns "Brian". 
-````
-
-The `index` for the final line of code is calculated using the `friends.length` property which always returns the number of elements in the Array, in this case `6`. Therefore, this calculated index is `6 - 1 === 5`. 
-
-**Starting at `0`, count the indexes for the value of the `friends` Array and confirm that the last index is in fact `5`.**
-
-### Iterating over Arrays
-
-Suppose I wanted to print out a message saying `"Hello John"`, `"Hello Max"` and so on with _every_ value in the array. I could hard code this by writing:
-
-```javascript
-console.log("Hello " + friends[0]);	// "Hello John"
-console.log("Hello " + friends[1]);	// "Hello Max"
-// so on...
-console.log("Hello " + friends[friends.length-1]);	// "Hello Brian"
-```
-
-But this is very repetitive. Using loops we can accomplish the same result. First, we must answer the 3 questions:
-
-**What do we want to repeat?** `console.log()` a message saying `"Hello"` to each name in the `friends` Array
-
-**What changes from loop to loop?** The Numbered `index` used in Bracket Notation which changes the name we are accessing from the `friends` Array
-
-**How long will the loop run?** Until we've said `"Hello"` to every name in the `friends` Array.
-
-Using a `while` loop, the solution would then look like this:
-
-````javascript
-// use a Variable to keep track of the friend index we are accessing. The first index is 0
-var friendIndex = 0;
-
-// Keep repeating while (as long as) index is less than or equal to the last index of the Array, calculated using the friends.length property
-while(friendIndex <= friends.length - 1) {
-
-	// use the Variable `friendIndex` instead of a hard coded Number
-	console.log("Hello " + friends[friendIndex]);
-
-	// increase `friendIndex` after each repetition
-	friendIndex++;						
-}
-````
-
-This is called *iterating*. Iterating is the process of accessing values of an Array using a loop. This works by using the counter variable of a for loop (often named `i` - short for index) as a placeholder for the numbered index we want to access. Achieving the same result using a `for` loop would look like this:
-
-````javascript
-for (var i = 0; i <= friends.length - 1; i++) {
-    console.log("Hello " + friends[i]);
-}
-````
-
-***
 
 # Lesson Steps
 
@@ -261,6 +106,8 @@ circles.push(circle);
 
 ## What does this code actually do?
 
+<details> <summary> Click the arrows to find out! </summary>
+
 First we call a function from the `draw` library: a collection of functions that allow us to draw various shapes on our `canvas`. This method, `draw.randomCircleInArea` will draw a circle of random size, color, and location within the screen along with a few other settings. Check out the parameters of the function below:
 
     randomCircleInArea(area, randomizeAlpha, addCross, borderColor, borderThickness, randomRadialProps)
@@ -271,6 +118,7 @@ To get the circle to appear on the screen we add the circle as a *child* of `vie
 
 Lastly we save each new circle in an array using the `.push()` method. Doing so keeps all circles that we make together in one location which will be very useful very soon!
 
+</details>
 
 # TODO 3 : Draw 5 circles!
 
@@ -328,9 +176,7 @@ function update() {
 
 # TODO 5 : Keep your circles in the screen 
 
-This TODO has 2 steps. Make sure to complete them all before moving on.
-
-## Step 1) Call `game.checkCirclePosition` on each of your circles
+Call `game.checkCirclePosition` on each of your circles
 
 The incomplete Function `game.checkCirclePosition()`, when called, is meant to keep circles that stray off the screen on the screen. 
 
@@ -352,7 +198,7 @@ game.checkCirclePosition( /* Your Bracket Notation HERE */ );
 
 At this point you'll notice that the circles only come back if they exit through the right side of the screen. In the next part, we'll fix this.
 
-## Step 2: Complete the `game.checkCirclePosition()` Function
+# TODO 6 : Loop from all sides
 
 **FIND:** The Function Declaration for `game.checkCirclePosition()`. Currently, it should contain this code:
 
@@ -361,6 +207,8 @@ if (circle.x > canvas.width) {
 	circle.x = 0;
 }
 ````
+
+## IMPORTANT - Read about the circle and canvas
 
 **The Circle**
 
@@ -402,7 +250,26 @@ game.checkCirclePosition = function(circle) {
 }
 ```
 
+## Hints
+<details> <summary>  Hints for common issues
+</summary>
 
+### Issue 1: Circles disappear
+Possible causes:
+1. You didn't handle the cases of all four sides
+2. You used `else if` or `else` for some of the conditional statements (all four checks should be independent)
+3. One or more of your conditions are incorrect
+4. One or more of your assignments are incorrect
+
+### Issue 2: Circles get stuck
+This is caused if you move the circle to the wrong location. Check each assignment in your conditional statements and make sure you are sending your circle to the opposite side of the canvas. 
+
+Also make sure you are not changing the x value for the top and bottom, nor should you be changing the y value for the left and right.
+
+### Issue 3: Circles teleport without hitting the edge of the screen
+This means that at least one of your conditions is correct. Make sure you are using `canvas.width` and `canvas.height`, and that you aren't putting in raw numbers (except for 0 -- that one is okay).
+
+</details>
 
 **CHALLENGE:** The circle is centered around its own `x` and `y` position. To find the outer right edge of the circle, we can use the `circle.radius` property like so:
 
@@ -411,12 +278,6 @@ var rightEdge = circle.x + circle.radius;
 ```
 
 Use the `circle.radius` property to calculate the four edges of the circle to make the  circle more smoothly exit and enter the screen!
-
-# TODO 6 : Take a break!
-
-Congrats! You have made a beautiful program that creates 5 circles, animates them, and keeps them within the screen. Take a 10 minute break from coding and reflect on the code that you have just written. Do you understand what each component does? 
-
-When writing large programs it is a good practice to start small and work your way up to the full program. So far we have been able to create 5 circles, move them, and keep them in our screen's view. But what if we wanted our program to run with 100 circles? 
 
 # TODO 7 : Draw 100 circles
 
@@ -435,7 +296,6 @@ while (loopsCompleted < 10) {
     loopsCompleted++
 }
 ```
-
 ...and a for loop that runs 10 times:
 
 ```js
@@ -483,4 +343,16 @@ Awesome job! Now that we have our loop in place and we are iterating over our `c
 
 Congrats!
 
-&copy; Operation Spark 2015
+### TODO 10 : Go Live
+
+In your bash terminal, enter the following commands, pressing ENTER after each one:
+
+`git add .`
+
+`git commit -m 'adding circularity'`
+
+`git push`
+
+Give it a couple minutes and you should be able to view the additions to your website live on the web at `username.github.io` (Where `username` is your own GitHub username.)
+
+Your Circularity is now safely on GitHub. Congrats!
