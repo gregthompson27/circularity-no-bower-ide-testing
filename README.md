@@ -42,6 +42,10 @@ Also at: http://bit.ly/op-spark-circularity
 * rm -rf circularity/.git*
 * cp -r circularity/* projects/circularity/.
 * rm -rf circularity
+* cd circularity
+* npm install -g opspark
+* bower install
+
 
 ## Overview
 
