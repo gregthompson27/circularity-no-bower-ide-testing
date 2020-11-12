@@ -61,18 +61,11 @@ Some concepts you'll practice and learn:
 
 # Lesson Steps
 
-## Run the program
-Open the `index.html` file and follow the instructions below to run your program:
-- **Cloud9**: at the top of your window, click the **Preview** button. Then, in the top right corner of the preview window, click **Pop Out Into New Window**
-- **Codenvy**: right click on the `index.html` file in your file system and click **Preview**
-
-
-
 # TODO 1 : Declare Our Variables
 
 Start by opening the `js/init.js` file. We will do all our coding in this file. 
 
-**FND:** The `PROGRAM SETUP` section of the program. `TODO 1` will be below.
+**FIND:** The `PROGRAM SETUP` section of the program. `TODO 1` will be below.
 
 The goal of this project is to create 100 animated circles. Before we get ahead of ourselves, let's create one circle. Declare a variable to hold that circle (we will deal with initializing it later). Also we want to create an empty array to hold our circles, more on that later:
 
