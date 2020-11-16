@@ -341,7 +341,7 @@ Awesome job! Now that we have our loop in place and we are iterating over our `c
 
 Congrats!
 
-### TODO 10 : Go Live
+## TODO 10 : Go Live
 
 In your bash terminal, enter the following commands, pressing ENTER after each one:
 
