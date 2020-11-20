@@ -28,11 +28,6 @@ Also at: http://bit.ly/op-spark-circularity
 	- [TODO 9 : Move all our circles and keep them all in bounds](#todo-9--move-all-our-circles-and-keep-them-all-in-bounds)
 	- [TODO 10 : Go Live](#todo-10--go-live)
 
-## Prerequisites
-* Make sure your github account is linked to Greenlight
-* You have a coding workspace. You can follow instructions found [here](https://github.com/OperationSpark/github-ide-setup/blob/master/README.md) to create an online coding workspace in Codenvy or offline using VS Code.
-* You have the `os` tool installed. To verify if you have the `os` tool installed, go to the bash terminal in your coding workspace and type in the command: `os --version`. If you receive an error that says, `os install command not found` the opspark CLI is not installed. To install it, enter the command `npm intall -g opspark` in your bash terminal. When the installation is complete try `os --version` again.
-
 # Very Important
 ## Installation 
 ### Copy and paste the following commands into the bash terminal, then hit ENTER
