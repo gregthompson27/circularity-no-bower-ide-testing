@@ -167,6 +167,10 @@ function update() {
 }
 ```
 
+
+**HELPFUL HINT** you can make your circles move more quickly (once they are moving) by changing the `physikz.addRandomVelocity` line to have two extra arguments. Back up in the `drawCircle()` function, try changing that line to be `physikz.addRandomVelocity(circle, canvas, 10, 10);` instead. If you want them to go faster, put bigger numbers. If you want them to go slower, put smaller ones.
+
+
 # TODO 5 : Keep your circles in the screen 
 
 Call `game.checkCirclePosition` on each of your circles
