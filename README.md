@@ -30,6 +30,10 @@ Also at: http://bit.ly/op-spark-circularity
 
 # Very Important
 ## Installation 
+
+### Make sure you can install Circularity
+Go to <a href="https://gitpod.io/access-control"> Access Control </a> and check all of the boxes under Github, then save your preferences (if they are all already checked, then you can skip this step).
+
 ### Copy and paste the following commands into the bash terminal, then hit ENTER
 
 * git clone https://github.com/operationspark/circularity
