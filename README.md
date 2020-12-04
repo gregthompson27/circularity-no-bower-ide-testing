@@ -36,6 +36,8 @@ Go to <a href="https://gitpod.io/access-control"> Access Control </a> and check 
 
 ### Copy and paste the following commands into the bash terminal, then hit ENTER
 
+**NOTE:** Only the first command is guaranteed to display output. If there is an error on this command, check with your instructor. The second command will often give an error, but that is fine. The rest of the commands should display nothing after being entered.
+
 * git clone https://github.com/operationspark/circularity
 * mkdir projects/circularity
 * rm -rf circularity/.git*
