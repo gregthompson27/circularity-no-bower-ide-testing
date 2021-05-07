@@ -357,7 +357,7 @@ Awesome job! Now that we have our loop in place and we are iterating over our `c
 
 1. Within the loop that you just created, call the `physikz.updatePosition(eachCircle)` function.
 2. Then, call the `game.checkCirclePosition(eachCircle)` function.
-3. Inside of the loop, write a comment that explain the purpose of each of the two function calls.
+3. Inside of the loop, write a comment that explains the purpose of each of the two function calls.
 4. Delete your calls to those functions from **TODO 4** and **TODO 5**
 5. Sit back and relax
 
