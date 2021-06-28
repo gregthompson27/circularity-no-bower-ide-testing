@@ -347,7 +347,7 @@ for (var i = 0; i < myArray.length; i++) {
 ```
 How can we apply this pattern to our `circles` array? What code do we want to execute for each value?
 
-**FIND:** The `update` Function, below **TODO 8**
+**FIND:** The `update` Function, below **TODO 9**
 
 **CODE:** Follow the pattern above and create a loop that will iterate over the `circles` array and create a variable `var eachCircle` for each circle in the Array. 
 
