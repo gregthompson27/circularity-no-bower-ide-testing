@@ -122,12 +122,12 @@ Lastly we save each new circle in an array using the `.push()` method. Doing so 
 
 # TODO 3 : Draw 5 circles!
 
-**FIND:** The `PROGRAM SETUP` Section and `// TODO: 3 / 7`
+**FIND:** The `PROGRAM SETUP` Section and `// TODO: 3 / 8`
 
 **CODE:** Call your new `drawCircle` Function 5 times:
 
 ```js
-// TODO 3 / 7 : Call the drawCircle() function 
+// TODO 3 / 8 : Call the drawCircle() function 
 
 /* Your Function Calls HERE */
 ```
