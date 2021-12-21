@@ -16,12 +16,11 @@ Also at: http://bit.ly/op-spark-circularity
 	- [TODO 3 : Draw 5 circles!](#todo-3--draw-5-circles)
 	- [TODO 4 : Move your circles](#todo-4--move-your-circles)
 	- [TODO 5 : Keep your circles in the screen](#todo-5--keep-your-circles-in-the-screen)
-	- [TODO 6 : Commit your working code](#todo-6--commit-your-working-code)
-	- [TODO 7 : Loop from all sides](#todo-7--loop-from-all-sides)
-	- [TODO 8 : Draw 100 circles](#todo-8--draw-100-circles)
-	- [TODO 9 : Iterate over the array](#todo-9--Iterate-over-the-array)
-	- [TODO 10 : Move all our circles and keep them all in bounds](#todo-10--move-all-our-circles-and-keep-them-all-in-bounds)
-	- [TODO 11 : Go Live](#todo-11--go-live)
+	- [TODO 6 : Loop from all sides](#todo-6--loop-from-all-sides)
+	- [TODO 7 : Draw 100 circles](#todo-7--draw-100-circles)
+	- [TODO 8 : Iterate over the array](#todo-8--Iterate-over-the-array)
+	- [TODO 9 : Move all our circles and keep them all in bounds](#todo-9--move-all-our-circles-and-keep-them-all-in-bounds)
+	- [TODO 10 : Go Live](#todo-10--go-live)
 
 
 ## Overview
@@ -191,7 +190,7 @@ Awesome, let's do some fun stuff with our circles now.
 
 <hr>
 
-## TODO 5 : Keep your circles in the screen 
+## **TODO 5 :** *Keep your circles in the screen*
 
 The incomplete Function `game.checkCirclePosition()`, when called, is meant to keep circles that stray off the screen on the screen. 
 
@@ -291,105 +290,129 @@ The Function is incomplete however. It only keeps circles that exit the right si
 		* *Ex*: 'What side of the screen is your circle going off?', and what happens when the condition becomes true ('Where do you want to place the circle once it's off the screen?'). 
 	* Adding these comments before attempting to build your remaining 3 conditional statements will help make your life a bit easier by outlining which conditions you are building for. Don't be the coder that finds out later you were off track simply by not knowing what condition you were testing for! 
 	
+* **CHALLENGE:** The circle is centered around its own `x` and `y` position. To find the outer right edge of the circle, we can use the `circle.radius` property like so:
+
+	```javascript
+	var rightEdge = circle.x + circle.radius;
+	```
+
+	* Use the `circle.radius` property to calculate the four edges of the circle to make the  circle more smoothly exit and enter the screen!
 
 
+><details> 
+>
+>**<summary> Debugging your Code (Hints for common issues) </summary>**
+>
+>### *Issue 1: Circles disappear*
+>Possible causes:
+> * You didn't handle the cases of all four sides
+> * You used `else if` or `else` for some of the conditional statements (all four checks should be independent)
+> * One or more of your conditions are incorrect
+> * One or more of your assignments are incorrect
+>
+>### *Issue 2: Circles get stuck*
+>This is caused by:
+>* If you move the circle to the wrong location. 
+>	* Check each assignment in your conditional statements and make sure you are sending your circle to the opposite side of the canvas. 
+>
+>* If you are not changing the x value for the top and bottom, or the y value for the left and right.
+>
+>### *Issue 3: Circles teleport without hitting the edge of the screen*
+>This means that at least one of your conditions is correct. 
+>* Make sure you are using `canvas.width` and `canvas.height`, and that you aren't putting in raw numbers (except for 0 -- that one is okay).
+>
+></details>
+<hr>
 
-
-## Hints
-<details> <summary>  Hints for common issues
-</summary>
-
-### Issue 1: Circles disappear
-Possible causes:
-1. You didn't handle the cases of all four sides
-2. You used `else if` or `else` for some of the conditional statements (all four checks should be independent)
-3. One or more of your conditions are incorrect
-4. One or more of your assignments are incorrect
-
-### Issue 2: Circles get stuck
-This is caused if you move the circle to the wrong location. Check each assignment in your conditional statements and make sure you are sending your circle to the opposite side of the canvas. 
-
-Also make sure you are not changing the x value for the top and bottom, nor should you be changing the y value for the left and right.
-
-### Issue 3: Circles teleport without hitting the edge of the screen
-This means that at least one of your conditions is correct. Make sure you are using `canvas.width` and `canvas.height`, and that you aren't putting in raw numbers (except for 0 -- that one is okay).
-
-</details>
-
-**CHALLENGE:** The circle is centered around its own `x` and `y` position. To find the outer right edge of the circle, we can use the `circle.radius` property like so:
-
-```javascript
-var rightEdge = circle.x + circle.radius;
-```
-
-Use the `circle.radius` property to calculate the four edges of the circle to make the  circle more smoothly exit and enter the screen!
-
-# TODO 8 : Draw 100 circles
+## **TODO 7 :** *Draw 100 circles*
 
 A loop should do the job! 
 
-**FIND:** `// TODO 3 / 8` and your repetitive calls to `drawCircle()`.
+**FIND:** 
 
-**CODE:** Replace your repetitive code with a loop (either a `while` or a `for` loop) that will call the `drawCircle()` Function 100 times.
+* Locate the `// TODO 3 / 8` comment and your repetitive calls to `drawCircle()`.
 
-**HINT:** Here is the basic outline of a while loop that runs 10 times...
+**CODE:** 
 
-```javascript
-var loopsCompleted = 0; 
-while (loopsCompleted < 10) {
-    // do something
-    loopsCompleted++
-}
-```
-...and a for loop that runs 10 times:
+* Replace your repetitive code with a loop (either a `while` or a `for` loop) that will call the `drawCircle()` Function 100 times.
 
-```js
-for (var loopsCompleted = 0; loopsCompleted < 10; loopsCompleted++) {
-    // do something
-}
-```
+	<details>
 
-# TODO 9 : Iterate over the array
+	**<summary> HINT: Here is the basic outline of a while loop that runs 10 times...</summary>**
+
+	```javascript
+	var loopsCompleted = 0; 
+	while (loopsCompleted < 10) {
+		// do something
+		loopsCompleted++
+	}
+	```
+	...and a for loop that runs 10 times:
+
+	```js
+	for (var loopsCompleted = 0; loopsCompleted < 10; loopsCompleted++) {
+		// do something
+	}
+	```
+	</details>
+	
+<hr>
+
+## **TODO 8 :** *Iterate over the array*
 
 Now that we have 100 circles, we need a way to move all 100 circles and keep all 100 circles within the screen without calling on each circle individually. **Iterating** is the way to go!
+>
+>Iteration is the process of accessing every element in an array and performing some action with that element. 
+>
+>To help iterate, we want to answer the following questions:
+>1. What are you trying to repeat?
+>2. What needs to change from loop to loop?
+>3. How long will the loop run?
+>
+>In our case, we want to _access every `circle` from our `circles` array_ and _apply the `physikz.updatePosition(circle)` function on each circle_. The circle is that we call the Function with changes from loop to loop. We will loop until every circle has been called on!
+>
+>>**To iterate we can follow this pattern**
+>>
+>>```javascript
+>>for (var i = 0; i < myArray.length; i++) {
+>>    var eachValue = myArray[i];
+>>    
+>>    // code to repeat using eachValue
+>>}
+>>```
 
-Iteration is the process of accessing every element in an array and performing some action with that element. 
-
-To help iterate, we want to answer the following questions:
-1. What are you trying to repeat?
-2. What needs to change from loop to loop?
-3. How long will the loop run?
-
-In our case, we want to access every `circle` from our `circles` array and apply the `physikz.updatePosition(circle)` function on each circle. The circle is that we call the Function with changes from loop to loop. We will loop until every circle has been called on!
-
-To iterate we can follow this pattern
-
-```javascript
-for (var i = 0; i < myArray.length; i++) {
-    var eachValue = myArray[i];
-    
-    // code to repeat using eachValue
-}
-```
 How can we apply this pattern to our `circles` array? What code do we want to execute for each value?
 
-**FIND:** The `update` Function, below **TODO 9**
+**FIND:** 
 
-**CODE:** Follow the pattern above and create a loop that will iterate over the `circles` array and create a variable `var eachCircle` for each circle in the Array. 
+* Locate the `update` Function. 
 
-# TODO 10 : Move all our circles and keep them all in bounds
+**CODE:** 
+
+* Create a loop that will iterate over the `circles` array.
+	* Within your loop, create a variable (such as `var eachCircle`) to hold your bracket notation for each circle in the Array. 
+
+<hr>
+
+## **TODO 9 :** *Move all our circles and keep them all in bounds*
 
 Awesome job! Now that we have our loop in place and we are iterating over our `circles` Array, let's use the `circle` that we pull out on each loop to do some cool stuff!
 
-1. Within the loop that you just created, call the `physikz.updatePosition(eachCircle)` function.
-2. Then, call the `game.checkCirclePosition(eachCircle)` function.
-3. Delete your calls to those functions from **TODO 4** and **TODO 5**
-4. In place of your deleted function calls, add a comment stating why they were deleted
-5. Sit back and relax
+**FIND:** 
+* Locate the loop that you created from the previous TODO.
 
-Congrats!
+**CODE:** 
+* Within the loop's code block, call the `physikz.updatePosition(eachCircle)` function.
+* Then, call the `game.checkCirclePosition(eachCircle)` function.
+* Now, go back and delete your calls to those functions from **TODO 4** and **TODO 5** with the hardcoded index values
+* In place of your deleted function calls, add a comment stating why they were deleted.
 
-## TODO 11 : Go Live
+
+Congrats, you've got a fully functional program! Now sit back and relax as you glilde into this last easy step. 
+
+<hr>
+
+## **TODO 10 :** *Go Live*
 
 In your bash terminal, enter the following commands, pressing ENTER after each one:
 
