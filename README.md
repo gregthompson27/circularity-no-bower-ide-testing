@@ -8,14 +8,8 @@ Also at: http://bit.ly/op-spark-circularity
 **Table of Contents**
 
 
-- [Prerequisites](#prerequisistes)
-- [Installation](#installation)
+
 - [Overview](#overview)
-- [Loops To The Rescue](#loops-to-the-rescue)
-	- [While Loops](#while-loops)
-	- [For Loops](#for-loops)
-	- [Arrays](#arrays)
-	- [Iterating over Arrays](#Iterating-over-arrays)
 - [Lesson Steps](#lesson-steps)
 	- [TODO 1 : Declare Our Variables](#todo-1--declare-our-variables)
 	- [TODO 2 : Create a function to draw a circle](#todo-2--create-a-function-to-draw-a-circle)
@@ -29,26 +23,6 @@ Also at: http://bit.ly/op-spark-circularity
 	- [TODO 10 : Move all our circles and keep them all in bounds](#todo-10--move-all-our-circles-and-keep-them-all-in-bounds)
 	- [TODO 11 : Go Live](#todo-11--go-live)
 
-# Very Important
-## Installation 
-
-### Make sure you can install Circularity
-Go to <a href="https://gitpod.io/access-control"> Access Control </a> and check all of the boxes under Github, then save your preferences (if they are all already checked, then you can skip this step).
-
-### Copy and paste the following commands into the bash terminal, then hit ENTER
-
-**NOTE:** Only the first command is guaranteed to display output. If there is an error on this command, check with your instructor. The second command will often give an error, but that is fine. The rest of the commands should display nothing after being entered.
-
-* git clone https://github.com/operationspark/circularity
-* mkdir projects/circularity
-* rm -rf circularity/.git*
-* cp -r circularity/* projects/circularity/.
-* rm -rf circularity
-
-#### Note: If already reinstalled but not working, paste the following commands instead:
-* cd projects/circularity
-* npm install -g opspark
-* bower install
 
 ## Overview
 
@@ -68,206 +42,258 @@ Some concepts you'll practice and learn:
 
 # Lesson Steps
 
-# TODO 1 : Declare Our Variables
+## **TODO 1 :** *Declare Our Variables*
 
-Start by opening the `js/init.js` file. We will do all our coding in this file. 
+The goal of this project is to create 100 animated circles. Before we get ahead of ourselves, let's create one circle.
 
-**FIND:** The `PROGRAM SETUP` section of the program. `TODO 1` will be below.
+**FIND:** 
+* Locate the `js/init.js` file. We will do all our coding in this file. 
+* Find the `PROGRAM SETUP` comment within your file. The area where you willl add the code for `TODO 1` will be below.
 
-The goal of this project is to create 100 animated circles. Before we get ahead of ourselves, let's create one circle. Declare a variable to hold that circle (we will deal with initializing it later). Also we want to create an empty array to hold our circles, more on that later:
+**CODE:**
+* Declare a variable to hold one circle (we will deal with initializing it later),  as well as an empty array to hold our circles (more on that later):
 
-**CODE:** Under **TODO 1**, declare 2 variables: `circle` and `circles`
+	* Make sure under **TODO 1**,  you declared 2 variables: `circle` and `circles`
+	  <details>
 
-````javascript
-// TODO 1: Declare our variables //
-var circle;			// variable to hold a single circle when creating circles / iterating
-var circles = [];	// variable to store all circles in one Array
-````
+	  **<summary>What your code should look like:</summary>**
 
+      ````javascript
+	    // TODO 1: Declare our variables //
+	    var circle;			// variable to hold a single circle when creating circles / iterating
+	    var circles = [];	// variable to store all circles in one Array
+	  ````
+	</details>
 
-# TODO 2 : Create a function to draw a circle
+<hr>
+
+## **TODO 2 :** *Create a function to draw a circle*
 
 We will want to draw many circles in this project so putting the code to draw one circle inside a **function** will make the code much more re-usable! We've created a variable for you called `drawCircle` to hold our function. 
 
-**FIND:** The `PROGRAM SETUP` Section and `// TODO: 2`
+**FIND:** 
 
-**CODE:** Declare a Function `drawCircle`. It should have no Parameters. When called, it should execute the sequence below:
+* Locate the `// TODO: 2` comment within the `PROGRAM SETUP` section of your file.
 
-````javascript
-// Code to draw a circle
-circle = draw.randomCircleInArea(canvas, true, true, '#999', 2);
-physikz.addRandomVelocity(circle, canvas);
-view.addChild(circle);
-circles.push(circle);
+**CODE:** 
 
-````
+* Declare a Function called `drawCircle`. It should have no Parameters. When called, it should execute the sequence below:
 
-**HINT:** to create a function use the following syntax: `function nameOfFunction(parameters) { }`
+	````javascript
+	// Code to draw a circle
+	circle = draw.randomCircleInArea(canvas, true, true, '#999', 2);
+	physikz.addRandomVelocity(circle, canvas);
+	view.addChild(circle);
+	circles.push(circle);
 
-## What does this code actually do?
+	````
 
-<details> <summary> Click the arrow to find out! </summary>
-
-First we call a function from the `draw` library: a collection of functions that allow us to draw various shapes on our `canvas`. This method, `draw.randomCircleInArea` will draw a circle of random size, color, and location within the screen along with a few other settings. Check out the parameters of the function below:
-
-    randomCircleInArea(area, randomizeAlpha, addCross, borderColor, borderThickness, randomRadialProps)
-    
-We temporarily store the output of the function in `circle`. We then use the `physikz` library, a library of functions that provide motion to canvas drawings, to add a random velocity and direction to our circle.
-
-To get the circle to appear on the screen we add the circle as a *child* of `view` (Think of the parent <-> child relationship of HTML elements!).
-
-Lastly we save each new circle in an array using the `.push()` method. Doing so keeps all circles that we make together in one location which will be very useful very soon!
-
-</details>
-
-# TODO 3 : Draw 5 circles!
-
-**FIND:** The `PROGRAM SETUP` Section and `// TODO: 3 / 8`
-
-**CODE:** Call your new `drawCircle` Function 5 times:
-
-```js
-// TODO 3 / 8 : Call the drawCircle() function 
-
-/* Your Function Calls HERE */
-```
-
-**HINT:** You can make a **Function Call** using the following syntax:
-
-```javascript
-nameOfFunction();
-```
-
-## Save your code, Refresh your game
-
-For now, by copying and pasting these function calls we are violating the **DRY Rule: D**ont **R**epeat **Y**ourself. Keep this in mind as we move on. We'll find a better way to do this!
+	><details> 
+	><summary> HINT: to create a function use the following syntax: </summary> 
+    >
+	>`function nameOfFunction(parameters) { }`
+	></details></span>
 
 
-# TODO 4 : Move your circles
+	><details> 
+	>
+	>**<summary> What does this code actually do? </summary>**
+	>
+	>First we call a function from the `draw` library: a collection of functions that allow us to draw various shapes on our `canvas`. This method, `draw.randomCircleInArea` will draw a circle of random size, color, and location within the screen along with a few other settings. Check out the parameters of the function below:
+	>
+	>    randomCircleInArea(area, randomizeAlpha, addCross, borderColor, borderThickness, randomRadialProps)
+	>    
+	>We temporarily store the output of the function in `circle`. We then use the `physikz` library, a library of functions that provide motion to canvas drawings, to add a random velocity and direction to our circle.
+	>
+	>To get the circle to appear on the screen we add the circle as a *child* of `view` (Think of the parent <-> child relationship of HTML elements!).
+	>
+	>Lastly we save each new circle in an array using the `.push()` method. Doing so keeps >all circles that we make together in one location which will be very useful very soon!
+
+	</details>
+<hr>
+
+## **TODO 3 :** *Draw 5 circles!*
+
+**FIND:** 
+
+* Locate the `// TODO: 3 / 8` comment within the `PROGRAM SETUP` section of your file.
+
+	```js
+	// TODO 3 / 8 : Call the drawCircle() function 
+
+	/* Your Function Calls HERE */
+	```
+**CODE:** 
+
+* Call your new `drawCircle` Function 5 times:
+
+	* **HINT:** You can make a **Function Call** using the following syntax:
+
+		```javascript
+		nameOfFunction();
+		```
+
+**TEST:** 
+* Save your code and refresh your game
+
+For now, by copying and pasting these function calls we are violating the **DRY Rule: D**ont **R**epeat **Y**ourself. Keep this in mind as we move on. We'll find a better way to do this later!
+
+<hr>
+
+## **TODO 4 :** *Move your circles*
 
 Awesome, let's do some fun stuff with our circles now.  
 
-**FIND:** The `function update()` where we will write code to animate our circles. 
+**FIND:** 
 
-Remember that the `update()` Function is called 60 times per second (also referred to as 60 ticks/frames per second), and on each new frame we want to move our circles slightly.
+* Locate the `function update()` declaration where we will write code to animate our circles. 
 
-The `physikz.updatePosition( circle )` Function which accepts a circle as an argument will redraw that circle in a new location!
+>💡 **Before you move on, let's reflect.** 
+>Remember that the `update()` Function is called 60 times per second (also referred to as 60 ticks/frames per second), and on each new frame we want to move our circles slightly.
+>
+>The `physikz.updatePosition( circle )` Function, which accepts a circle as an argument, will redraw that circle in a new location!
+>
+>Since our circles are all stored in the `circles` **Array** we must use **_Bracket Notation_** to pull out each individual circle to be moved. Bracket Notation includes the **Index** of the value that we want to pull out of the Array. The first value in the Array has an index of `0`, the next has an index of `1`, and so on.
+>
+>```javascript
+>myArray[0] //--> returns the first value in myArray
+>myArray[1] //--> returns the second value in myArray
+>```
 
-Since our circles are all stored in the `circles` **Array** we must use _Bracket Notation_ to pull out each individual circle to be moved. Bracket Notation includes the **Index** of the value that we want to pull out of the Array. The first value in the Array has an index of `0`, the next has an index of `1`, and so on.
+**CODE:** 
 
-```javascript
-myArray[0] //--> returns the first value in myArray
-myArray[1] //--> returns the second value in myArray
-```
+* Call the `physikz.updatePosition()` function within your update function. 
+* Pass in the **first circle** in the `circles` Array as its argument. 
+* Do the same with the other 4 circles. 
+	<details>
+	
+	**<summary>Your code should look like this</summary>***
 
-**CODE:** Call the `physikz.updatePosition()` Function and pass in the **first circle** in the `circles` Array. Then, do the same with the other 4 circles. Your code should look like this
+	```javascript
+	function update() {
+		// TODO 4 : Update the circle's position //
 
-```javascript
-function update() {
-	// TODO 4 : Update the circle's position //
-
-	physikz.updatePosition( /* Your Bracket Notation HERE */ );
-	physikz.updatePosition( /* Your Bracket Notation HERE */ );
-	physikz.updatePosition( /* Your Bracket Notation HERE */ );
-	physikz.updatePosition( /* Your Bracket Notation HERE */ );
-	physikz.updatePosition( /* Your Bracket Notation HERE */ );
-}
-```
-
-
-## Suggestion
-You can make your circles move more quickly (once they are moving) by changing the `physikz.addRandomVelocity` line to have two extra arguments. This will make testing future steps easier.
-
-Back up in the `drawCircle()` function, try changing that line to be `physikz.addRandomVelocity(circle, canvas, 10, 10);`. If you want the circles to go faster, put bigger numbers. If you want them to go slower, put smaller ones.
+		physikz.updatePosition( /* Your Bracket Notation HERE */ );
+		physikz.updatePosition( /* Your Bracket Notation HERE */ );
+		physikz.updatePosition( /* Your Bracket Notation HERE */ );
+		physikz.updatePosition( /* Your Bracket Notation HERE */ );
+		physikz.updatePosition( /* Your Bracket Notation HERE */ );
+	}
+	```
+	</details>
 
 
-# TODO 5 : Keep your circles in the screen 
+>### *Suggestion*
+>
+>You can make your circles move more quickly (once they are moving) by changing the `physikz.addRandomVelocity` line to have two extra arguments. This will make testing future steps easier.
+>
+>Back up in the `drawCircle()` function, try changing that line to be `physikz.addRandomVelocity(circle, canvas, 10, 10);`. If you want the circles to go faster, put bigger numbers. If you want them to go slower, put smaller ones.
 
-Call `game.checkCirclePosition` on each of your circles
+<hr>
+
+## TODO 5 : Keep your circles in the screen 
 
 The incomplete Function `game.checkCirclePosition()`, when called, is meant to keep circles that stray off the screen on the screen. 
 
-**FIND:** The `update` Function and `// TODO 5`
+**FIND:** 
 
-**CODE:** Call the `game.checkCirclePosition()` Function and pass in the **first circle** in the `circles` Array. Then, do the same with the other 4 circles. Your code should look like this
+* Locate the `// TODO 5` comment within the `update` Function  
 
-```javascript
-// TODO 5 : Call game.checkCirclePosition() on your circles.
+**CODE:** 
 
-game.checkCirclePosition( /* Your Bracket Notation HERE */ );
-game.checkCirclePosition( /* Your Bracket Notation HERE */ );
-game.checkCirclePosition( /* Your Bracket Notation HERE */ );
-game.checkCirclePosition( /* Your Bracket Notation HERE */ );
-game.checkCirclePosition( /* Your Bracket Notation HERE */ );
-```
+* Call the `game.checkCirclePosition()` Function within the update function. 
+* Pass in the **first circle** in the `circles` Array as its argument. 
+* Do the same with the other 4 circles. 
 
-**Save your code and refresh your program.**
+	<details>
 
-At this point you'll notice that the circles only come back if they exit through the right side of the screen. In the next part, we'll fix this.
+	**<summary>Your code should look like this</summary>**
+	Of course, remembering your actual bracket notation will be replacing `/* Your Bracket Notation HERE */`
 
-# TODO 6 : Commit your working code 
+	```javascript
+	// TODO 5 : Call game.checkCirclePosition() on your circles.
 
-Since you have working code that creates five circles that move across the screen, now is a good time to commit your code and push your work. This will take a snapshot of your current work, save it to an external site - Github - and give you a good place to go back to if you have any later issues that you are unable to debug.
+	game.checkCirclePosition( /* Your Bracket Notation HERE */ );
+	game.checkCirclePosition( /* Your Bracket Notation HERE */ );
+	game.checkCirclePosition( /* Your Bracket Notation HERE */ );
+	game.checkCirclePosition( /* Your Bracket Notation HERE */ );
+	game.checkCirclePosition( /* Your Bracket Notation HERE */ );
+	```
+	</details>
 
-In your bash terminal, enter the following commands, pressing ENTER after each one:
+**TEST:** 	
 
-`git add .`
+* Save your code and refresh your program.
 
-`git commit -m 'add five circles to project'`
+	* At this point you'll notice that the circles only come back if they exit through the right side of the screen. In the next part, we'll fix this.
 
-`git push`
+<hr>
 
-# TODO 7 : Loop from all sides
 
-**FIND:** The Function Declaration for `game.checkCirclePosition()`. Currently, it should contain this code:
+## **TODO 6 :** *Loop from all sides*
 
-````javascript
-if (circle.x > canvas.width) {
-	circle.x = 0;
-}
-````
-
-## IMPORTANT - Read about the circle and canvas
-
-**The Circle**
-
-Each `circle` has 2 properties: `circle.x` and `circle.y`
-- `circle.x` is the current position of the circle along the x-axis.
-- `circle.y` is the current position of the circle along the y-axis. 
-
-**The Canvas**
-
-The `canvas` represents the blank screen and allows us to add drawings to it. The canvas has 2 very important *properties*:
-- `canvas.width` is the maximum x-coordinate on the screen.
-- `canvas.height` is the maximum y-coordinate on the screen.
-
-The minimum x and y coordinates are `0` and `0`. This is called the origin, where the x-axis and y-axis intersect at 0, and is always located in the top left corner of the browser window. 
-
-<img src="img/screenBounds.png" height="300px">
-
-Since `canvas.width` is the **Maximum** x-coordinate on the screen, if `circle.x` is greater than that value, then we know the box has drifted past the right side of the screen.
-
-`circle.x = 0` re-assigns the x-coordinate of the circle to `0`, placing it on the left side - opposite of where the box left the screen!
+>### **IMPORTANT - Read about the circle and canvas to figure out this next part**
+>
+>First, lets talk about **The Circle**.
+>>
+>> * Each `circle` has 2 properties: `circle.x` and `circle.y`
+>>		- `circle.x` is the current position of the circle along the _x-axis_.
+>>		- `circle.y` is the current position of the circle along the _y-axis_. 
+>>
+>Now, about **The Canvas**.
+>
+>>* The `canvas` represents the blank screen and allows us to add drawings to it. The canvas has 2 very important *properties*:
+>>		- `canvas.width` is the _maximum x-coordinate_ on the screen.
+>>		- `canvas.height` is the _maximum y-coordinate_ on the screen.
+>>
+>Now if there are maximum coordinates, there should be minimum coordinates right? You are absolutely correct! 
+>>* The _minimum x_ and _y_ coordinates are `0` and `0`. This is called the _origin_, where the x-axis and y-axis intersect at 0. This point is always located in the top left corner of the browser window. 
+>>
+><img src="img/screenBounds.png" height="300px">
+>
+>Since `canvas.width` is the **Maximum** x-coordinate on the screen, if `circle.x` is greater than that value, then we know the box has drifted past the right side of the screen.
+>
+>`circle.x = 0` then re-assigns the x-coordinate of the circle to the position `0`, placing it on the left side - opposite of where the box left the screen!
+>
 
 The Function is incomplete however. It only keeps circles that exit the right side on the screen! 
 
-**CODE:** Add additional `if` statements to check the other three sides of the screen. For each `if` statement, write a comment that explains what the conditional statement checks for (such as, 'what side of the screen your circle is going off the screen?'), and what happens when the condition becomes true (where do you want to place the circle once it's off the screen?). Adding these comments before attempting to build your remaining 3 conditional statements will help make your life a bit easier by outlining which conditions you are building for. Don't be the coder that finds out later you were off track simply by not knowing what condition you were testing for! The Function to add conditionals to should look like this:
+**FIND:** 
 
-```js
-game.checkCirclePosition = function(circle) {
+* Locate the Function Declaration for `game.checkCirclePosition()`. 
 
-	// if the circle has gone past the RIGHT side of the screen then place it on the LEFT
-	if ( circle.x > canvas.width ) {
-		circle.x = 0;
+	<details>
+
+	*<summary>It should look like this:</summary>*
+
+	```js
+	game.checkCirclePosition = function(circle) {
+
+		// if the circle has gone past the RIGHT side of the screen then place it on the LEFT
+		if ( circle.x > canvas.width ) {
+			circle.x = 0;
+		}
+		
+		// TODO 7 : YOUR CODE STARTS HERE //////////////////////
+		
+		/* Your conditional statements HERE */
+
+		// YOUR TODO 7 CODE ENDS HERE //////////////////////////
 	}
-	
-	// TODO 7 : YOUR CODE STARTS HERE //////////////////////
-	
-	/* Your conditional statements HERE */
+	```
+	</details>
 
-	// YOUR TODO 7 CODE ENDS HERE //////////////////////////
-}
-```
+
+
+**CODE:** 
+* Add additional `if` statements to check the other three sides of the screen. 
+	* For each `if` statement, write a comment that explains what the conditional statement checks for 
+		* *Ex*: 'What side of the screen is your circle going off?', and what happens when the condition becomes true ('Where do you want to place the circle once it's off the screen?'). 
+	* Adding these comments before attempting to build your remaining 3 conditional statements will help make your life a bit easier by outlining which conditions you are building for. Don't be the coder that finds out later you were off track simply by not knowing what condition you were testing for! 
+	
+
+
+
 
 ## Hints
 <details> <summary>  Hints for common issues
