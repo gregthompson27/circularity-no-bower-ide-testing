@@ -115,10 +115,10 @@ We will want to draw many circles in this project so putting the code to draw on
 
 **FIND:** 
 
-* Locate the `// TODO: 3 / 8` comment within the `PROGRAM SETUP` section of your file.
+* Locate the `// TODO: 3 / 7` comment within the `PROGRAM SETUP` section of your file.
 
 	```js
-	// TODO 3 / 8 : Call the drawCircle() function 
+	// TODO 3 / 7 : Call the drawCircle() function 
 
 	/* Your Function Calls HERE */
 	```
@@ -330,7 +330,7 @@ A loop should do the job!
 
 **FIND:** 
 
-* Locate the `// TODO 3 / 8` comment and your repetitive calls to `drawCircle()`.
+* Locate the `// TODO 3 / 7` comment and your repetitive calls to `drawCircle()`.
 
 **CODE:** 
 
