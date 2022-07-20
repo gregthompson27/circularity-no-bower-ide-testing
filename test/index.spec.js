@@ -82,9 +82,11 @@ describe('Circularity', function() {
 
             var addRandomVelocityArgs = physikz.addRandomVelocity.firstCall.args;
             expect(addRandomVelocityArgs.length).to.be.at.least(2, "should call addRandomVelocity with at least two arguments");
-    
+
             if(addRandomVelocityArgs.length > 2) {
-                expect(addRandomVelocityArgs[2]).to.be.a('number', 'the third argument of addRandomVelocity should be a number for VelocityX') ||
+                expect(addRandomVelocityArgs[2]).to.be.a('number', 'the third argument of addRandomVelocity should be a number for VelocityX');
+            }
+            if(addRandomVelocityArgs.length > 3) {
                 expect(addRandomVelocityArgs[3]).to.be.a('number', 'the fourth argument of addRandomVelocity should be a number for VelocityY');
             }
 
