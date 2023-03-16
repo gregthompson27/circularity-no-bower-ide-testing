@@ -47,7 +47,7 @@ The goal of this project is to create 100 animated circles. Before we get ahead 
 
 **FIND:** 
 * Locate the `js/init.js` file. We will do all our coding in this file. 
-* Find the `PROGRAM SETUP` comment within your file. The area where you willl add the code for `TODO 1` will be below.
+* Find the `PROGRAM SETUP` comment within your file. The area where you will add the code for `TODO 1` will be below.
 
 **CODE:**
 * Declare a variable to hold one circle (we will deal with initializing it later),  as well as an empty array to hold our circles (more on that later):
@@ -390,7 +390,6 @@ How can we apply this pattern to our `circles` array? What code do we want to ex
 **CODE:** 
 
 * Create a loop that will iterate over the `circles` array.
-	* Within your loop, create a variable (such as `var eachCircle`) to hold your bracket notation for each circle in the Array. 
 
 <hr>
 
@@ -402,13 +401,13 @@ Awesome job! Now that we have our loop in place and we are iterating over our `c
 * Locate the loop that you created from the previous TODO.
 
 **CODE:** 
-* Within the loop's code block, call the `physikz.updatePosition(eachCircle)` function.
-* Then, call the `game.checkCirclePosition(eachCircle)` function.
+* Within the loop's code block, call the `physikz.updatePosition(circles[i])` function.
+* Then, call the `game.checkCirclePosition(circles[i])` function.
 * Now, go back and delete your calls to those functions from **TODO 4** and **TODO 5** with the hardcoded index values
 * In place of your deleted function calls, add a comment stating why they were deleted.
 
 
-Congrats, you've got a fully functional program! Now sit back and relax as you glilde into this last easy step. 
+Congrats, you've got a fully functional program! Now sit back and relax as you glide into this last easy step. 
 
 <hr>
 
