@@ -427,9 +427,8 @@ Now that we have 100 circles, we need a way to move all 100 circles and keep all
 > >
 > > ```javascript
 > > for (var i = 0; i < myArray.length; i++) {
-> >   var eachValue = myArray[i];
-> >
-> >   // code to repeat using eachValue
+> >   // code to repeat using i
+> >    
 > > }
 > > ```
 
