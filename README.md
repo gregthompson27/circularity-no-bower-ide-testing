@@ -184,7 +184,7 @@ Awesome, let's do some fun stuff with our circles now.
 - Do the same with the other 4 circles.
   <details>
 
-  **<summary>Your code should look like this</summary>\***
+  **<summary>Your code should look like this</summary>**
 
   ```javascript
   function update() {
