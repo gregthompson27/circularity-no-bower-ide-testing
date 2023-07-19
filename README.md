@@ -72,7 +72,7 @@ The goal of this project is to create 100 animated circles. Before we get ahead 
 
 ## **TODO 2 :** _Create a function to draw a circle_
 
-We will want to draw many circles in this project so putting the code to draw one circle inside a **function** will make the code much more re-usable! We've created a variable for you called `drawCircle` to hold our function.
+We will want to draw many circles in this project so putting the code to draw one circle inside a **function** will make the code much more re-usable! 
 
 **FIND:**
 
@@ -184,7 +184,7 @@ Awesome, let's do some fun stuff with our circles now.
 - Do the same with the other 4 circles.
   <details>
 
-  **<summary>Your code should look like this</summary>\***
+  **<summary>Your code should look like this</summary>**
 
   ```javascript
   function update() {
@@ -421,7 +421,7 @@ Now that we have 100 circles, we need a way to move all 100 circles and keep all
 > 2.  What needs to change from loop to loop?
 > 3.  How long will the loop run?
 >
-> In our case, we want to _access every `circle` from our `circles` array_ and _apply the `physikz.updatePosition(circle)` function on each circle_. The circle called in the physics.updatePosition function changes from loop to loop. We will loop until every circle has been called on!
+> In our case, we want to _access every `circle` from our `circles` array_ and _apply the `physikz.updatePosition(circle)` function on each circle_. The circle called in the physikz.updatePosition function changes from loop to loop. We will loop until every circle has been called on!
 >
 > > **To iterate we can follow this pattern**
 > >
