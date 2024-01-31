@@ -284,7 +284,7 @@ The incomplete Function `game.checkCirclePosition()`, when called, is meant to k
 > >
 > > - The _minimum x_ and _y_ coordinates are `0` and `0`. This is called the _origin_, where the x-axis and y-axis intersect at 0. This point is always located in the top left corner of the browser window.
 > >
-> > <img src="img/screenBounds.png" height="300px">
+> > <img src="https://github.com/OperationSpark/circularity/blob/master/img/screenBounds.png?raw=true" height="300px">
 >
 > Since `canvas.width` is the **Maximum** x-coordinate on the screen, if `circle.x` is greater than that value, then we know the box has drifted past the right side of the screen.
 >
