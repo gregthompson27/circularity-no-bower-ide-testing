@@ -38,30 +38,34 @@ Some concepts you'll practice and learn:
 
 # Lesson Steps
 
-## **TODO 1 :** *Declare Our Variables*
+## **TODO 1 :** _Declare Our Variables_
 
 The goal of this project is to create 100 animated circles. Before we get ahead of ourselves, let's create one circle.
 
-**FIND:** 
-* Locate the `js/init.js` file. We will do all our coding in this file. 
-* Find the `PROGRAM SETUP` comment within your file. The area where you will add the code for `TODO 1` will be below.
+**FIND:**
+
+- Locate the `js/init.js` file. We will do all our coding in this file.
+- Find the `PROGRAM SETUP` comment within your file. The area where you will add the code for `TODO 1` will be below.
 
 **CODE:**
-* Declare a variable to hold one circle (we will deal with initializing it later),  as well as an empty array to hold our circles (more on that later):
 
-	* Make sure under **TODO 1**,  you declared 2 variables: `circle` and `circles`
-	  <details>
+- Declare a variable to hold one circle (we will deal with initializing it later), as well as an empty array to hold our circles (more on that later):
 
-	  **<summary>What your code should look like:</summary>**
+  - Make sure under **TODO 1**, you declared 2 variables: `circle` and `circles`
+      <details>
 
-      ````javascript
-	    // TODO 1: Declare our variables //
-	    var circle;			// variable to hold a single circle when creating circles / iterating
-	    var circles = [];	// variable to store all circles in one Array
-	  ````
-	</details>
+    **<summary>What your code should look like:</summary>**
+
+        ````javascript
+        // TODO 1: Declare our variables //
+        var circle;			// variable to hold a single circle when creating circles / iterating
+        var circles = [];	// variable to store all circles in one Array
+
+    ```
+    </details>
+    ```
+
 #
-
 
 <br>
 <br>
@@ -72,7 +76,7 @@ The goal of this project is to create 100 animated circles. Before we get ahead 
 
 ## **TODO 2 :** _Create a function to draw a circle_
 
-We will want to draw many circles in this project so putting the code to draw one circle inside a **function** will make the code much more re-usable! 
+We will want to draw many circles in this project so putting the code to draw one circle inside a **function** will make the code much more re-usable!
 
 **FIND:**
 
@@ -122,28 +126,30 @@ We will want to draw many circles in this project so putting the code to draw on
 <br>
 <hr>
 
-## **TODO 3 :** *Draw 5 circles!*
+## **TODO 3 :** _Draw 5 circles!_
 
-**FIND:** 
+**FIND:**
 
-* Locate the `// TODO: 3 / 7` comment within the `PROGRAM SETUP` section of your file.
+- Locate the `// TODO: 3 / 7` comment within the `PROGRAM SETUP` section of your file.
 
-	```js
-	// TODO 3 / 7 : Call the drawCircle() function 
-	/* Your Function Calls HERE */
-	```
-**CODE:** 
+      ```js
+      // TODO 3 / 7 : Call the drawCircle() function
+      /* Your Function Calls HERE */
+      ```
 
-* Call your new `drawCircle` Function 5 times:
+  **CODE:**
 
-	* **HINT:** You can make a **Function Call** using the following syntax:
+- Call your new `drawCircle` Function 5 times:
 
-		```javascript
-		nameOfFunction();
-		```
+  - **HINT:** You can make a **Function Call** using the following syntax:
 
-**TEST:** 
-* Save your code and refresh your game
+    ```javascript
+    nameOfFunction();
+    ```
+
+**TEST:**
+
+- Save your code and refresh your game
 
 For now, by copying and pasting these function calls we are violating the **DRY Rule: D**ont **R**epeat **Y**ourself. Keep this in mind as we move on. We'll find a better way to do this later!
 
@@ -279,7 +285,7 @@ The incomplete Function `game.checkCirclePosition()`, when called, is meant to k
 > >
 > > - The _minimum x_ and _y_ coordinates are `0` and `0`. This is called the _origin_, where the x-axis and y-axis intersect at 0. This point is always located in the top left corner of the browser window.
 > >
-> > <img src="img/screenBounds.png" height="300px">
+> > <img src="https://gregthompson27.github.io/projects/circularity/img/screenBounds.png" height="300px">
 >
 > Since `canvas.width` is the **Maximum** x-coordinate on the screen, if `circle.x` is greater than that value, then we know the box has drifted past the right side of the screen.
 >
@@ -428,7 +434,6 @@ Now that we have 100 circles, we need a way to move all 100 circles and keep all
 > > ```javascript
 > > for (var i = 0; i < myArray.length; i++) {
 > >   // code to repeat using i
-> >    
 > > }
 > > ```
 
