@@ -52,22 +52,28 @@ The goal of this project is to create 100 animated circles. Before we get ahead 
 - Declare a variable to hold one circle (we will deal with initializing it later), as well as an empty array to hold our circles (more on that later):
 
   - Make sure under **TODO 1**, you declared 2 variables: `circle` and `circles`
-      <details>
 
-    **<summary>What your code should look like:</summary>**
+  <details>
+    <summary>The update function should look like this:</summary>
 
-        ````javascript
-        // TODO 1: Declare our variables //
-        var circle;			// variable to hold a single circle when creating circles / iterating
-        var circles = [];	// variable to store all circles in one Array
+  ```javascript
+  // TODO 1: Declare our variables //
+  var circle; // variable to hold a single circle when creating circles / iterating
+  var circles = []; // variable to store all circles in one Array
+  ```
 
-    ```
-    </details>
-    ```
+  </details>
 
 #
 
 <br>
+<br>
+<br>
+<br>
+
+  <h3 align="center"><b>CHECK YOUR LIVE SERVER</b></h3>
+  <p align="center"><b>Open your console and confirm there are no reference errors before moving on</b></p>
+
 <br>
 <br>
 <br>
@@ -132,12 +138,12 @@ We will want to draw many circles in this project so putting the code to draw on
 
 - Locate the `// TODO: 3 / 7` comment within the `PROGRAM SETUP` section of your file.
 
-      ```js
-      // TODO 3 / 7 : Call the drawCircle() function
-      /* Your Function Calls HERE */
-      ```
+  ```javascript
+  // TODO 3 / 7 : Call the drawCircle() function
+  /* Your Function Calls HERE */
+  ```
 
-  **CODE:**
+**CODE:**
 
 - Call your new `drawCircle` Function 5 times:
 
@@ -156,6 +162,13 @@ For now, by copying and pasting these function calls we are violating the **DRY 
 <hr>
 
 <br>
+<br>
+<br>
+<br>
+
+  <h3 align="center"><b>CHECK YOUR LIVE SERVER</b></h3>
+  <p align="center"><b>DO NOT MOVE ON UNTIL YOU SEE FIVE CIRCLES</b></p>
+
 <br>
 <br>
 <br>
@@ -218,6 +231,13 @@ Awesome, let's do some fun stuff with our circles now.
 <br>
 <br>
 <br>
+
+  <h3 align="center"><b>CHECK YOUR LIVE SERVER</b></h3>
+  <p align="center"><b>DO NOT CONTINUE UNTIL ALL OF YOUR CIRCLES ARE MOVING</b></p>
+
+<br>
+<br>
+<br>
 <br>
 
 <hr>
@@ -265,6 +285,15 @@ The incomplete Function `game.checkCirclePosition()`, when called, is meant to k
 <br>
 <br>
 <br>
+
+  <h3 align="center"><b>CHECK YOUR LIVE SERVER</b></h3>
+  <p align="center"><b>CONFIRM THAT <em>SOME</em> CIRCLES LOOP TO THE OTHER SIDE OF THE SCREEN</b></p>
+  <p align="center"><b>You might need to refresh your page to find a circle that reappears</b></p>
+  <p align="center"><b>Which circles are reappearing?</b></p>
+
+<br>
+<br>
+<br>
 <br>
 
 <hr>
@@ -285,7 +314,7 @@ The incomplete Function `game.checkCirclePosition()`, when called, is meant to k
 > >
 > > - The _minimum x_ and _y_ coordinates are `0` and `0`. This is called the _origin_, where the x-axis and y-axis intersect at 0. This point is always located in the top left corner of the browser window.
 > >
-> > <img src="https://gregthompson27.github.io/projects/circularity/img/screenBounds.png" height="300px">
+> > <img src="https://gregthompson27.github.io/projects/circularity/img/screenBounds.png" height="300px" >
 >
 > Since `canvas.width` is the **Maximum** x-coordinate on the screen, if `circle.x` is greater than that value, then we know the box has drifted past the right side of the screen.
 >
@@ -319,6 +348,8 @@ The Function is incomplete however. It only keeps circles that exit the right si
   </details>
 
 **CODE:**
+
+- **HINT:** Referencing the image above can be very helpful in completing this TODO.
 
 - Add additional `if` statements to check the other three sides of the screen.
   - For each `if` statement, write a comment that explains what the conditional statement checks for
@@ -368,6 +399,14 @@ The Function is incomplete however. It only keeps circles that exit the right si
 <br>
 <br>
 <br>
+
+  <h3 align="center"><b>CHECK YOUR LIVE SERVER</b></h3>
+  <p align="center"><b>Are <em>ALL</em> of your circles looping from each side?</b></p>
+  <p align="center"><b>If you're stuggling, reference the image above!</b></p>
+
+<br>
+<br>
+<br>
 <br>
 <hr>
 
@@ -388,18 +427,18 @@ A loop should do the job!
   **<summary> HINT: Here is the basic outline of a while loop that runs 10 times...</summary>**
 
   ```javascript
-  var loopsCompleted = 0;
-  while (loopsCompleted < 10) {
+  for (var loopsCompleted = 0; loopsCompleted < 10; loopsCompleted++) {
     // do something
-    loopsCompleted++;
   }
   ```
 
   ...and a for loop that runs 10 times:
 
   ```js
-  for (var loopsCompleted = 0; loopsCompleted < 10; loopsCompleted++) {
+  var loopsCompleted = 0;
+  while (loopsCompleted < 10) {
     // do something
+    loopsCompleted++;
   }
   ```
 
@@ -408,6 +447,14 @@ A loop should do the job!
 #
 
 <br>
+<br>
+<br>
+<br>
+
+  <h3 align="center"><b>CHECK YOUR LIVE SERVER</b></h3>
+  <p align="center"><b>CONFIRM THAT 100 CIRCLES APPEAR ON YOUR SCREEN</b></p>
+  <p align="center"><b>What do you notice about your circles?</b></p>
+
 <br>
 <br>
 <br>
@@ -453,7 +500,6 @@ How can we apply this pattern to our `circles` array? What code do we want to ex
 <br>
 <br>
 <br>
-<br>
 
 <hr>
 
@@ -477,6 +523,13 @@ Congrats, you've got a fully functional program! Now sit back and relax as you g
 #
 
 <br>
+<br>
+<br>
+<br>
+
+  <h3 align="center"><b>CHECK YOUR LIVE SERVER</b></h3>
+  <p align="center"><b>CONFIRM THAT <em>ALL</em> 100 CIRCLES ARE MOVING AND STAYING ON SCREEN</b></p>
+
 <br>
 <br>
 <br>
