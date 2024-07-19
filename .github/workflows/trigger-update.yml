@@ -1,6 +1,7 @@
 name: Trigger Update in fundamentals-projects-template
 
 on:
+  workflow_dispatch:
   push:
     branches: [master]
 
