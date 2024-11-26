@@ -15,36 +15,44 @@ var init = function (window) {
         window.opspark.game = {};
         var game = window.opspark.game;
         
-        ////////////////////////////////////////////////////////////
-        ///////////////// PROGRAM SETUP ////////////////////////////
-        ////////////////////////////////////////////////////////////
+        ///////////////////
+        // PROGRAM SETUP //
+        ///////////////////
         
         // TODO 1 : Declare and initialize our variables
+
 
 
         // TODO 2 : Create a function that draws a circle 
         
 
-        // TODO 3 / 7 : Call the drawCircle() function 
+
+        // TODO 3 : Call the drawCircle() function
 
 
-        ////////////////////////////////////////////////////////////
-        ///////////////// PROGRAM LOGIC ////////////////////////////
-        ////////////////////////////////////////////////////////////
+
+        // TODO 7 : Use a loop to create multiple circles
+
+
+
+
+        ///////////////////
+        // PROGRAM LOGIC //
+        ///////////////////
         
         /* 
-        This Function is called 60 times/second producing 60 frames/second.
+        This Function is called 60 times/second, producing 60 frames/second.
         In each frame, for every circle, it should redraw that circle
         and check to see if it has drifted off the screen.         
         */
         function update() {
-            // TODO 4 : Update the circle's position //
+            // TODO 4 : Update the position of each circle using physikz.updatePosition()
 
             
-            // TODO 5 / 10 : Call game.checkCirclePosition() on your circles.
+            // TODO 5 : Call game.checkCirclePosition() on your circles
            
 
-            // TODO 9 : Iterate over the array
+            // TODO 8 / TODO 9 : Iterate over the array
            
             
         }
@@ -84,7 +92,7 @@ var init = function (window) {
     }
 };
 
-// DON'T REMOVE THIS CODE //////////////////////////////////////////////////////
+// DO NOT REMOVE THIS CODE //////////////////////////////////////////////////////
 if((typeof process !== 'undefined') &&
     (typeof process.versions.node !== 'undefined')) {
     // here, export any references you need for tests //
