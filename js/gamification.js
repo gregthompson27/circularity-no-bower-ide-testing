@@ -39,11 +39,13 @@ var Gamification = (function() {
             Multiplayer.init({
                 onConnected: function() {
                     console.log('Connected to remote player');
+                    showConnectionSuccess();
                     createRemotePlayer();
                     startMultiplayerGame();
                 },
                 onDisconnected: function() {
                     console.log('Disconnected from remote player');
+                    hideMultiplayerStatus();
                     alert('Connection lost! Returning to single player mode.');
                     resetGame();
                 },
@@ -393,6 +395,80 @@ var Gamification = (function() {
         
         // If most circles have velocity, TODO 9 is likely implemented
         return updatedCircles >= Math.min(5, circles.length);
+    }
+    
+    // Show connection success feedback
+    function showConnectionSuccess() {
+        var instructions = document.getElementById('instructions');
+        if (instructions) {
+            var roleText = Multiplayer.isHost ? '🟢 You are the HOST (GREEN circle)' : '🔵 You are the GUEST (BLUE circle)';
+            var roleColor = Multiplayer.isHost ? '#00FF00' : '#0080FF';
+            
+            instructions.innerHTML = `
+                <h2 style="margin: 0 0 10px 0; color: ${roleColor};">✅ Connected to Multiplayer Game!</h2>
+                <div style="margin: 20px 0;">
+                    <p style="margin: 10px 0; color: #FFD700; font-size: 18px; font-weight: bold;">🎉 Connection Successful!</p>
+                    <p style="margin: 5px 0; color: ${roleColor}; font-size: 16px;">${roleText}</p>
+                    <p style="margin: 5px 0;">Use <strong>WASD</strong> or <strong>Arrow Keys</strong> to move</p>
+                    <p style="margin: 5px 0;">Absorb circles and each other to grow!</p>
+                    <p style="margin: 5px 0;">Biggest circle after 60 seconds wins!</p>
+                    <p style="margin: 15px 0 5px 0; color: #FFD700;"><strong>Press any key to start!</strong></p>
+                </div>
+            `;
+            
+            // Show persistent multiplayer status
+            showMultiplayerStatus();
+        }
+    }
+    
+    // Show persistent multiplayer status indicator
+    function showMultiplayerStatus() {
+        // Remove existing status if any
+        var existingStatus = document.getElementById('multiplayerStatus');
+        if (existingStatus) {
+            existingStatus.remove();
+        }
+        
+        // Create new status indicator
+        var statusDiv = document.createElement('div');
+        statusDiv.id = 'multiplayerStatus';
+        var roleText = Multiplayer.isHost ? 'HOST' : 'GUEST';
+        var roleColor = Multiplayer.isHost ? '#00FF00' : '#0080FF';
+        
+        statusDiv.style.cssText = `
+            position: absolute;
+            top: 50px;
+            left: 10px;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            z-index: 10;
+            background: rgba(0,0,0,0.7);
+            padding: 8px 12px;
+            border-radius: 5px;
+            border-left: 4px solid ${roleColor};
+        `;
+        
+        statusDiv.innerHTML = `
+            <div style="color: ${roleColor};">🌐 MULTIPLAYER</div>
+            <div style="color: #FFD700; font-size: 12px;">${roleText} • Connected</div>
+        `;
+        
+        // Add to the canvas container
+        var canvasContainer = document.querySelector('div[style*="position: relative"]');
+        if (canvasContainer) {
+            canvasContainer.appendChild(statusDiv);
+        }
+    }
+    
+    // Hide multiplayer status indicator
+    function hideMultiplayerStatus() {
+        var statusDiv = document.getElementById('multiplayerStatus');
+        if (statusDiv) {
+            statusDiv.remove();
+        }
     }
     
     return api;
