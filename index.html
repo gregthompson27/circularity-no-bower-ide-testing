@@ -20,6 +20,8 @@
 
         <!-- our app javascript code -->
         <script src="js/opspark.js"></script>
+        <script src="js/multiplayer.js"></script>
+        <script src="js/gamification.js"></script>
         <script src="js/init.js"></script>
         
         <style type="text/css">
@@ -27,8 +29,44 @@
         </style>
     </head>
     <body>
-        <div>
+        <div style="position: relative; display: inline-block;">
             <canvas id="canvas" width="500" height="500"></canvas>
+            
+            <!-- Game UI -->
+            <div id="score" style="position: absolute; top: 10px; left: 10px; color: white; font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); z-index: 10;">
+                Score: 0 | Size: 15
+            </div>
+            
+            <div id="multiplayerScore" style="position: absolute; top: 10px; right: 10px; color: white; font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); z-index: 10; display: none;">
+                <div style="color: #0080FF;">Opponent: Size 15</div>
+                <div id="gameTimer" style="color: #FFD700; margin-top: 5px;">Time: 60s</div>
+            </div>
+            
+            <div id="instructions" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-family: Arial, sans-serif; text-align: center; background: rgba(0,0,0,0.7); padding: 20px; border-radius: 10px; z-index: 10; display: none;">
+                <h2 style="margin: 0 0 10px 0; color: #00FF00;">Circularity</h2>
+                <div id="gameMode" style="margin-bottom: 15px;">
+                    <button id="singlePlayerBtn" style="margin: 5px; padding: 10px 15px; background: #00FF00; color: black; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Single Player</button>
+                    <button id="hostGameBtn" style="margin: 5px; padding: 10px 15px; background: #0080FF; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Host Multiplayer</button>
+                </div>
+                <div id="singlePlayerInstructions">
+                    <p style="margin: 5px 0;">🟢 You are the GREEN circle</p>
+                    <p style="margin: 5px 0;">Use <strong>WASD</strong> or <strong>Arrow Keys</strong> to move</p>
+                    <p style="margin: 5px 0;">Absorb smaller circles to grow!</p>
+                    <p style="margin: 5px 0;">Avoid larger circles or you'll be absorbed!</p>
+                    <p style="margin: 15px 0 5px 0; color: #FFD700;"><strong>Press any key to start!</strong></p>
+                </div>
+                <div id="multiplayerInstructions" style="display: none;">
+                    <p style="margin: 5px 0;">🟢 Host: GREEN circle | 🔵 Guest: BLUE circle</p>
+                    <p style="margin: 5px 0;">Use <strong>WASD</strong> or <strong>Arrow Keys</strong> to move</p>
+                    <p style="margin: 5px 0;">Absorb circles and each other to grow!</p>
+                    <p style="margin: 5px 0;">Biggest circle after 60 seconds wins!</p>
+                </div>
+                <div id="connectionStatus" style="display: none; margin-top: 15px;">
+                    <p id="statusText" style="margin: 5px 0; color: #FFD700;">Generating shareable link...</p>
+                    <input id="shareLink" type="text" readonly style="width: 100%; margin: 10px 0; padding: 5px; border-radius: 3px; border: 1px solid #ccc; background: white; color: black;" />
+                    <p style="margin: 5px 0; font-size: 14px;">Share this link with a friend to play together!</p>
+                </div>
+            </div>
         </div>
         <script id="motion-poem">
             (function(){
