@@ -352,17 +352,39 @@ var Gamification = (function() {
     
     // Reset game to initial state
     function resetGame() {
-        score = 0;
-        if (player) {
-            player.radius = 15;
-            player.scaleX = player.scaleY = 1.5;
-            player.x = canvas.width / 2;
-            player.y = canvas.height / 2;
+        player1Score = 0;
+        player2Score = 0;
+        
+        // Remove existing players from view
+        if (player1) {
+            view.removeChild(player1);
+            player1 = null;
         }
+        if (player2) {
+            view.removeChild(player2);
+            player2 = null;
+        }
+        
+        // Clear timer
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+        
         gameStarted = false;
         gameMode = 'single';
-        document.getElementById('instructions').style.display = gamificationUnlocked ? 'block' : 'none';
-        document.getElementById('multiplayerScore').style.display = 'none';
+        
+        // Show/hide UI elements
+        var instructions = document.getElementById('instructions');
+        if (instructions) {
+            instructions.style.display = gamificationUnlocked ? 'block' : 'none';
+        }
+        
+        var multiplayerScore = document.getElementById('multiplayerScore');
+        if (multiplayerScore) {
+            multiplayerScore.style.display = 'none';
+        }
+        
         updateScore();
     }
     
@@ -402,14 +424,23 @@ var Gamification = (function() {
         gameMode = 'multiplayer';
         gameTimer = 60;
         document.getElementById('instructions').style.display = 'none';
-        document.getElementById('multiplayerScore').style.display = 'block';
         
-        if (!player) createPlayer();
+        // Show multiplayer score display
+        var multiplayerScore = document.getElementById('multiplayerScore');
+        if (multiplayerScore) {
+            multiplayerScore.style.display = 'block';
+        }
+        
+        // Create players if they don't exist
+        if (!player1) createPlayer1();
         
         // Start countdown timer
         timerInterval = setInterval(function() {
             gameTimer--;
-            document.getElementById('gameTimer').textContent = 'Time: ' + gameTimer + 's';
+            var gameTimerElement = document.getElementById('gameTimer');
+            if (gameTimerElement) {
+                gameTimerElement.textContent = 'Time: ' + gameTimer + 's';
+            }
             
             if (gameTimer <= 0) {
                 endMultiplayerGame();
@@ -425,14 +456,20 @@ var Gamification = (function() {
         }
         
         var message = reason || 'Time\'s up!';
-        var remoteSize = Multiplayer.remotePlayerData ? Multiplayer.remotePlayerData.radius : 15;
         
-        if (player.radius > remoteSize) {
-            message += ' You win with size ' + Math.floor(player.radius) + '!';
-        } else if (player.radius < remoteSize) {
-            message += ' Opponent wins with size ' + Math.floor(remoteSize) + '!';
-        } else {
-            message += ' It\'s a tie!';
+        // Determine winner based on remaining players and their sizes
+        if (player1 && player2) {
+            if (player1.radius > player2.radius) {
+                message += ' Player 1 wins with size ' + Math.floor(player1.radius) + '!';
+            } else if (player2.radius > player1.radius) {
+                message += ' Player 2 wins with size ' + Math.floor(player2.radius) + '!';
+            } else {
+                message += ' It\'s a tie!';
+            }
+        } else if (player1) {
+            message += ' Player 1 wins!';
+        } else if (player2) {
+            message += ' Player 2 wins!';
         }
         
         alert(message);
