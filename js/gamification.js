@@ -8,10 +8,11 @@ var Gamification = (function() {
     'use strict';
     
     // Private variables
-    var player = null;
-    var remotePlayer = null;
+    var player1 = null;
+    var player2 = null;
     var keys = {};
-    var score = 0;
+    var player1Score = 0;
+    var player2Score = 0;
     var gameStarted = false;
     var gameMode = 'single';
     var gameTimer = 60;
@@ -38,33 +39,21 @@ var Gamification = (function() {
             // Initialize multiplayer system
             Multiplayer.init({
                 onConnected: function() {
-                    console.log('Connected to remote player');
+                    console.log('Local multiplayer started');
                     showConnectionSuccess();
-                    createRemotePlayer();
+                    createPlayer2();
                     startMultiplayerGame();
                 },
                 onDisconnected: function() {
-                    console.log('Disconnected from remote player');
+                    console.log('Local multiplayer ended');
                     hideMultiplayerStatus();
-                    alert('Connection lost! Returning to single player mode.');
                     resetGame();
                 },
-                onOfferReady: function(shareableURL) {
-                    document.getElementById('shareLink').value = shareableURL;
-                    document.getElementById('statusText').textContent = 'Share this link with a friend:';
-                },
                 onRemotePlayerUpdate: function(data) {
-                    if (remotePlayer && data) {
-                        remotePlayer.x = data.x;
-                        remotePlayer.y = data.y;
-                        remotePlayer.radius = data.radius;
-                        remotePlayer.scaleX = remotePlayer.scaleY = data.radius / 10;
-                        
-                        // Update opponent score display
-                        var opponentScore = document.querySelector('#multiplayerScore div');
-                        if (opponentScore) {
-                            opponentScore.textContent = 'Opponent: Size ' + Math.floor(data.radius);
-                        }
+                    // Update player 2 score display
+                    var opponentScore = document.querySelector('#multiplayerScore div');
+                    if (opponentScore && data) {
+                        opponentScore.textContent = 'Player 2: Size ' + Math.floor(data.radius);
                     }
                 }
             });
@@ -74,24 +63,13 @@ var Gamification = (function() {
         update: function() {
             checkGameificationUnlock();
             
-            // Update player and handle absorption (only if unlocked)
+            // Update players and handle absorption (only if unlocked)
             if (gameStarted && gamificationUnlocked) {
-                updatePlayer();
-                handleAbsorption();
-                
-                // Send player data to remote player in multiplayer
-                if (Multiplayer.isMultiplayer && Multiplayer.isConnected()) {
-                    Multiplayer.sendGameData({
-                        type: 'playerUpdate',
-                        x: player.x,
-                        y: player.y,
-                        radius: player.radius,
-                        score: score
-                    });
+                updatePlayer1();
+                if (Multiplayer.isMultiplayer) {
+                    updatePlayer2();
                 }
-                
-                // Update remote player position
-                updateRemotePlayer();
+                handleAbsorption();
             }
         },
         
@@ -103,40 +81,43 @@ var Gamification = (function() {
     
     // Private functions
     
-    // Create the player-controlled circle
-    function createPlayer() {
-        var playerColor = Multiplayer.isMultiplayer && !Multiplayer.isHost ? '#0080FF' : '#00FF00';
-        player = draw.randomCircleInArea(canvas, true, true, playerColor, 3);
-        player.radius = 15;
-        player.scaleX = player.scaleY = player.radius / 10;
-        player.x = canvas.width / 2;
-        player.y = canvas.height / 2;
-        player.velocityX = 0;
-        player.velocityY = 0;
-        player.speed = 3;
-        view.addChild(player);
+    // Create player 1 (always green, uses WASD)
+    function createPlayer1() {
+        player1 = draw.randomCircleInArea(canvas, true, true, '#00FF00', 3);
+        player1.radius = 15;
+        player1.scaleX = player1.scaleY = 1.5;
+        view.addChild(player1);
+        
+        // Reset score
+        player1Score = 0;
+        updateScore();
     }
     
-    // Create remote player circle for multiplayer
-    function createRemotePlayer() {
-        if (remotePlayer) {
-            view.removeChild(remotePlayer);
-        }
-        var remoteColor = Multiplayer.isHost ? '#0080FF' : '#00FF00';
-        remotePlayer = draw.randomCircleInArea(canvas, true, true, remoteColor, 3);
-        remotePlayer.radius = 15;
-        remotePlayer.scaleX = remotePlayer.scaleY = remotePlayer.radius / 10;
-        remotePlayer.x = canvas.width / 4;
-        remotePlayer.y = canvas.height / 4;
-        view.addChild(remotePlayer);
+    // Create player 2 (always blue, uses arrow keys)
+    function createPlayer2() {
+        player2 = draw.randomCircleInArea(canvas, true, true, '#0080FF', 3);
+        player2.radius = 15;
+        player2.scaleX = player2.scaleY = 1.5;
+        view.addChild(player2);
+        
+        // Position away from player 1
+        player2.x = canvas.width - player1.x;
+        player2.y = canvas.height - player1.y;
+        
+        // Reset score
+        player2Score = 0;
     }
     
     // Set up keyboard event listeners
     function setupKeyboardControls() {
         document.addEventListener('keydown', function(event) {
             keys[event.key.toLowerCase()] = true;
-            if (!gameStarted && gameMode === 'single' && gamificationUnlocked) {
-                startSinglePlayerGame();
+            
+            // Start game on any key press if not started
+            if (!gameStarted && gamificationUnlocked) {
+                document.getElementById('instructions').style.display = 'none';
+                createPlayer1();
+                gameStarted = true;
             }
         });
         
@@ -145,32 +126,72 @@ var Gamification = (function() {
         });
     }
     
-    // Update player movement based on key presses
-    function updatePlayer() {
-        // Reset velocity
-        player.velocityX = 0;
-        player.velocityY = 0;
+    // Update player 1 movement (WASD keys)
+    function updatePlayer1() {
+        if (!player1) return;
         
-        // Check for key presses and set velocity
-        if (keys['w'] || keys['arrowup']) {
-            player.velocityY = -player.speed;
+        // Reset velocity
+        player1.velocityX = 0;
+        player1.velocityY = 0;
+        
+        // Check for WASD key presses
+        if (keys['w']) {
+            player1.velocityY = -3;
         }
-        if (keys['s'] || keys['arrowdown']) {
-            player.velocityY = player.speed;
+        if (keys['s']) {
+            player1.velocityY = 3;
         }
-        if (keys['a'] || keys['arrowleft']) {
-            player.velocityX = -player.speed;
+        if (keys['a']) {
+            player1.velocityX = -3;
         }
-        if (keys['d'] || keys['arrowright']) {
-            player.velocityX = player.speed;
+        if (keys['d']) {
+            player1.velocityX = 3;
         }
         
         // Apply movement
-        player.x += player.velocityX;
-        player.y += player.velocityY;
+        player1.x += player1.velocityX;
+        player1.y += player1.velocityY;
         
         // Keep player in bounds (wrap around screen)
-        game.checkCirclePosition(player);
+        game.checkCirclePosition(player1);
+    }
+    
+    // Update player 2 movement (Arrow keys)
+    function updatePlayer2() {
+        if (!player2) return;
+        
+        // Reset velocity
+        player2.velocityX = 0;
+        player2.velocityY = 0;
+        
+        // Check for Arrow key presses
+        if (keys['arrowup']) {
+            player2.velocityY = -3;
+        }
+        if (keys['arrowdown']) {
+            player2.velocityY = 3;
+        }
+        if (keys['arrowleft']) {
+            player2.velocityX = -3;
+        }
+        if (keys['arrowright']) {
+            player2.velocityX = 3;
+        }
+        
+        // Apply movement
+        player2.x += player2.velocityX;
+        player2.y += player2.velocityY;
+        
+        // Keep player in bounds (wrap around screen)
+        game.checkCirclePosition(player2);
+        
+        // Update multiplayer system with player 2 data
+        Multiplayer.updatePlayer2({
+            x: player2.x,
+            y: player2.y,
+            radius: player2.radius,
+            score: player2Score
+        });
     }
     
     // Check collision between two circles
@@ -182,29 +203,74 @@ var Gamification = (function() {
         return distance < combinedRadius;
     }
     
-    // Handle absorption when player collides with other circles
+    // Handle absorption when players collide with other circles and each other
     function handleAbsorption() {
-        for (var i = circles.length - 1; i >= 0; i--) {
-            var otherCircle = circles[i];
-            
-            if (checkCollision(player, otherCircle)) {
-                var playerSize = player.radius || 10;
-                var otherSize = otherCircle.radius || 10;
+        // Handle player 1 collisions with circles
+        if (player1) {
+            for (var i = circles.length - 1; i >= 0; i--) {
+                var otherCircle = circles[i];
                 
-                if (playerSize >= otherSize) {
-                    // Player absorbs the other circle
-                    absorb(player, otherCircle, i);
-                } else {
-                    // Other circle absorbs player - game over
-                    gameOver();
-                    return;
+                if (checkCollision(player1, otherCircle)) {
+                    var player1Size = player1.radius || 15;
+                    var otherSize = otherCircle.radius || 10;
+                    
+                    if (player1Size >= otherSize) {
+                        // Player 1 absorbs the other circle
+                        absorb(player1, otherCircle, i, 1);
+                    } else {
+                        // Other circle absorbs player 1 - game over for player 1
+                        gameOver('Player 1 was absorbed!');
+                        return;
+                    }
                 }
+            }
+        }
+        
+        // Handle player 2 collisions with circles (only in multiplayer)
+        if (player2 && Multiplayer.isMultiplayer) {
+            for (var i = circles.length - 1; i >= 0; i--) {
+                var otherCircle = circles[i];
+                
+                if (checkCollision(player2, otherCircle)) {
+                    var player2Size = player2.radius || 15;
+                    var otherSize = otherCircle.radius || 10;
+                    
+                    if (player2Size >= otherSize) {
+                        // Player 2 absorbs the other circle
+                        absorb(player2, otherCircle, i, 2);
+                    } else {
+                        // Other circle absorbs player 2 - game over for player 2
+                        gameOver('Player 2 was absorbed!');
+                        return;
+                    }
+                }
+            }
+            
+            // Handle player vs player collision
+            if (player1 && checkCollision(player1, player2)) {
+                var player1Size = player1.radius || 15;
+                var player2Size = player2.radius || 15;
+                
+                if (player1Size > player2Size) {
+                    // Player 1 absorbs Player 2
+                    absorb(player1, player2, -1, 1);
+                    view.removeChild(player2);
+                    player2 = null;
+                    gameOver('Player 1 wins by absorbing Player 2!');
+                } else if (player2Size > player1Size) {
+                    // Player 2 absorbs Player 1
+                    absorb(player2, player1, -1, 2);
+                    view.removeChild(player1);
+                    player1 = null;
+                    gameOver('Player 2 wins by absorbing Player 1!');
+                }
+                // If equal size, no absorption occurs
             }
         }
     }
     
     // Absorb a circle and grow the player
-    function absorb(absorber, absorbed, index) {
+    function absorb(absorber, absorbed, index, playerIndex) {
         // Calculate new size (area-based growth)
         var absorberArea = Math.PI * Math.pow(absorber.radius, 2);
         var absorbedArea = Math.PI * Math.pow(absorbed.radius || 10, 2);
@@ -215,26 +281,48 @@ var Gamification = (function() {
         absorber.radius = newRadius;
         absorber.scaleX = absorber.scaleY = newRadius / 10;
         
-        // Remove absorbed circle
-        view.removeChild(absorbed);
-        circles.splice(index, 1);
+        // Remove absorbed circle (only if it's from the circles array)
+        if (index >= 0) {
+            view.removeChild(absorbed);
+            circles.splice(index, 1);
+            
+            // Create a new circle to maintain population
+            var circle = draw.randomCircleInArea(canvas, true, true, '#999', 2);
+            physikz.addRandomVelocity(circle, canvas);
+            view.addChild(circle);
+            circles.push(circle);
+        }
         
-        // Update score
-        score += Math.floor(absorbed.radius || 10);
+        // Update the correct player's score
+        if (playerIndex === 1) {
+            player1Score += Math.floor(absorbed.radius || 10);
+        } else if (playerIndex === 2) {
+            player2Score += Math.floor(absorbed.radius || 10);
+        }
+        
         updateScore();
-        
-        // Create a new circle to maintain population
-        var circle = draw.randomCircleInArea(canvas, true, true, '#999', 2);
-        physikz.addRandomVelocity(circle, canvas);
-        view.addChild(circle);
-        circles.push(circle);
     }
     
     // Update score display
     function updateScore() {
         var scoreElement = document.getElementById('score');
-        if (scoreElement) {
-            scoreElement.textContent = 'Score: ' + score + ' | Size: ' + Math.floor(player.radius);
+        if (scoreElement && player1) {
+            if (Multiplayer.isMultiplayer && player2) {
+                // Show both players' scores in multiplayer
+                scoreElement.textContent = 'Player 1: ' + player1Score + ' | Size: ' + Math.floor(player1.radius);
+                
+                var multiplayerScore = document.getElementById('multiplayerScore');
+                if (multiplayerScore) {
+                    multiplayerScore.style.display = 'block';
+                    var player2Info = multiplayerScore.querySelector('div');
+                    if (player2Info) {
+                        player2Info.textContent = 'Player 2: ' + player2Score + ' | Size: ' + Math.floor(player2.radius);
+                    }
+                }
+            } else {
+                // Single player mode
+                scoreElement.textContent = 'Score: ' + player1Score + ' | Size: ' + Math.floor(player1.radius);
+            }
         }
     }
     
@@ -278,11 +366,11 @@ var Gamification = (function() {
             gameMode = 'multiplayer';
             document.getElementById('singlePlayerInstructions').style.display = 'none';
             document.getElementById('multiplayerInstructions').style.display = 'block';
-            document.getElementById('connectionStatus').style.display = 'block';
+            document.getElementById('connectionStatus').style.display = 'none';
             document.getElementById('gameMode').style.display = 'none';
             
-            // Start hosting
-            Multiplayer.hostGame();
+            // Start local multiplayer
+            Multiplayer.startLocalMultiplayer();
         });
     }
     
@@ -401,15 +489,12 @@ var Gamification = (function() {
     function showConnectionSuccess() {
         var instructions = document.getElementById('instructions');
         if (instructions) {
-            var roleText = Multiplayer.isHost ? '🟢 You are the HOST (GREEN circle)' : '🔵 You are the GUEST (BLUE circle)';
-            var roleColor = Multiplayer.isHost ? '#00FF00' : '#0080FF';
-            
             instructions.innerHTML = `
-                <h2 style="margin: 0 0 10px 0; color: ${roleColor};">✅ Connected to Multiplayer Game!</h2>
+                <h2 style="margin: 0 0 10px 0; color: #0080FF;">🎮 Local Multiplayer Ready!</h2>
                 <div style="margin: 20px 0;">
-                    <p style="margin: 10px 0; color: #FFD700; font-size: 18px; font-weight: bold;">🎉 Connection Successful!</p>
-                    <p style="margin: 5px 0; color: ${roleColor}; font-size: 16px;">${roleText}</p>
-                    <p style="margin: 5px 0;">Use <strong>WASD</strong> or <strong>Arrow Keys</strong> to move</p>
+                    <p style="margin: 10px 0; color: #FFD700; font-size: 18px; font-weight: bold;">🎉 Two-Player Mode Activated!</p>
+                    <p style="margin: 5px 0; color: #00FF00; font-size: 16px;">🟢 Player 1: GREEN circle (WASD keys)</p>
+                    <p style="margin: 5px 0; color: #0080FF; font-size: 16px;">🔵 Player 2: BLUE circle (Arrow keys)</p>
                     <p style="margin: 5px 0;">Absorb circles and each other to grow!</p>
                     <p style="margin: 5px 0;">Biggest circle after 60 seconds wins!</p>
                     <p style="margin: 15px 0 5px 0; color: #FFD700;"><strong>Press any key to start!</strong></p>
