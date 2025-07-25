@@ -111,7 +111,14 @@ var Gamification = (function() {
     // Set up keyboard event listeners
     function setupKeyboardControls() {
         document.addEventListener('keydown', function(event) {
-            keys[event.key.toLowerCase()] = true;
+            var key = event.key.toLowerCase();
+            keys[key] = true;
+            
+            // Prevent default behavior for arrow keys and WASD to avoid page scrolling
+            if (key === 'arrowup' || key === 'arrowdown' || key === 'arrowleft' || key === 'arrowright' ||
+                key === 'w' || key === 'a' || key === 's' || key === 'd') {
+                event.preventDefault();
+            }
             
             // Start game on any key press if not started
             if (!gameStarted && gamificationUnlocked) {
@@ -122,7 +129,14 @@ var Gamification = (function() {
         });
         
         document.addEventListener('keyup', function(event) {
-            keys[event.key.toLowerCase()] = false;
+            var key = event.key.toLowerCase();
+            keys[key] = false;
+            
+            // Prevent default behavior for arrow keys and WASD
+            if (key === 'arrowup' || key === 'arrowdown' || key === 'arrowleft' || key === 'arrowright' ||
+                key === 'w' || key === 'a' || key === 's' || key === 'd') {
+                event.preventDefault();
+            }
         });
     }
     
