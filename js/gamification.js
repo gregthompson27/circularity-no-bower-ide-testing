@@ -18,6 +18,13 @@ var Gamification = (function () {
     var gameTimer = 60;
     var timerInterval = null;
     var gamificationUnlocked = false;
+    var originalCircles = []; // Store original circle configurations for restart
+    
+    // Consistent start positions for players
+    var PLAYER_START_POSITIONS = {
+        player1: { x: 100, y: 100 }, // Top-left area
+        player2: { x: 700, y: 500 }  // Bottom-right area
+    };
   
     // Game references (will be set by init)
     var canvas, view, draw, physikz, circles, game;
@@ -92,6 +99,22 @@ var Gamification = (function () {
       player1 = draw.randomCircleInArea(canvas, true, true, "#00FF00", 3);
       player1.radius = 15;
       player1.scaleX = player1.scaleY = 1.5;
+      
+      // Set consistent start position
+      player1.x = PLAYER_START_POSITIONS.player1.x;
+      player1.y = PLAYER_START_POSITIONS.player1.y;
+      
+      // Ensure player1 stays within canvas bounds
+      var margin = player1.radius + 10;
+      if (player1.x > canvas.width - margin) player1.x = canvas.width - margin;
+      if (player1.y > canvas.height - margin) player1.y = canvas.height - margin;
+      if (player1.x < margin) player1.x = margin;
+      if (player1.y < margin) player1.y = margin;
+      
+      // Set initial velocity to 0
+      player1.velocityX = 0;
+      player1.velocityY = 0;
+      
       view.addChild(player1);
   
       // Add tooltip to identify player 1
@@ -109,9 +132,9 @@ var Gamification = (function () {
       player2.radius = 15;
       player2.scaleX = player2.scaleY = 1.5;
   
-      // Set fixed, visible position for player2 (bottom-right area)
-      player2.x = canvas.width * 0.75; // 75% across the canvas
-      player2.y = canvas.height * 0.75; // 75% down the canvas
+      // Set consistent start position
+      player2.x = PLAYER_START_POSITIONS.player2.x;
+      player2.y = PLAYER_START_POSITIONS.player2.y
   
       // Ensure player2 stays within canvas bounds
       var margin = player2.radius + 10;
@@ -520,7 +543,34 @@ var Gamification = (function () {
           if (multiInstructions) multiInstructions.style.display = "block";
           if (gameMode) gameMode.style.display = "none";
   
-          // Start local multiplayer
+          // Reset multiplayer state completely
+          Multiplayer.disconnect();
+          Multiplayer.init({
+            onConnected: function () {
+              console.log("Local multiplayer restarted");
+              showConnectionSuccess();
+
+              // Ensure player1 exists before creating player2
+              if (!player1) createPlayer1();
+              createPlayer2();
+
+              startMultiplayerGame();
+            },
+            onDisconnected: function () {
+              console.log("Local multiplayer ended");
+              hideMultiplayerStatus();
+              resetGame();
+            },
+            onRemotePlayerUpdate: function (data) {
+              // Update player 2 score display
+              var opponentScore = document.querySelector("#multiplayerScore div");
+              if (opponentScore && data) {
+                opponentScore.textContent =
+                  "Player 2: Size " + Math.floor(data.radius);
+              }
+            },
+          });
+          
           Multiplayer.startLocalMultiplayer();
         });
       }
