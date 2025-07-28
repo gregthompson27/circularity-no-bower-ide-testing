@@ -41,7 +41,11 @@ var Gamification = (function() {
                 onConnected: function() {
                     console.log('Local multiplayer started');
                     showConnectionSuccess();
+                    
+                    // Ensure player1 exists before creating player2
+                    if (!player1) createPlayer1();
                     createPlayer2();
+                    
                     startMultiplayerGame();
                 },
                 onDisconnected: function() {
@@ -95,17 +99,33 @@ var Gamification = (function() {
     
     // Create player 2 (always blue, uses arrow keys)
     function createPlayer2() {
+        // Create player2 using the same method as player1 but with blue color
         player2 = draw.randomCircleInArea(canvas, true, true, '#0080FF', 3);
         player2.radius = 15;
         player2.scaleX = player2.scaleY = 1.5;
-        view.addChild(player2);
         
-        // Position away from player 1
-        player2.x = canvas.width - player1.x;
-        player2.y = canvas.height - player1.y;
+        // Set fixed, visible position for player2 (bottom-right area)
+        player2.x = canvas.width * 0.75;  // 75% across the canvas
+        player2.y = canvas.height * 0.75; // 75% down the canvas
+        
+        // Ensure player2 stays within canvas bounds
+        var margin = player2.radius + 10;
+        if (player2.x > canvas.width - margin) player2.x = canvas.width - margin;
+        if (player2.y > canvas.height - margin) player2.y = canvas.height - margin;
+        if (player2.x < margin) player2.x = margin;
+        if (player2.y < margin) player2.y = margin;
+        
+        // Set initial velocity to 0
+        player2.velocityX = 0;
+        player2.velocityY = 0;
+        
+        // Add to view
+        view.addChild(player2);
         
         // Reset score
         player2Score = 0;
+        
+        console.log('Player 2 created at position:', player2.x, player2.y);
     }
     
     // Set up keyboard event listeners
@@ -390,24 +410,39 @@ var Gamification = (function() {
     
     // Set up UI event listeners
     function setupUIEventListeners() {
-        document.getElementById('singlePlayerBtn').addEventListener('click', function() {
-            gameMode = 'single';
-            document.getElementById('singlePlayerInstructions').style.display = 'block';
-            document.getElementById('multiplayerInstructions').style.display = 'none';
-            document.getElementById('connectionStatus').style.display = 'none';
-            document.getElementById('gameMode').style.display = 'none';
-        });
+        var singlePlayerBtn = document.getElementById('singlePlayerBtn');
+        var hostGameBtn = document.getElementById('hostGameBtn');
         
-        document.getElementById('hostGameBtn').addEventListener('click', function() {
-            gameMode = 'multiplayer';
-            document.getElementById('singlePlayerInstructions').style.display = 'none';
-            document.getElementById('multiplayerInstructions').style.display = 'block';
-            document.getElementById('connectionStatus').style.display = 'none';
-            document.getElementById('gameMode').style.display = 'none';
-            
-            // Start local multiplayer
-            Multiplayer.startLocalMultiplayer();
-        });
+        if (singlePlayerBtn) {
+            singlePlayerBtn.addEventListener('click', function() {
+                gameMode = 'single';
+                
+                var singleInstructions = document.getElementById('singlePlayerInstructions');
+                var multiInstructions = document.getElementById('multiplayerInstructions');
+                var gameMode = document.getElementById('gameMode');
+                
+                if (singleInstructions) singleInstructions.style.display = 'block';
+                if (multiInstructions) multiInstructions.style.display = 'none';
+                if (gameMode) gameMode.style.display = 'none';
+            });
+        }
+        
+        if (hostGameBtn) {
+            hostGameBtn.addEventListener('click', function() {
+                gameMode = 'multiplayer';
+                
+                var singleInstructions = document.getElementById('singlePlayerInstructions');
+                var multiInstructions = document.getElementById('multiplayerInstructions');
+                var gameMode = document.getElementById('gameMode');
+                
+                if (singleInstructions) singleInstructions.style.display = 'none';
+                if (multiInstructions) multiInstructions.style.display = 'block';
+                if (gameMode) gameMode.style.display = 'none';
+                
+                // Start local multiplayer
+                Multiplayer.startLocalMultiplayer();
+            });
+        }
     }
     
     // Start single player game
