@@ -389,6 +389,20 @@ var Gamification = (function () {
     return distance < combinedRadius;
   }
 
+  // Get the actual effective radius of a circle, accounting for scaling
+  function getActualRadius(circle) {
+    if (!circle) return 0;
+    
+    // For player circles, use the radius property directly (it's updated when they grow)
+    if (circle === player1 || circle === player2) {
+      return circle.radius || 15;
+    }
+    
+    // For regular circles, use the radius property with proper fallback
+    // Original circles have radius between 5-20, so use 12 as a reasonable fallback
+    return circle.radius || 12;
+  }
+
   // Handle absorption when players collide with other circles and each other
   function handleAbsorption() {
     // Handle player 1 collisions with circles
@@ -397,18 +411,23 @@ var Gamification = (function () {
         var otherCircle = circles[i];
 
         if (checkCollision(player1, otherCircle)) {
-          var player1Size = player1.radius || 15;
-          var otherSize = otherCircle.radius || 10;
+          // Get actual radius values with proper calculation
+          var player1Size = getActualRadius(player1);
+          var otherSize = getActualRadius(otherCircle);
 
-          if (player1Size > otherSize) {
+          // Add a small buffer to prevent edge cases (5% larger required to absorb)
+          var absorptionThreshold = 1.05;
+
+          if (player1Size > otherSize * absorptionThreshold) {
             // Player 1 absorbs the other circle
             absorb(player1, otherCircle, i, 1);
-          } else if (player1Size < otherSize) {
+          } else if (otherSize > player1Size * absorptionThreshold) {
             // Other circle absorbs player 1 - game over for player 1
             removePlayer(1);
             gameOver("Player 1 was absorbed!");
             return;
           }
+          // If sizes are too similar, no absorption occurs (prevents unfair absorptions)
         }
       }
     }
@@ -419,28 +438,33 @@ var Gamification = (function () {
         var otherCircle = circles[i];
 
         if (checkCollision(player2, otherCircle)) {
-          var player2Size = player2.radius || 15;
-          var otherSize = otherCircle.radius || 10;
+          // Get actual radius values with proper calculation
+          var player2Size = getActualRadius(player2);
+          var otherSize = getActualRadius(otherCircle);
 
-          if (player2Size > otherSize) {
+          // Add a small buffer to prevent edge cases (5% larger required to absorb)
+          var absorptionThreshold = 1.05;
+
+          if (player2Size > otherSize * absorptionThreshold) {
             // Player 2 absorbs the other circle
             absorb(player2, otherCircle, i, 2);
-          } else if (player2Size < otherSize) {
+          } else if (otherSize > player2Size * absorptionThreshold) {
             // Other circle absorbs player 2 - game over for player 2
             removePlayer(2);
             gameOver("Player 2 was absorbed!");
             return;
           }
+          // If sizes are too similar, no absorption occurs (prevents unfair absorptions)
         }
       }
 
       // Handle player vs player collision
       if (player1 && checkCollision(player1, player2)) {
-        var player1Size = player1.radius || 15;
-        var player2Size = player2.radius || 15;
+        var player1Size = getActualRadius(player1);
+        var player2Size = getActualRadius(player2);
 
-        // Only absorb if one player is significantly larger than the other (at least 10% difference)
-        var sizeThreshold = 1.1; // 10% size difference required for absorption
+        // Only absorb if one player is significantly larger than the other (10% difference)
+        var sizeThreshold = 1.1;
 
         if (player1Size > player2Size * sizeThreshold) {
           // Player 1 absorbs Player 2
@@ -457,6 +481,60 @@ var Gamification = (function () {
       }
     }
   }
+
+// Update player 1 movement (WASD keys)
+function updatePlayer1() {
+  if (!player1) return;
+
+  // Check for WASD key presses
+  if (keys["w"]) {
+    player1.y -= 3;
+  }
+  if (keys["s"]) {
+    player1.y += 3;
+  }
+  if (keys["a"]) {
+    player1.x -= 3;
+  }
+  if (keys["d"]) {
+    player1.x += 3;
+  }
+
+  // Keep player in bounds (wrap around screen)
+  game.checkCirclePosition(player1);
+}
+
+// Update player 2 movement (Arrow keys)
+function updatePlayer2() {
+  if (!player2) return;
+
+  // Check for arrow key presses
+  if (keys["ArrowUp"]) {
+    player2.y -= 3;
+  }
+  if (keys["ArrowDown"]) {
+    player2.y += 3;
+  }
+  if (keys["ArrowLeft"]) {
+    player2.x -= 3;
+  }
+  if (keys["ArrowRight"]) {
+    player2.x += 3;
+  }
+
+  // Keep player in bounds (wrap around screen)
+  game.checkCirclePosition(player2);
+
+  // Update multiplayer data
+  if (Multiplayer.isMultiplayer) {
+    Multiplayer.updatePlayer2({
+      x: player2.x,
+      y: player2.y,
+      radius: player2.radius,
+      score: player2Score,
+    });
+  }
+}
 
   // Absorb a circle and grow the player
   function absorb(absorber, absorbed, index, playerIndex) {
