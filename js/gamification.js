@@ -23,11 +23,13 @@ var Gamification = (function () {
   var gamificationUnlocked = false;
   var originalCircles = []; // Store original circle configurations for restart
   var countdownInProgress = false; // Prevent multiple countdowns
+  var gameStartTime = null; // Track when the game actually starts
+  var INVINCIBILITY_DURATION = 5000; // 5 seconds in milliseconds
 
   // Consistent start positions for players
   var PLAYER_START_POSITIONS = {
     player1: { x: 100, y: 100 }, // Top-left area
-    player2: { x: 700, y: 500 }, // Bottom-right area
+    player2: { x: 1000, y: 100 }, // Top-right area
   };
 
   // Game references (will be set by init)
@@ -87,6 +89,7 @@ var Gamification = (function () {
         }
         handleAbsorption();
         updatePlayerTooltips();
+        updateInvincibilityVisuals();
       }
     },
 
@@ -403,8 +406,48 @@ var Gamification = (function () {
     return circle.radius || 12;
   }
 
+  // Check if players are currently invincible (first 5 seconds of game)
+  function isInvincibilityActive() {
+    if (!gameStartTime || !gameStarted) return false;
+    var currentTime = Date.now();
+    return (currentTime - gameStartTime) < INVINCIBILITY_DURATION;
+  }
+
+  // Update visual effects for invincibility period
+  function updateInvincibilityVisuals() {
+    var isInvincible = isInvincibilityActive();
+    
+    // Simple approach: modify player alpha to show invincibility
+    if (player1) {
+      if (isInvincible) {
+        // Make player slightly transparent and add a pulsing effect
+        var pulseValue = 0.7 + 0.3 * Math.sin(Date.now() / 200);
+        player1.alpha = pulseValue;
+      } else {
+        // Restore normal appearance
+        player1.alpha = 1.0;
+      }
+    }
+
+    if (player2) {
+      if (isInvincible) {
+        // Make player slightly transparent and add a pulsing effect
+        var pulseValue = 0.7 + 0.3 * Math.sin(Date.now() / 200);
+        player2.alpha = pulseValue;
+      } else {
+        // Restore normal appearance
+        player2.alpha = 1.0;
+      }
+    }
+  }
+
   // Handle absorption when players collide with other circles and each other
   function handleAbsorption() {
+    // Skip all absorption during invincibility period
+    if (isInvincibilityActive()) {
+      return;
+    }
+
     // Handle player 1 collisions with circles
     if (player1) {
       for (var i = circles.length - 1; i >= 0; i--) {
@@ -508,17 +551,17 @@ function updatePlayer1() {
 function updatePlayer2() {
   if (!player2) return;
 
-  // Check for arrow key presses
-  if (keys["ArrowUp"]) {
+  // Check for arrow key presses (using lowercase as set by keyboard handler)
+  if (keys["arrowup"]) {
     player2.y -= 3;
   }
-  if (keys["ArrowDown"]) {
+  if (keys["arrowdown"]) {
     player2.y += 3;
   }
-  if (keys["ArrowLeft"]) {
+  if (keys["arrowleft"]) {
     player2.x -= 3;
   }
-  if (keys["ArrowRight"]) {
+  if (keys["arrowright"]) {
     player2.x += 3;
   }
 
@@ -678,6 +721,7 @@ function updatePlayer2() {
     gameStarted = false;
     gameMode = "single";
     countdownInProgress = false; // Reset countdown flag
+    gameStartTime = null; // Reset invincibility timer
 
     // Show/hide UI elements
     var instructions = document.getElementById("instructions");
@@ -722,6 +766,7 @@ function startSinglePlayerGame() {
   document.getElementById("instructions").style.display = "none";
   showCountdown(function () {
     gameStarted = true;
+    gameStartTime = Date.now(); // Set invincibility start time
     createPlayer1();
   });
 }
@@ -738,6 +783,7 @@ function startMultiplayerGame() {
 
   showCountdown(function () {
     gameStarted = true;
+    gameStartTime = Date.now(); // Set invincibility start time
     gameTimer = 60;
 
     // Show multiplayer score display
