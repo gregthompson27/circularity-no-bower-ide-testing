@@ -9,14 +9,14 @@ A motion poem using random number generation and velocity applied to circles...
   - [Workflow](#work-flow-how-to-navigate-through-the-lesson-steps)
   - [TODO 0: Preview your project with Live Server](#todo-0-preview-your-project-with-live-server)
   - [TODO 1: Declare Variables](#todo-1-declare-variables)
-  - [TODO 2: Create a function to draw a circle](#todo-2-create-a-function-to-draw-a-circle)
-  - [TODO 3: Draw 5 circles!](#todo-3-draw-5-circles)
-  - [TODO 4: Move your circles](#todo-4-move-all-circles-across-the-screen)
-  - [TODO 5: Keep your circles in the screen](#todo-5-keep-your-circles-on-the-screen)
-  - [TODO 6: Loop from all sides](#todo-6-loop-from-all-sides)
-  - [TODO 7: Draw 100 circles](#todo-7-draw-100-circles)
-  - [TODO 8: Iterate over the array](#todo-8-iterate-over-the-array)
-  - [TODO 9: Move all our circles and keep them all in bounds](#todo-9-keep-code-dry-by-replacing-repetitive-function-calls)
+  - [TODO 2: Create a Function to Draw a Circle](#todo-2-create-a-function-to-draw-a-circle)
+  - [TODO 3: Draw 5 Circles!](#todo-3-draw-5-circles)
+  - [TODO 4: Move All Circles Across the Screen](#todo-4-move-all-circles-across-the-screen)
+  - [TODO 5: Keep Your Circles on the Screen](#todo-5-keep-your-circles-on-the-screen)
+  - [TODO 6: Loop from All Sides](#todo-6-loop-from-all-sides)
+  - [TODO 7: Draw 50 Circles](#todo-7-draw-50-circles)
+  - [TODO 8: Iterate over the Array](#todo-8-iterate-over-the-array)
+  - [TODO 9: Keep Code DRY by Replacing Repetitive Function Calls](#todo-9-keep-code-dry-by-replacing-repetitive-function-calls)
   - [TODO 10: Go Live](#todo-10-go-live)
 
 ## Overview
@@ -527,9 +527,9 @@ Understanding these properties will help you create conditions to keep circles o
 <!-- 4 line breaks between TODOS -->
 <br><br><br><br>
 
-## **TODO 7: Draw 100 Circles**
+## **TODO 7: Draw 50 Circles**
 
-🎯 **Goal:** Use a loop to draw 100 circles with the `drawCircle` function.
+🎯 **Goal:** Use a loop to draw 50 circles with the `drawCircle` function.
 
 ---
 
@@ -538,7 +538,7 @@ Understanding these properties will help you create conditions to keep circles o
 1. 🔍 **Locate the `// TODO 7` comment in the `PROGRAM SETUP` Section****
 
 2. **Create a Loop to Simplify Your Code** 
-   - Use a `for` loop to replace the previous repetitive code and draw 100 circles.
+   - Use a `for` loop to replace the previous repetitive code and draw 50 circles.
 
    - **Syntax Hint**: To create a `for` loop that repeats 25 times, use the following structure/syntax:
       ```javascript
@@ -552,7 +552,7 @@ Understanding these properties will help you create conditions to keep circles o
    - Delete or comment out the 5 repetitive `drawCircle()` calls you added in `TODO 3`.
 
 4. **Test with Fewer Circles First**  
-   - You might want to test with a smaller number (e.g., `10` or `25`) initially to confirm everything works, then change the number to `100`.
+   - You might want to test with a smaller number (e.g., `10` or `25`) initially to confirm everything works, then change the number to `50`.
 
 ---
 
@@ -576,7 +576,7 @@ Understanding these properties will help you create conditions to keep circles o
 
 ### ✅ **Check Your Work!**
 - **Preview your project** in Live Server.
-- Confirm that 100 circles appear on the screen before moving on.
+- Confirm that 50 circles appear on the screen before moving on.
    - **NOTE**: Only 5 circles will move, but that will be fixed in the next two TODOs
 
 <!-- 4 line breaks between TODOS -->
@@ -783,7 +783,7 @@ Understanding these three statements will help you write efficient `for` loops t
 ### Prerequisites
 
 Before you can unlock the gamification features, make sure you have completed:
-- ✅ **TODO 7**: Created 100 circles on the screen
+- ✅ **TODO 7**: Created 50 circles on the screen
 - ✅ **TODO 9**: Implemented the loop to iterate over the array
 
 These educational objectives must be met before the game features become available!

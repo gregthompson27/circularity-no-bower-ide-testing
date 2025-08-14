@@ -14,7 +14,8 @@
 
         <!-- all core CreateJS and 3rd party libraries are listed here: -->
         <script src="bower_components/lodash/lodash.min.js"></script>
-        <script src="bower_components/easeljs/lib/easeljs-0.8.2.min.js"></script>
+        <script src="https://code.createjs.com/1.0.0/easeljs.min.js"></script>
+        <script src="https://code.createjs.com/1.0.0/tweenjs.min.js"></script>
         <script src="bower_components/opspark-draw/draw.js"></script>
         <script src="bower_components/racket/racket.js"></script>
 
@@ -45,8 +46,8 @@
             <div id="instructions" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-family: Arial, sans-serif; text-align: center; background: rgba(0,0,0,0.7); padding: 20px; border-radius: 10px; z-index: 10; display: none;">
                 <h2 style="margin: 0 0 10px 0; color: #00FF00;">Circularity</h2>
                 <div id="gameMode" style="margin-bottom: 15px;">
-                    <button id="singlePlayerBtn" style="margin: 5px; padding: 10px 15px; background: #00FF00; color: black; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Single Player</button>
-                    <button id="hostGameBtn" style="margin: 5px; padding: 10px 15px; background: #0080FF; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Local Multiplayer</button>
+                    <button id="singlePlayerBtn" class="game-mode-btn">Single Player</button>
+                    <button id="hostGameBtn" class="game-mode-btn">Local Multiplayer</button>
                 </div>
                 <div id="singlePlayerInstructions">
                     <p style="margin: 5px 0;">🟢 You are the GREEN circle</p>
