@@ -465,6 +465,38 @@ Each circle has `x` and `y` properties that represent its position on the canvas
 
 Understanding these properties will help you create conditions to keep circles on the screen by making them reappear from the opposite edge when they move off any side.
 
+### IMPORTANT - Read about the circle and canvas to figure out this next part
+First, let's talk about the circle.
+- Each circle has two properties: `circle.x` and `circle.y`.
+  - `circle.x` is the current position of the circle along the x-axis.
+  - `circle.y` is the current position of the circle along the y-axis.
+
+Now, about the canvas.
+- The canvas represents the blank screen and allows us to add drawings to it.
+- Two key properties define its boundaries:
+  - `canvas.width` is the maximum x-coordinate on the screen.
+  - `canvas.height` is the maximum y-coordinate on the screen.
+
+The minimum x and y coordinates are both `0`. This origin sits at the top-left corner of the browser window where the x-axis and y-axis intersect.
+
+Since `canvas.width` is the maximum x-coordinate on the screen, if `circle.x` is greater than that value, the circle has drifted past the right side of the screen. Setting `circle.x = 0` reassigns the x-coordinate so the circle reappears on the left side (the opposite of where it left).
+
+The `game.checkCirclePosition` function is incomplete right now; it only keeps circles that exit the right side on the screen.
+
+**FIND**
+- Locate the function declaration for `game.checkCirclePosition()`.
+
+**Details**
+- Add additional `if` statements to check the other three sides of the screen.
+- For each `if` statement, write a comment that explains what the conditional checks (for example, which side the circle is leaving) and what happens when it becomes true (for example, where you place the circle once it is off-screen). Adding these comments first will make it easier to stay on track while you build the remaining conditions.
+
+**CHALLENGE**
+The circle is centered around its own `x` and `y` position. To find the outer right edge of the circle, use `circle.radius`:
+```javascript
+var rightEdge = circle.x + circle.radius;
+```
+Use the `circle.radius` property to calculate the four edges of the circle so it exits and enters the screen more smoothly!
+
 ---
 <br>
 
