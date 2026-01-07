@@ -47,6 +47,9 @@ These educational objectives must be met before the game features become availab
      Gamification.update();
      ```
 
+5. **Fix Any Errors**
+   - Things get a bit wonky when your circle starts taking up a large portion of the screen. Check out the code in the `Gamification.js` file to see how we handle that! Make slight changes in the `Gamification.js` file if needed to create more smooth gameplay.
+
 ---
 
 <table style="width: 80%; margin-left: auto; margin-right: auto; border-collapse: collapse; margin-top: 15px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 8px; overflow: hidden;">
