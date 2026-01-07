@@ -199,7 +199,7 @@ describe('Circularity', function() {
         });
     });
     
-    describe('TODO 7: Create a loop to draw 100 circles', function() {
+    describe('TODO 7: Create a loop to draw 50 circles', function() {
         var isRepetitive;
         before(function() {
             var makeGameString = opspark.makeGame.toString().replace(/\s+/g, '');
@@ -209,8 +209,8 @@ describe('Circularity', function() {
             isRepetitive = drawCircleCount > 6;
         });
 
-        it('should call the drawCircle function at least 100 times', function() {
-            expect(circles.length).to.be.at.least(100);
+        it('should call the drawCircle function at least 50 times', function() {
+            expect(circles.length).to.be.at.least(50);
         });
         
         it('should not repetitively call the drawCircle function', function() {

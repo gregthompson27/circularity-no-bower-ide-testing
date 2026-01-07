@@ -9,14 +9,14 @@ A motion poem using random number generation and velocity applied to circles...
   - [Workflow](#work-flow-how-to-navigate-through-the-lesson-steps)
   - [TODO 0: Preview your project with Live Server](#todo-0-preview-your-project-with-live-server)
   - [TODO 1: Declare Variables](#todo-1-declare-variables)
-  - [TODO 2: Create a function to draw a circle](#todo-2-create-a-function-to-draw-a-circle)
-  - [TODO 3: Draw 5 circles!](#todo-3-draw-5-circles)
-  - [TODO 4: Move your circles](#todo-4-move-all-circles-across-the-screen)
-  - [TODO 5: Keep your circles in the screen](#todo-5-keep-your-circles-on-the-screen)
-  - [TODO 6: Loop from all sides](#todo-6-loop-from-all-sides)
-  - [TODO 7: Draw 100 circles](#todo-7-draw-100-circles)
-  - [TODO 8: Iterate over the array](#todo-8-iterate-over-the-array)
-  - [TODO 9: Move all our circles and keep them all in bounds](#todo-9-keep-code-dry-by-replacing-repetitive-function-calls)
+  - [TODO 2: Create a Function to Draw a Circle](#todo-2-create-a-function-to-draw-a-circle)
+  - [TODO 3: Draw 5 Circles!](#todo-3-draw-5-circles)
+  - [TODO 4: Move All Circles Across the Screen](#todo-4-move-all-circles-across-the-screen)
+  - [TODO 5: Keep Your Circles on the Screen](#todo-5-keep-your-circles-on-the-screen)
+  - [TODO 6: Loop from All Sides](#todo-6-loop-from-all-sides)
+  - [TODO 7: Draw 50 Circles](#todo-7-draw-50-circles)
+  - [TODO 8: Iterate over the Array](#todo-8-iterate-over-the-array)
+  - [TODO 9: Keep Code DRY by Replacing Repetitive Function Calls](#todo-9-keep-code-dry-by-replacing-repetitive-function-calls)
   - [TODO 10: Go Live](#todo-10-go-live)
 
 ## Overview
@@ -24,6 +24,7 @@ A motion poem using random number generation and velocity applied to circles...
 In this project, you’ll create an interactive "motion poem" that combines random number generation, velocity, and vibrant colors to animate circles across the screen. Your canvas becomes a playground for dynamic, ever-changing patterns.
 
 ### What You'll Learn:
+
 - Problem Solving: Learn techniques to manage boundaries, loops, and conditions for smooth animation.
 - Creative Coding: Combine visuals and interactivity for unique artistic effects.
 - Animating with Logic: Discover how simple math and code create movement.
@@ -41,15 +42,17 @@ In this project, you’ll create an interactive "motion poem" that combines rand
 ### Step-by-Step Work Flow
 
 1. 📂 **Open your Circularity project's `init.js` file** in your codespace to get started.
+
    - 🔍 Locate the file tree (the list of files and folders) in the left panel of your codespace.
    - Click the `fsd-projects` folder 📂 in your file tree to expand the list of projects.
    - Click on the `circularity` folder 📂 located within the `fsd-projects` folder.
    - Click on the `js` folder 📂 located within the `circularity` folder.
-   - Click on the `init.js` file located within the `js` folder 📂. ***Coding for all steps will be done in this file.***
+   - Click on the `init.js` file located within the `js` folder 📂. **_Coding for all steps will be done in this file._**
 
 2. **Follow the instructions carefully** for each TODO:
+
    - Pay attention to where new code should be added.
-      - Each TODO has a comment indicating where code should be placed.
+     - Each TODO has a comment indicating where code should be placed.
 
 3. 🖥️ **Preview your project regularly using Live Server** to see how your changes affect your page.
 
@@ -76,9 +79,10 @@ In this project, you’ll create an interactive "motion poem" that combines rand
 ### ✅ **Check Your Work!**
 
 - **After each TODO**, double-check your code to ensure it matches the examples.
-- **Preview your project** using Live Server to confirm there are no errors in your code and  troubleshoot any bugs.
+- **Preview your project** using Live Server to confirm there are no errors in your code and troubleshoot any bugs.
 
 <!-- 4 line breaks between TODOs -->
+
 <br><br><br><br>
 
 ## **TODO 0: Preview Your Project with Live Server**
@@ -111,6 +115,7 @@ There are two ways to open your project with **Live Server**:
   - Then navigate to your Circularity project by clicking the Circularity link.
 
 <!-- 4 line breaks between TODOs -->
+
 <br><br><br><br>
 
 ## **TODO 1: Declare Variables**
@@ -122,9 +127,10 @@ There are two ways to open your project with **Live Server**:
 ### Step-by-Step Instructions
 
 1. 🔍 **Locate the `// TODO 1` comment in the `PROGRAM SETUP` Section**
+
    - Your code for this TODO will go **below** this comment
 
-2. **Declare Variables for Your Circle and Array**  
+2. **Declare Variables for Your Circle and Array**
    - Create two variables below `TODO 1`:
      - `circle` to store one circle.
        - Declare this variable using the `var` keyword but do not assign it to a value.
@@ -158,10 +164,12 @@ There are two ways to open your project with **Live Server**:
 <br>
 
 ### ✅ **Check Your Work!**
+
 - **Open your console** and check for errors.
 - Ensure there are no reference errors in the console before moving on.
 
 <!-- 4 line breaks between TODOS -->
+
 <br><br><br><br>
 
 ## **TODO 2: Create a Function to Draw a Circle**
@@ -174,19 +182,24 @@ There are two ways to open your project with **Live Server**:
 
 1. 🔍 **Locate the `// TODO 2` comment in the `PROGRAM SETUP` Section**
 
-2. **Declare the `drawCircle` Function**  
+2. **Declare the `drawCircle` Function**
+
    - Declare a function named `drawCircle`.
+
      - This function will draw a circle on the canvas and store it in the `circles` array. It will also allow you to easily add multiple circles later.
 
    - **Syntax Hint**: To declare a function, use the following structure/syntax:
-      ```javascript
-      function exampleFunction() {
 
-      }
-      ```
+     ```javascript
+     function exampleFunction() {
 
-3. **Add Code to Draw a Circle in `drawCircle`**  
+     }
+     ```
+
+3. **Add Code to Draw a Circle in `drawCircle`**
+
    - Inside the `drawCircle` function's code block, add code to:
+
      - Draw a random circle using `draw.randomCircleInArea()`.
      - Apply random velocity to the circle with `physikz.addRandomVelocity`.
      - Add the circle to the `view`.
@@ -221,9 +234,11 @@ There are two ways to open your project with **Live Server**:
 <br>
 
 ### ✅ **Check Your Work!**
+
 - **Preview your project using Live Server** and check that there are no errors in the console.
 
 <!-- 4 line breaks between TODOS -->
+
 <br><br><br><br>
 
 ---
@@ -238,18 +253,19 @@ There are two ways to open your project with **Live Server**:
 
 1. 🔍 **Locate the `// TODO 3` comment in the `PROGRAM SETUP` Section**
 
-2. **Add 5 Circles to Your Screen**  
+2. **Add 5 Circles to Your Screen**
+
    - Call the `drawCircle` function five times to add five circles to the canvas. This step will draw multiple circles on your screen, and you’ll improve the code later later.
 
    - **Syntax Hint**: To call a function, use the following structure/syntax:
-      ```javascript
-      functionName();
-      ```
+     ```javascript
+     functionName();
+     ```
 
-3.  **DRY Principle Reminder**  
-    - For now, this code is repetitive to get circles on the screen quickly.
-    - Later, you’ll use a loop to rewrite it in a cleaner, more maintainable way.
-    - Using loops is part of the **DRY principle**, which stands for “Don’t Repeat Yourself.”
+3. **DRY Principle Reminder**
+   - For now, this code is repetitive to get circles on the screen quickly.
+   - Later, you’ll use a loop to rewrite it in a cleaner, more maintainable way.
+   - Using loops is part of the **DRY principle**, which stands for “Don’t Repeat Yourself.”
 
 ---
 
@@ -272,10 +288,12 @@ There are two ways to open your project with **Live Server**:
 <br>
 
 ### ✅ **Check Your Work!**
+
 - **Preview your project** in Live Server.
 - Confirm that you can see five circles on the screen before moving on.
 
 <!-- 4 line breaks between TODOS -->
+
 <br><br><br><br>
 
 ## **TODO 4: Move All Circles Across the Screen**
@@ -283,33 +301,39 @@ There are two ways to open your project with **Live Server**:
 🎯 **Goal:** Call the `physikz.updatePosition` function for each circle in the `circles` array to move it across the screen.
 
 ---
+
 <br>
 
 ### Read Before You Code: Understand Bracket Notation
+
 - To access a single circle stored in the `circles` array, use **bracket notation** with an index number inside square brackets, like so:
-   ```javascript
-   circles[0]
-   ```
+  ```javascript
+  circles[0]
+  ```
 - The code above accesses the first item in the array. Remember that array indices start at `0`, so `circles[1]` accesses the second circle, and so on.
 
 ---
+
 <br>
 
 ### Step-by-Step Instructions
 
-1. 🔍 **Locate the `// TODO 4` comment in the `update` function's code block**  
+1. 🔍 **Locate the `// TODO 4` comment in the `update` function's code block**
 
-2. **Call `physikz.updatePosition` with Bracket Notation**  
+2. **Call `physikz.updatePosition` with Bracket Notation**
+
    - Use the following pattern to call `physikz.updatePosition()` for each circle:
      ```javascript
      physikz.updatePosition(/* bracket notation to access a circle from the circles array */);
      ```
    - This line tells JavaScript to update the position of the first circle in the array.
 
-3. **Repeat for Each Circle (Placeholder for a Loop)**  
+3. **Repeat for Each Circle (Placeholder for a Loop)**
+
    - Repeat the call to `physikz.updatePosition` for each of the 5 circles, using the correct index for each. You'll improve this with a loop in a later TODO to avoid repeating code.
 
    - **CODE**:
+
      ```javascript
      physikz.updatePosition(/* bracket notation to access the first circle */);
      physikz.updatePosition(/* bracket notation to access the second circle */);
@@ -318,7 +342,7 @@ There are two ways to open your project with **Live Server**:
      physikz.updatePosition(/* bracket notation to access the fifth circle */);
      ```
 
-   - **Bracket Notation Reminder**  
+   - **Bracket Notation Reminder**
      - Remember, `circles[i]` accesses the circle at index `i` in the array. You’re currently using hard-coded numbers for each circle, but a loop will make this easier soon.
 
 ---
@@ -342,11 +366,13 @@ There are two ways to open your project with **Live Server**:
 <br>
 
 ### ✅ **Check Your Work!**
+
 - **Preview your project** in Live Server.
 - Confirm that all circles are moving before moving on.
-   - **NOTE**: Currently, circles will disappear off the sides of your screen. This is expected for now and will be fixed in the next two TODOs
+  - **NOTE**: Currently, circles will disappear off the sides of your screen. This is expected for now and will be fixed in the next two TODOs
 
 <!-- 4 line breaks between TODOS -->
+
 <br><br><br><br>
 
 ## **TODO 5: Keep Your Circles on the Screen**
@@ -357,13 +383,15 @@ There are two ways to open your project with **Live Server**:
 
 ### Step-by-Step Instructions
 
-1. 🔍 **Locate the `// TODO 5` comment in the `update` function's code block**  
+1. 🔍 **Locate the `// TODO 5` comment in the `update` function's code block**
 
-2. **Call `game.checkCirclePosition()` for Each Circle**  
-   - Use `game.checkCirclePosition()` to make any circles that move off the screen reappear on the other side.  
+2. **Call `game.checkCirclePosition()` for Each Circle**
+
+   - Use `game.checkCirclePosition()` to make any circles that move off the screen reappear on the other side.
    - For now, access each circle in the `circles` array using bracket notation, similar to TODO 4. Later, you’ll replace these repetitive function calls with a loop.
 
    - **CODE**:
+
      ```javascript
      game.checkCirclePosition(/* bracket notation to access the first circle */);
      game.checkCirclePosition(/* bracket notation to access the second circle */);
@@ -372,7 +400,7 @@ There are two ways to open your project with **Live Server**:
      game.checkCirclePosition(/* bracket notation to access the fifth circle */);
      ```
 
-   - **Important Note**  
+   - **Important Note**
      > The `game.checkCirclePosition` function only affects circles that exit on the right side of the screen for now. You’ll add code to handle other sides in the next TODO.
 
 ---
@@ -396,11 +424,13 @@ There are two ways to open your project with **Live Server**:
 <br>
 
 ### ✅ **Check Your Work!**
+
 - **Preview your project** in Live Server.
 - Confirm that any circle moving off the right side of the screen reappears on the left side.
-   - You may need to refresh your project one or more times to test your code if you have no circles moving to the right.
+  - You may need to refresh your project one or more times to test your code if you have no circles moving to the right.
 
 <!-- 4 line breaks between TODOS -->
+
 <br><br><br><br>
 
 ## **TODO 6: Loop from All Sides**
@@ -408,6 +438,7 @@ There are two ways to open your project with **Live Server**:
 🎯 **Goal:** Modify `game.checkCirclePosition` to handle circles that exit on all sides of the screen.
 
 ---
+
 <br>
 
 ### Read Before You Code: Understand Circle and Canvas Boundaries
@@ -466,13 +497,15 @@ Each circle has `x` and `y` properties that represent its position on the canvas
 Understanding these properties will help you create conditions to keep circles on the screen by making them reappear from the opposite edge when they move off any side.
 
 ---
+
 <br>
 
 ### Step-by-Step Instructions
 
 1. 🔍 **Locate the `// TODO 6` comment located inside the `game.checkCirclePosition` function**
 
-2. **Add an `if` Statement for Each Edge** 
+2. **Add an `if` Statement for Each Edge**
+
    - The right side logic from TODO 5 already ensures that circles reappear on the left when exiting the right.
    - Add an `if` statement for each of the other edges to reposition the circle when it exits the boundary:
      - **Left Boundary**: Move circles from the left edge to the right.
@@ -481,12 +514,25 @@ Understanding these properties will help you create conditions to keep circles o
 
 3. **Guided Hints for Each Condition**
 
-   - **Left Boundary**:  
+   - **Left Boundary**:
      - Think about the `x` position of a circle when it moves off the left side. What value should `circle.x` be set to in order to make the circle appear on the opposite edge?
-   - **Top Boundary**:  
+   - **Top Boundary**:
      - Consider the `y` position of a circle moving off the top edge. What value should `circle.y` be set to so that it reappears at the bottom?
-   - **Bottom Boundary**:  
+   - **Bottom Boundary**:
      - Similarly, when the `y` position moves off the bottom edge, what adjustment is needed for the circle to reappear at the top?
+
+4. **Challenge**: Make the circles exit and reappear on the screen more smoothly!
+
+   - Use the `circle.radius` property to adjust the conditions so that circles fully exit the screen before reappearing on the opposite side.
+   - For example, instead of checking if `circle.x` is less than `0`, you can calculate the right edge of the circle using the following code:
+
+     ```javascript
+     var rightEdge = circle.x + circle.radius;
+     ```
+
+     This variable can then be used in your condition to check if the entire circle has exited the left side of the screen.
+
+   - The circle is centered around its own `x` and `y` position, and you'll need to account for the radius when checking all four edges (and when repositioning the circle at the opposite edge of the screen).
 
 ---
 
@@ -499,7 +545,6 @@ Understanding these properties will help you create conditions to keep circles o
 
 </details>
 
-
 ---
 
 <table style="width: 80%; margin-left: auto; margin-right: auto; border-collapse: collapse; margin-top: 15px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 8px; overflow: hidden;">
@@ -510,7 +555,7 @@ Understanding these properties will help you create conditions to keep circles o
   </tr>
   <tr>
     <td style="padding: 10px; color: #e2e2e2;">
-      <strong>Coordinate Boundaries</strong>: The <code>canvas.width</code> and <code>canvas.height</code> properties represent the right and bottom boundaries of the screen. The <code>x</code> and <code>y</code> positions of each circle will determine when it crosses these boundaries.<br><br>
+      <strong>Screen Boundaries</strong>: The <code>canvas.width</code> and <code>canvas.height</code> properties represent the right and bottom boundaries of the screen. The <code>x</code> and <code>y</code> positions of each circle will determine when it crosses these boundaries.<br><br>
       <strong>Independent Conditions</strong>: Each boundary check should be an independent <code>if</code> statement so that circles can loop from any side.
     </td>
   </tr>
@@ -521,38 +566,43 @@ Understanding these properties will help you create conditions to keep circles o
 <br>
 
 ### ✅ **Check Your Work!**
-- **Preview your project** in Live Server. 
+
+- **Preview your project** in Live Server.
 - Confirm that circles reappear on the opposite side when they cross any edge of the screen before moving on.
 
 <!-- 4 line breaks between TODOS -->
+
 <br><br><br><br>
 
-## **TODO 7: Draw 100 Circles**
+## **TODO 7: Draw 50 Circles**
 
-🎯 **Goal:** Use a loop to draw 100 circles with the `drawCircle` function.
+🎯 **Goal:** Use a loop to draw 50 circles with the `drawCircle` function.
 
 ---
 
 ### Step-by-Step Instructions
 
-1. 🔍 **Locate the `// TODO 7` comment in the `PROGRAM SETUP` Section****
+1. 🔍 **Locate the `// TODO 7` comment in the `PROGRAM SETUP` Section**
 
-2. **Create a Loop to Simplify Your Code** 
-   - Use a `for` loop to replace the previous repetitive code and draw 100 circles.
+2. **Create a Loop to Simplify Your Code**
+
+   - Use a `for` loop to replace the previous repetitive code and draw 50 circles.
 
    - **Syntax Hint**: To create a `for` loop that repeats 25 times, use the following structure/syntax:
-      ```javascript
-      for (var i = 0; i < 25; i++) {
 
-      }
-      ```
+     ```javascript
+     for (var i = 0; i < 25; i++) {
+      
+     }
+     ```
 
 3. **Replace Your Repetitive Function Calls**
+
    - Inside of your `for` loop's code block, add a single call to the `drawCircle` function.
    - Delete or comment out the 5 repetitive `drawCircle()` calls you added in `TODO 3`.
 
-4. **Test with Fewer Circles First**  
-   - You might want to test with a smaller number (e.g., `10` or `25`) initially to confirm everything works, then change the number to `100`.
+4. **Test with Fewer Circles First**
+   - You might want to test with a smaller number (e.g., `10` or `25`) initially to confirm everything works, then change the number to `50`.
 
 ---
 
@@ -575,11 +625,13 @@ Understanding these properties will help you create conditions to keep circles o
 <br>
 
 ### ✅ **Check Your Work!**
+
 - **Preview your project** in Live Server.
-- Confirm that 100 circles appear on the screen before moving on.
-   - **NOTE**: Only 5 circles will move, but that will be fixed in the next two TODOs
+- Confirm that 50 circles appear on the screen before moving on.
+  - **NOTE**: Only 5 circles will move, but that will be fixed in the next two TODOs
 
 <!-- 4 line breaks between TODOS -->
+
 <br><br><br><br>
 
 ## **TODO 8: Iterate over the Array**
@@ -587,6 +639,7 @@ Understanding these properties will help you create conditions to keep circles o
 🎯 **Goal:** Use a loop to apply `physikz.updatePosition` to every circle in the `circles` array.
 
 ---
+
 <br>
 
 ### **Read Before You Code: Understand Loop Structure**
@@ -645,9 +698,9 @@ Understanding these three statements will help you write efficient `for` loops t
 
 ### Step-by-Step Instructions
 
-1. 🔍 **Locate the `// TODO 8` comment in the `update` function's code block**  
+1. 🔍 **Locate the `// TODO 8` comment in the `update` function's code block**
 
-2. **Set Up a Loop to Iterate Over Each Circle**  
+2. **Set Up a Loop to Iterate Over Each Circle**
    - Create a for loop that will iterate over each circle in the `circles` array.
      - Reference the **`Read Before You Code`** section above if you need a refresher on iterating over arrays using `for` loops
 
@@ -671,10 +724,12 @@ Understanding these three statements will help you write efficient `for` loops t
 <br>
 
 ### ✅ **Check Your Work!**
+
 - **Preview your project** in Live Server.
-- Confirm that there are no errors in the console before moving on. 
+- Confirm that there are no errors in the console before moving on.
 
 <!-- 4 line breaks between TODOS -->
+
 <br><br><br><br>
 
 ## **TODO 9: Keep Code DRY by Replacing Repetitive Function Calls**
@@ -686,13 +741,16 @@ Understanding these three statements will help you write efficient `for` loops t
 ### Step-by-Step Instructions
 
 1. 🔍 **Locate the `// TODO 8 / TODO 9` comment in the `update` function's code block**
+
    - This is where you will replace the repetitive function calls with a loop.
 
 2. **Call `physikz.updatePosition` within the loop**
+
    - Copy one of your repetitive `physikz.updatePosition` function calls from TODO 4, and paste it into your loop's code block.
    - Replace the hard-coded number with the variable `i` so that your loop dynamically accesses each circle in the array using bracket notation (`circles[i]`).
 
 3. **Add `game.checkCirclePosition` to the Loop**
+
    - After the `physikz.updatePosition` call inside your loop's code block, call the `game.checkCirclePosition` function to ensure each circle reappears if it exits the screen.
    - Use bracket notation with `circles[i]` when passing a circle to the `game.checkCirclePosition` function, just as you did with `physikz.updatePosition`.
 
@@ -720,10 +778,18 @@ Understanding these three statements will help you write efficient `for` loops t
 
 <br>
 
+## Bonus Challenges
+
+Check for Bonus Challenges in the circularity project folder's BONUS_CHALLENGES.md file! Bonus challenges for this project include gamifying your project, adding interactivity, and more!
+
+<br><br>
+
 ### ✅ **Check Your Work!**
+
 - **Preview your project** in Live Server. Confirm that all circles move and stay within the screen boundaries by looping from one side to the other.
 
 <!-- 4 line breaks between TODOS -->
+
 <br><br><br><br>
 
 ## **TODO 10: Go Live**
@@ -770,3 +836,7 @@ Understanding these three statements will help you write efficient `for` loops t
 <br>
 
 ### 🎉🎉🎉 Congratulations! You can now share your circularity project with others! 🎉🎉🎉
+
+<!-- 4 line breaks between TODOS -->
+
+<br><br><br><br>
