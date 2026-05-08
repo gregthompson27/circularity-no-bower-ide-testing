@@ -153,8 +153,8 @@ There are two ways to open your project with **Live Server**:
   </tr>
   <tr>
     <td style="padding: 10px; color: #e2e2e2;">
-      <strong>Array Storage</strong>: The variable <code>circles</code> is an array, and will store multiple circle objects. As you build this project, you’ll use this array to access, modify, and animate each circle.<br><br>
-      <strong>Variable Naming</strong>: Descriptive variable names like <code>circle</code> and <code>circles</code> make the code easier to understand and maintain.
+      <strong>Array Storage</strong>: The variable <code style="color: #79c0ff;">circles</code> is an array, and will store multiple circle objects. As you build this project, you’ll use this array to access, modify, and animate each circle.<br><br>
+      <strong>Variable Naming</strong>: Descriptive variable names like <code style="color: #79c0ff;">circle</code> and <code style="color: #79c0ff;">circles</code> make the code easier to understand and maintain.
     </td>
   </tr>
 </table>
@@ -223,8 +223,8 @@ There are two ways to open your project with **Live Server**:
   </tr>
   <tr>
     <td style="padding: 10px; color: #e2e2e2;">
-      <strong>Reusability</strong>: Wrapping code in a function (like <code>drawCircle</code>) allows us to reuse it without retyping, making our code efficient and organized.<br><br>
-      <strong>Array Storage</strong>: Each circle is saved in the <code>circles</code> array when <code>drawCircle</code> is called. Accessing circles from this array makes it easier to move multiple circles at once later in the project.
+      <strong>Reusability</strong>: Wrapping code in a function (like <code style="color: #79c0ff;">drawCircle</code>) allows us to reuse it without retyping, making our code efficient and organized.<br><br>
+      <strong>Array Storage</strong>: Each circle is saved in the <code style="color: #79c0ff;">circles</code> array when <code style="color: #79c0ff;">drawCircle</code> is called. Accessing circles from this array makes it easier to move multiple circles at once later in the project.
     </td>
   </tr>
 </table>
@@ -278,7 +278,7 @@ There are two ways to open your project with **Live Server**:
   <tr>
     <td style="padding: 10px; color: #e2e2e2;">
       <strong>DRY Principle</strong>: Although we’re repeating the same code here, we’ll improve this by using loops in a later step. For now, understand that repeating code can make it harder to maintain and debug.<br><br>
-      <strong>Function Calls</strong>: Each call to <code>drawCircle()</code> adds one circle to the canvas and stores it in the <code>circles</code> array.
+      <strong>Function Calls</strong>: Each call to <code style="color: #79c0ff;">drawCircle()</code> adds one circle to the canvas and stores it in the <code style="color: #79c0ff;">circles</code> array.
     </td>
   </tr>
 </table>
@@ -355,8 +355,8 @@ There are two ways to open your project with **Live Server**:
   </tr>
   <tr>
     <td style="padding: 10px; color: #e2e2e2;">
-      <strong>Bracket Notation</strong>: Bracket notation (e.g., <code>circles[0]</code>) lets you access a specific item in an array by its position. This is useful when you need to manipulate or display specific items stored in a list.<br><br>
-      <strong>Array Indices</strong>: Arrays start at index <code>0</code>, so the first element is accessed with <code>circles[0]</code>. Each successive element increases by one (e.g., <code>circles[1]</code>, <code>circles[2]</code>).
+      <strong>Bracket Notation</strong>: Bracket notation (e.g., <code style="color: #79c0ff;">circles[0]</code>) lets you access a specific item in an array by its position. This is useful when you need to manipulate or display specific items stored in a list.<br><br>
+      <strong>Array Indices</strong>: Arrays start at index <code style="color: #79c0ff;">0</code>, so the first element is accessed with <code style="color: #79c0ff;">circles[0]</code>. Each successive element increases by one (e.g., <code style="color: #79c0ff;">circles[1]</code>, <code style="color: #79c0ff;">circles[2]</code>).
     </td>
   </tr>
 </table>
@@ -413,8 +413,8 @@ There are two ways to open your project with **Live Server**:
   </tr>
   <tr>
     <td style="padding: 10px; color: #e2e2e2;">
-      <strong>Function Calls</strong>: Calling <code>game.checkCirclePosition()</code> helps keep each circle in bounds. Currently, this function only affects circles exiting to the right.<br><br>
-      <strong>Bracket Notation</strong>: Using <code>circles[0]</code> accesses the first circle in the array. You’ll soon replace your repetitive code with a loop to make it more efficient.
+      <strong>Function Calls</strong>: Calling <code style="color: #79c0ff;">game.checkCirclePosition()</code> helps keep each circle in bounds. Currently, this function only affects circles exiting to the right.<br><br>
+      <strong>Bracket Notation</strong>: Using <code style="color: #79c0ff;">circles[0]</code> accesses the first circle in the array. You’ll soon replace your repetitive code with a loop to make it more efficient.
     </td>
   </tr>
 </table>
@@ -456,10 +456,10 @@ Each circle has `x` and `y` properties that represent its position on the canvas
 
   <tr>
     <td style="padding: 10px; color: #e2e2e2;">
-      <code><strong>canvas.width</strong> </code><br>
-      The <strong>width</strong> of the canvas. Represents the maximum <code>x</code> position for any circle before it exits on the right side.<br><br>
-      <code><strong>canvas.height</strong></code><br>
-      The <strong>height</strong> of the canvas. Represents the maximum <code>y</code> position for any circle before it exits on the bottom side.
+      <code style="color: #79c0ff;"><strong>canvas.width</strong> </code><br>
+      The <strong>width</strong> of the canvas. Represents the maximum <code style="color: #79c0ff;">x</code> position for any circle before it exits on the right side.<br><br>
+      <code style="color: #79c0ff;"><strong>canvas.height</strong></code><br>
+      The <strong>height</strong> of the canvas. Represents the maximum <code style="color: #79c0ff;">y</code> position for any circle before it exits on the bottom side.
     </td>
   </tr>
 
@@ -475,18 +475,18 @@ Each circle has `x` and `y` properties that represent its position on the canvas
   </tr>
   <tr>
     <td style="padding: 10px; color: #e2e2e2;">
-      <code><strong>circle.x</strong></code><br>
+      <code style="color: #79c0ff;"><strong>circle.x</strong></code><br>
       Represents the <strong>horizontal position</strong> of a circle on the canvas.
       <ul>
-        <li>If <code>circle.x</code> equals <code>0</code>, the circle is at the <strong>left edge</strong>.</li>
-        <li>If <code>circle.x</code> equals <code>canvas.width</code>, the circle is at the <strong>right edge</strong>.</li>
+        <li>If <code style="color: #79c0ff;">circle.x</code> equals <code style="color: #79c0ff;">0</code>, the circle is at the <strong>left edge</strong>.</li>
+        <li>If <code style="color: #79c0ff;">circle.x</code> equals <code style="color: #79c0ff;">canvas.width</code>, the circle is at the <strong>right edge</strong>.</li>
       </ul>
       <br>
-      <code><strong>circle.y</strong></code><br>
+      <code style="color: #79c0ff;"><strong>circle.y</strong></code><br>
       Represents the <strong>vertical position</strong> of a circle on the canvas.
       <ul>
-        <li>If <code>circle.y</code> equals <code>0</code>, the circle is at the <strong>top edge</strong>.</li>
-        <li>If <code>circle.y</code> equals <code>canvas.height</code>, the circle is at the <strong>bottom edge</strong>.</li>
+        <li>If <code style="color: #79c0ff;">circle.y</code> equals <code style="color: #79c0ff;">0</code>, the circle is at the <strong>top edge</strong>.</li>
+        <li>If <code style="color: #79c0ff;">circle.y</code> equals <code style="color: #79c0ff;">canvas.height</code>, the circle is at the <strong>bottom edge</strong>.</li>
       </ul>
     </td>
   </tr>
@@ -555,8 +555,8 @@ Understanding these properties will help you create conditions to keep circles o
   </tr>
   <tr>
     <td style="padding: 10px; color: #e2e2e2;">
-      <strong>Screen Boundaries</strong>: The <code>canvas.width</code> and <code>canvas.height</code> properties represent the right and bottom boundaries of the screen. The <code>x</code> and <code>y</code> positions of each circle will determine when it crosses these boundaries.<br><br>
-      <strong>Independent Conditions</strong>: Each boundary check should be an independent <code>if</code> statement so that circles can loop from any side.
+      <strong>Screen Boundaries</strong>: The <code style="color: #79c0ff;">canvas.width</code> and <code style="color: #79c0ff;">canvas.height</code> properties represent the right and bottom boundaries of the screen. The <code style="color: #79c0ff;">x</code> and <code style="color: #79c0ff;">y</code> positions of each circle will determine when it crosses these boundaries.<br><br>
+      <strong>Independent Conditions</strong>: Each boundary check should be an independent <code style="color: #79c0ff;">if</code> statement so that circles can loop from any side.
     </td>
   </tr>
 </table>
@@ -614,7 +614,7 @@ Understanding these properties will help you create conditions to keep circles o
   </tr>
   <tr>
     <td style="padding: 10px; color: #e2e2e2;">
-      <strong>Loops</strong>: Using a <code>for</code> loop here helps us avoid repetitive code and easily create any number of circles.<br><br>
+      <strong>Loops</strong>: Using a <code style="color: #79c0ff;">for</code> loop here helps us avoid repetitive code and easily create any number of circles.<br><br>
       <strong>Testing</strong>: Testing with fewer circles at first helps confirm that the code works correctly before scaling up.
     </td>
   </tr>
@@ -653,7 +653,7 @@ In this step, you’ll use a `for` loop to loop through the `circles` array and 
 <table style="width: 80%; margin: auto; border-collapse: collapse; margin-top: 15px; background-color: #2c2c2c; border: 1px solid #444; border-radius: 8px; overflow: hidden;">
   <tr>
     <th style="text-align: left; padding: 10px; background-color: #444; color: #e2e2e2; border-bottom: 1px solid #666;">
-      🔄 Anatomy of a <code>for</code> Loop
+      🔄 Anatomy of a <code style="color: #79c0ff;">for</code> Loop
     </th>
   </tr>
   <tr>
@@ -661,7 +661,7 @@ In this step, you’ll use a `for` loop to loop through the `circles` array and 
       <strong>Statement 1: Variable Initialization</strong>  
       <br>This runs <strong>once</strong> at the start of the loop and sets up the loop counter variable. For example:
       <pre style="background-color: #333; padding: 5px;">var i = 0;</pre>
-      Here, <code>i</code> starts at <code>0</code>, representing the first item in the array.
+      Here, <code style="color: #79c0ff;">i</code> starts at <code style="color: #79c0ff;">0</code>, representing the first item in the array.
     </td>
   </tr>
   <tr>
@@ -677,7 +677,7 @@ In this step, you’ll use a `for` loop to loop through the `circles` array and 
       <strong>Statement 3: Variable Update</strong>  
       <br>This runs <strong>after each iteration</strong> to update the loop counter. For example:
       <pre style="background-color: #333; padding: 5px;">i++;</pre>
-      This increases <code>i</code> by 1, moving to the next item in the array.
+      This increases <code style="color: #79c0ff;">i</code> by 1, moving to the next item in the array.
     </td>
   </tr>
   <tr>
@@ -769,7 +769,7 @@ Understanding these three statements will help you write efficient `for` loops t
   <tr>
     <td style="padding: 10px; color: #e2e2e2;">
       <strong>Loop Efficiency</strong>: Using a single loop to update all circles ensures that your code runs efficiently and is easy to maintain.<br><br>
-      <strong>Array Access with <code>circles[i]</code></strong>: The loop retrieves each circle in order, applying <code>physikz.updatePosition</code> and <code>game.checkCirclePosition</code> to each one.
+      <strong>Array Access with <code style="color: #79c0ff;">circles[i]</code></strong>: The loop retrieves each circle in order, applying <code style="color: #79c0ff;">physikz.updatePosition</code> and <code style="color: #79c0ff;">game.checkCirclePosition</code> to each one.
     </td>
   </tr>
 </table>
