@@ -21,13 +21,7 @@ A motion poem using random number generation and velocity applied to circles...
 
 ## Overview
 
-In this project, you’ll create an interactive "motion poem" that combines random number generation, velocity, and vibrant colors to animate circles across the screen. Your canvas becomes a playground for dynamic, ever-changing patterns.
-
-### What You'll Learn:
-
-- Problem Solving: Learn techniques to manage boundaries, loops, and conditions for smooth animation.
-- Creative Coding: Combine visuals and interactivity for unique artistic effects.
-- Animating with Logic: Discover how simple math and code create movement.
+In this project, you’ll create an interactive "motion poem" that combines random number generation, velocity, and vibrant colors to animate circles across the screen.
 
 <br><br><br>
 
@@ -49,10 +43,7 @@ In this project, you’ll create an interactive "motion poem" that combines rand
    - Click on the `js` folder 📂 located within the `circularity` folder.
    - Click on the `init.js` file located within the `js` folder 📂. **_Coding for all steps will be done in this file._**
 
-2. **Follow the instructions carefully** for each TODO:
-
-   - Pay attention to where new code should be added.
-     - Each TODO has a comment indicating where code should be placed.
+2. **Follow the instructions carefully** for each TODO.
 
 3. 🖥️ **Preview your project regularly using Live Server** to see how your changes affect your page.
 
@@ -95,15 +86,8 @@ In this project, you’ll create an interactive "motion poem" that combines rand
 
 There are two ways to open your project with **Live Server**:
 
-#### **Option 1: Right-Click Method**
-
-1. 📂 **Find the `index.html` file** in the file tree on the left side of your codespace.
-2. **Right-click on `index.html`** and select **“Open with Live Server.”**
-
-#### **Option 2: Go Live Button in the Bottom Panel**
-
-1. **Look at the bottom-right corner** of your codespace.
-2. **Click the “Go Live” button** to launch Live Server.
+1. **Option 1: Right-Click** your `index.html` file in the file tree and select **“Open with Live Server.”**
+2. **Option 2: Use the Go Live button** in the bottom-right corner of your codespace.
 
 <br>
 
@@ -111,8 +95,7 @@ There are two ways to open your project with **Live Server**:
 
 - **After launching Live Server**, your browser should open a new tab with your site.
 - By default, Live Server will always load your home page. To view your circularity project:
-  - Click the link to your Portfolio page to access your project links.
-  - Then navigate to your Circularity project by clicking the Circularity link.
+  - Click the link to your Portfolio page to access your project links, then navigate to your Circularity project.
 
 <!-- 4 line breaks between TODOs -->
 
@@ -131,17 +114,8 @@ There are two ways to open your project with **Live Server**:
    - Your code for this TODO will go **below** this comment
 
 2. **Declare Variables for Your Circle and Array**
-   - Create two variables below `TODO 1`:
-     - `circle` to store one circle.
-       - Declare this variable using the `var` keyword but do not assign it to a value.
-     - `circles` to store multiple circles.
-       - Declare this variable and assign it to an empty array.
-   - **CODE**:
-     ```javascript
-     // TODO 1: Declare our variables
-     var circle; // variable to hold a single circle when creating circles / iterating
-     var circles = []; // variable to store all circles in an array
-     ```
+   - Create a variable named `circles` and assign it to an empty array.
+       - This variable will hold all of the circles you create.
 
 ---
 
@@ -154,7 +128,7 @@ There are two ways to open your project with **Live Server**:
   <tr>
     <td style="padding: 10px; color: #e2e2e2;">
       <strong>Array Storage</strong>: The variable <code style="color: #79c0ff;">circles</code> is an array, and will store multiple circle objects. As you build this project, you’ll use this array to access, modify, and animate each circle.<br><br>
-      <strong>Variable Naming</strong>: Descriptive variable names like <code style="color: #79c0ff;">circle</code> and <code style="color: #79c0ff;">circles</code> make the code easier to understand and maintain.
+      <strong>Variable Naming</strong>: Descriptive variable names like <code style="color: #79c0ff;">circles</code> make the code easier to understand and maintain.
     </td>
   </tr>
 </table>
@@ -207,7 +181,7 @@ There are two ways to open your project with **Live Server**:
 
    - **CODE** - copy and paste the code below into your `drawCircle` function's code block
      ```javascript
-     circle = draw.randomCircleInArea(canvas, true, true, "#999", 2);
+     var circle = draw.randomCircleInArea(canvas, true, true, "#999", 2);
      physikz.addRandomVelocity(circle, canvas, 5, 5);
      view.addChild(circle);
      circles.push(circle);
