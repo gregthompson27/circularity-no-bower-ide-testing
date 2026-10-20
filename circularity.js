@@ -83,17 +83,10 @@ var init = function (window) {
         view.addChild(fps);
         app.addUpdateable(fps);
         
-        game.circles = circles;
-        game.drawCircle = drawCircle;
+        game.circles = typeof circles === 'undefined' ? [] : circles;
+        game.drawCircle = typeof drawCircle === 'undefined' ? null : drawCircle;
         game.update = update;
         
         app.addUpdateable(window.opspark.game);
     }
 };
-
-// DO NOT REMOVE THIS CODE //////////////////////////////////////////////////////
-if((typeof process !== 'undefined') &&
-    (typeof process.versions.node !== 'undefined')) {
-    // here, export any references you need for tests //
-    module.exports = init;
-}

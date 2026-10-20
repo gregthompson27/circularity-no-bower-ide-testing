@@ -1,3 +1,10 @@
+/* Page defaults previously supplied by Bootstrap. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.42857143; color: #333; background: #fff; overflow: hidden; }
+canvas { display: block; }
+button { font: inherit; }
+h2 { font-size: 30px; font-weight: 500; line-height: 1.1; }
+
 /* Game mode button styles */
 .game-mode-btn {
     margin: 5px;
