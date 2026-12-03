@@ -1,15 +1,14 @@
 var init = function (window) {
-    'use strict';
-    var 
-        draw = window.opspark.draw,
-        physikz = window.opspark.racket.physikz,
+    "use strict";
+
+    const draw = window.opspark.draw;
+    const physikz = window.opspark.racket.physikz;
+
+    const app = window.opspark.makeApp();
+    const canvas = app.canvas;
+    const view = app.view;
+    const fps = draw.fps("#000");
         
-        app = window.opspark.makeApp(),
-        canvas = app.canvas, 
-        view = app.view,
-        fps = draw.fps('#000');
-        
-    
     window.opspark.makeGame = function() {
         
         window.opspark.game = {};
