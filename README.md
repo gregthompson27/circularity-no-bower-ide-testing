@@ -126,8 +126,7 @@ There are two ways to open your project with **Live Server**:
   </tr>
   <tr>
     <td style="padding: 10px; color: #e2e2e2;">
-      <strong>Array Storage</strong>: The variable <code style="color: #79c0ff;">circles</code> is an array, and will store multiple circle objects. As you build this project, you’ll use this array to access, modify, and animate each circle.<br><br>
-      <strong>Variable Naming</strong>: Descriptive variable names like <code style="color: #79c0ff;">circles</code> make the code easier to understand and maintain.
+      <strong>Array Storage</strong>: The variable <code style="color: #79c0ff;">circles</code> stores an array, and will store multiple circle objects. As you build this project, you’ll use this array to access, modify, and animate each individual circle.
     </td>
   </tr>
 </table>
